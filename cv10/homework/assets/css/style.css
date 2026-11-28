@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.subtitle {
+    color: #555;
+    font-size: 1rem;
+}
+
+/* Vyhledávací box */
+.search-box {
+    background-color: #e0e0e0;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 1rem;
+}
+
+.btn-red {
+    background-color: #d91e36;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s;
+}
+
+.btn-red:hover {
+    background-color: #b8172b;
+}
+
+#find-btn {
+    background-color: #d91e36;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+#find-btn:hover {
+    background-color: #b8172b;
+}
+
+/* Chybová hláška */
+.error-msg {
+    text-align: center;
+    color: #d91e36;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+/* Karta uživatele */
+.profile-header {
+    background-color: #5299a3;
+    color: white;
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.profile-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.profile-left {
+    width: 42%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-left img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-right {
+    width: 58%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-row {
+    background-color: #e2e2e2;
+    padding: 10px 15px;
+    display: flex;
+    font-size: 0.95rem;
+}
+
+.info-label {
+    width: 35%;
+    color: #555;
+}
+
+.info-value {
+    width: 65%;
+    font-weight: bold;
+    color: #111;
+    word-break: break-word;
+}
+
+.info-row a {
+    color: #2b579a;
+    text-decoration: underline;
+}
+
+/* Sekce repozitářů */
+.repos-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.repos-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.repos-count {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.repo-row {
+    background-color: #e2e2e2;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.repo-name {
+    width: 30%;
+    text-align: center;
+    color: #333;
+}
+
+.repo-url {
+    width: 70%;
+}
+
+.repo-url a {
+    color: #2b579a;
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+    .profile-grid {
+        flex-direction: column;
+    }
+    .profile-left, .profile-right {
+        width: 100%;
+    }
+    .repo-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .repo-name {
+        width: 100%;
+        text-align: left;
+        font-weight: bold;
+    }
+    .repo-url {
+        width: 100%;
+    }
+}
