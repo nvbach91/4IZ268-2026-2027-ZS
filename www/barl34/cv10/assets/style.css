@@ -1,0 +1,180 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    color: #000;
+    background: #fff;
+}
+
+header {
+    text-align: center;
+    padding: 10px 0;
+}
+
+h1 {
+    margin: 10px 0;
+    font-size: 32px;
+}
+
+main {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0 10px 40px;
+}
+
+#search-form {
+    background: #e0e0e0;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+#search-form input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+button,
+.button {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    border: 0;
+    background: #dc143c;
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#user-profile h2 {
+    margin: 10px 0 0;
+    padding: 10px;
+    background: #5f9ea0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.profile {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.profile-left {
+    width: 50%;
+    padding: 0 0 0 24px;
+}
+
+.profile-left img {
+    display: block;
+    width: 100%;
+}
+
+.profile-left .button {
+    width: calc(100% + 24px);
+    margin: 5px 0 0 -24px;
+}
+
+.profile-right {
+    width: 50%;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    background: #e0e0e0;
+    padding: 12px 10px;
+    margin-bottom: 5px;
+    min-height: 42px;
+}
+
+.row span {
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.row b {
+    word-break: break-word;
+}
+
+#repositories h2 {
+    text-align: center;
+    font-size: 24px;
+    margin: 30px 0 20px;
+}
+
+#repositories .count {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.repo {
+    display: flex;
+    background: #e0e0e0;
+    padding: 5px 10px;
+    margin-bottom: 5px;
+}
+
+.repo span {
+    width: 25%;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.repo a {
+    word-break: break-all;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    background: #e0e0e0;
+    text-align: center;
+}
+
+footer {
+    background: #5f9ea0;
+    text-align: center;
+    padding: 20px 0;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .profile {
+        flex-direction: column;
+    }
+
+    .profile-left,
+    .profile-right {
+        width: 100%;
+        padding: 0;
+    }
+
+    .profile-left .button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .repo {
+        flex-direction: column;
+    }
+
+    .repo span {
+        width: 100%;
+        text-align: left;
+    }
+}
