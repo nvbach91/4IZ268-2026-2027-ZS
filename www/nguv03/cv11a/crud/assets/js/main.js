@@ -40,6 +40,36 @@ searchForm.addEventListener('submit', async (e) => {
         console.error(err);
     }
 });
+
+const debounce = (func, delay = 500) => {
+    let timeout;
+    return function (...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            func.apply(this, args);
+        }, delay);
+    };
+};
+
+const searchInput = searchForm.querySelector('[name="search"]');
+searchInput.addEventListener('keyup', debounce(
+    async () => {
+        if (!searchInput.value.trim()) {
+            return false;
+        } 
+        const regex = /^[a-zA-Z0-9 ]*$/;
+        if (!regex.test(searchInput.value)) {
+            return false;
+        }
+        try {
+            const users = await searchUsers(searchInput.value);
+            displayUsers(users);
+        } catch (err) {
+            console.error(err);
+        }
+    }, 500
+));
+
 const createUserElement = (user) => {
     const userElement = document.createElement('li');
     userElement.textContent = `Hair color: ${user.hair.color} - ${user.firstName} ${user.lastName} - ${user.email}`;
