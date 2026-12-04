@@ -1,0 +1,726 @@
+/* Barvy */
+
+:root {
+    --bg: #050505;
+    --bar: #0a0a0a;          
+    --panel: #0f0f0f;        
+    --line: #2a2a2a;
+    --line-strong: #444444;
+    --text: #d6cfcf;
+    --muted: #a3a3a3;
+    --white: #ffffff;
+    --red: #cc0000;
+    --red-bright: #ff4d4d;
+    --cyan: #7fd6d6;
+    --visited: #c9a0dc;
+}
+
+
+/* Styly pro všechny stránky */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--bg);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: 'Courier Prime', monospace;
+    line-height: 1.5;
+}
+
+/* VHS scanlines a ztmavení okrajů */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.1) 3px),
+        radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* VHS pruh */
+body::after {
+    content: "";
+    position: fixed;
+    top: -5%;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    pointer-events: none;
+    z-index: 101;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 12px 4px rgba(255, 255, 255, 0.04);
+    animation: tracking 7s linear infinite;
+}
+
+.wrap {
+    max-width: 928px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Header */
+header {
+    border-bottom: 3px double var(--line-strong);
+    background-color: var(--bar);
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+}
+
+.icon-record {
+    width: 20px;
+    height: 20px;
+    background-color: var(--red);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(204, 0, 0, 0.8);
+}
+
+.header-title p {
+    margin: 0;
+}
+
+.header-title a {
+    font-size: 30px;
+    padding-left: 16px;
+    text-decoration: none;
+    color: var(--white);
+    text-shadow: 1px 0 cyan, -1px 0 red;
+    font-family: 'Special Elite', monospace;
+}
+
+/* Nav */
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-left: 36px;
+}
+
+.site-header nav a {
+    padding: 8px 16px;
+    font-family: 'Cutive Mono', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--muted);
+    text-decoration: none;
+    background-color: #111111;
+    border: 1px solid var(--line);
+}
+
+.site-header nav a:hover {
+    color: var(--white);
+    border-color: var(--line-strong);
+}
+
+.site-header nav a.active {
+    color: var(--white);
+    background-color: var(--bar);
+    border-top: 3px solid var(--red);
+    border-left: 1px solid var(--line-strong);
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 3px solid var(--bar);
+    position: relative;
+    margin-bottom: -3px;
+    z-index: 1;
+}
+
+/* Main */
+main {
+    padding-bottom: 48px;
+    min-height: 500px;
+}
+
+/* Footer */
+footer {
+    border-top: 3px double var(--line-strong);
+    background-color: var(--bar);
+    padding: 24px 0;
+    text-align: center;
+}
+
+footer,
+.source,
+.killer-card dt {
+    font-family: 'Cutive Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+/* Nadpisy a text */
+h1 {
+    font-family: 'Special Elite', monospace;
+    font-size: 36px;
+    font-weight: normal;
+    color: var(--white);
+    margin: 0 0 16px;
+    padding-top: 32px;
+    text-shadow: 1px 0 cyan, -1px 0 red;
+    animation: tape-on 0.6s step-end 1;
+}
+
+h2 {
+    font-family: 'Special Elite', monospace;
+    font-size: 24px;
+    font-weight: normal;
+    color: var(--white);
+    margin: 32px 0 16px;
+    padding-left: 16px;
+    border-left: 4px solid var(--red);
+}
+
+h3 {
+    color: var(--white);
+}
+
+/* Obrázky */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line-strong);
+    filter: grayscale(40%) contrast(110%) brightness(90%);
+}
+
+/* Odkaz na zdroje*/
+.cite {
+    padding: 2px;
+    font-family: 'Cutive Mono', monospace;
+    color: var(--cyan);
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.cite:visited {
+    color: var(--visited);
+}
+
+.cite:hover {
+    color: var(--red-bright);
+}
+
+.cite:focus-visible {
+    outline: 2px solid var(--cyan);
+}
+
+sup {
+    line-height: 0;
+}
+
+.source {
+    margin: 8px 0 0;
+}
+
+.pillars li,
+.timeline-event,
+.killer-card,
+.rules details,
+.home-aside {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--red);
+}
+
+
+/* Domů */
+
+.home-container {
+    display: flex;
+}
+
+.home-main-content {
+    width: 70%;
+    margin-right: 24px;
+}
+
+.home-aside {
+    width: 30%;
+    padding: 0 24px 16px;
+}
+
+.home-aside h2 {
+    margin-top: 24px;
+}
+
+.aside-links-container {
+    line-height: 32px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.aside-links-container li::before {
+    content: ">";
+    color: var(--red);
+    font-weight: bold;
+    padding-right: 8px;
+    font-size: 20px;
+}
+
+.aside-link {
+    color: var(--white);
+}
+
+.aside-link:hover {
+    color: var(--red-bright);
+}
+
+/* Pilíře žánru */
+.pillars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    counter-reset: pillar;
+}
+
+.pillars li {
+    width: calc(50% - 8px);
+    padding: 16px;
+    counter-increment: pillar;
+}
+
+.pillars h3 {
+    margin: 0 0 8px;
+    font-family: 'Special Elite', monospace;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.pillars h3::before {
+    content: "0" counter(pillar) " ";
+    font-family: 'Cutive Mono', monospace;
+    font-size: 16px;
+    color: var(--red-bright);
+}
+
+.pillars p {
+    margin: 0;
+}
+
+
+/* Historie */
+
+.timeline {
+    list-style: none;
+    margin: 32px 0 0 8px;
+    padding: 0 0 0 32px;
+    border-left: 3px solid var(--red);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.timeline-event {
+    position: relative;
+    padding: 16px;
+}
+
+.timeline-event::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: -44px;
+    width: 19px;
+    height: 19px;
+    background-color: var(--red);
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+}
+
+.timeline-event time,
+.timeline-year {
+    font-family: 'Cutive Mono', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    color: var(--red-bright);
+}
+
+.timeline-event h2 {
+    margin: 8px 0;
+    padding-left: 0;
+    border-left: 0;
+    font-size: 22px;
+}
+
+.timeline-event p {
+    margin: 0;
+}
+
+.timeline-event p + p {
+    margin-top: 8px;
+}
+
+
+/* Registr zabijáků */
+
+.killers-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.killer-card {
+    display: flex;
+    width: calc(50% - 8px);
+}
+
+.killer-card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: top;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    transition: filter 0.3s;
+}
+
+.killer-card:hover img {
+    filter: grayscale(0%) contrast(110%) brightness(100%);
+}
+
+.killer-body {
+    padding: 16px;
+    flex: 1;
+}
+
+.killer-card h2 {
+    margin: 0 0 8px;
+    padding-left: 0;
+    border-left: 0;
+    font-size: 22px;
+}
+
+.killer-card article {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.killer-card dt {
+    margin-top: 8px;
+}
+
+.killer-card dd {
+    margin: 0;
+    font-size: 16px;
+}
+
+.killer-card .kills {
+    font-family: 'Special Elite', monospace;
+    font-size: 28px;
+    color: var(--red);
+}
+
+.killer-card .source {
+    margin: 16px 0 0;
+    padding: 8px 16px;
+    border-top: 1px dashed var(--line);
+}
+
+
+/* Pravidla */
+
+.page-lead {
+    max-width: 65ch;
+}
+
+.page-lead a {
+    color: var(--cyan);
+}
+
+.rules {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rules details[open] {
+    border-color: var(--red);
+}
+
+.rules summary {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px;
+    font-family: 'Special Elite', monospace;
+    font-size: 20px;
+    color: var(--white);
+    cursor: pointer;
+    list-style: none;
+}
+
+.rules summary::-webkit-details-marker {
+    display: none;
+}
+
+/* VHS tlačítko */
+.rules summary::before {
+    content: "▶";
+    flex: 0 0 auto;
+    font-size: 14px;
+    color: var(--red-bright);
+}
+
+.rules details[open] summary::before {
+    content: "■";
+}
+
+.rules summary:hover {
+    color: var(--red-bright);
+}
+
+.rules summary:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: -2px;
+}
+
+.rule-no {
+    font-family: 'Cutive Mono', monospace;
+    color: var(--red-bright);
+}
+
+.rules details p {
+    max-width: 65ch;
+    margin: 0;
+    padding: 0 16px 16px 42px;
+}
+
+/* Tropy */
+.tropes {
+    margin: 16px 0 0;
+    border-top: 1px dashed var(--line);
+}
+
+.tropes div {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.tropes dt {
+    flex: 0 0 30%;
+    font-family: 'Special Elite', monospace;
+    font-size: 20px;
+    color: var(--white);
+}
+
+.tropes dd {
+    flex: 1;
+    margin: 0;
+}
+
+
+/* Zdroje */
+
+.sources li {
+    margin-bottom: 16px;
+}
+
+.sources a {
+    color: var(--cyan);
+    overflow-wrap: anywhere;
+}
+
+.sources a:visited {
+    color: var(--visited);
+}
+
+.sources a:hover {
+    color: var(--red-bright);
+}
+
+.sources li:target {
+    background-color: #1a0a0a;
+    border-left: 4px solid var(--red);
+    padding-left: 8px;
+}
+
+
+/* Responsivita */
+
+/* 800 px a méně: úvodní stránka v jednom sloupci */
+@media (max-width: 800px) {
+    .home-container {
+        flex-direction: column;
+    }
+    .home-main-content,
+    .home-aside {
+        width: 100%;
+        margin-right: 0;
+    }
+    .home-aside {
+        margin-top: 32px;
+    }
+}
+
+/* mobil: jeden sloupec */
+@media (max-width: 500px) {
+    .killer-card,
+    .pillars li {
+        width: 100%;
+    }
+    .tropes div {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .rules details p {
+        padding-left: 16px;
+    }
+}
+
+
+/* Tisk */
+@media print {
+    html,
+    body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 12pt;
+    }
+
+    body::before,
+    body::after,
+    .site-header nav,
+    .home-aside nav,
+    .icon-record {
+        display: none;
+    }
+
+    *,
+    *::before {
+        animation: none !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+    }
+
+    header,
+    footer,
+    .pillars li,
+    .timeline-event,
+    .killer-card,
+    .rules details,
+    .home-aside,
+    .sources li:target {
+        background: none;
+        border-color: #999999;
+    }
+
+    .wrap {
+        max-width: none;
+        padding: 0;
+    }
+
+    .header-title a {
+        padding-left: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    .header-title a,
+    .aside-link,
+    .tropes dt,
+    .rules summary,
+    footer {
+        color: #000000;
+    }
+
+    a,
+    .cite,
+    .cite:visited,
+    .sources a,
+    .sources a:visited {
+        color: #000000;
+    }
+
+    main {
+        min-height: 0;
+        padding-bottom: 16px;
+    }
+
+    img {
+        filter: none;
+    }
+
+    .rules details::details-content {
+        content-visibility: visible;
+        display: block;
+    }
+
+    .rules summary::before {
+        display: none;
+    }
+
+    .pillars li,
+    .timeline-event,
+    .killer-card,
+    .rules li,
+    .tropes div,
+    .sources li {
+        break-inside: avoid;
+    }
+
+    h2 {
+        break-after: avoid;
+    }
+
+    .legal-notice {
+        font-size: 9pt;
+    }
+}
+
+
+/* Animace */
+
+/* VHS pruh */
+@keyframes tracking {
+    from { top: -5%; }
+    to   { top: 105%; }
+}
+
+/* nav ikona blikání */
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.1;
+    }
+}
+
+/* blikání nadpisu */
+@keyframes tape-on {
+    0%   { opacity: 0; }
+    20%  { opacity: 1; }
+    40%  { opacity: 0.2; }
+    60%  { opacity: 1; }
+    80%  { opacity: 0.5; }
+    100% { opacity: 1; }
+}
