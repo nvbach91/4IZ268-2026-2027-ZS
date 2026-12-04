@@ -72,7 +72,12 @@ const deleteUser = async (id) => {
     const response = await axios.delete(`https://dummyjson.com/users/${id}`);
     return response.data;
 };
-const fetchUsers = async (filters = {}) => {
+const fetchUsers = async () => {
+    const url = `https://dummyjson.com/users`;
+    const response = await axios.get(url);
+    return response.data.users;
+};
+const fetchUsersWIthFilters = async (filters = {}) => {
     /*
     {
         'hair.color': 'Blonde',
