@@ -85,3 +85,32 @@ button:hover {
 
 
 }
+
+
+
+@media print {
+    main {
+        display: block;
+        gap: 0;
+    }
+
+    .characterContainer {
+        padding: 8pt 0;
+        background: none;
+        border-bottom: 1px solid #999;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .infoItem {
+        font-size: 12pt;
+    }
+
+    .dottedLine {
+        border-bottom: 1px dotted #666;
+    }
+
+    .interactions {
+        display: none !important;
+    }
+}
