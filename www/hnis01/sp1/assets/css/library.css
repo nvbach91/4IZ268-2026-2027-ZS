@@ -96,3 +96,59 @@ button:hover {
 
 
 }
+
+
+@media print {
+    /* Reset page */
+    @page {
+        margin: 1.5cm;
+    }
+
+    body {
+        background: none;
+        color: black;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 12pt;
+    }
+
+    /* Remove navigation, footer, buttons and images */
+    header,
+    footer,
+    .interactions,
+    img,
+    button {
+        display: none !important;
+    }
+
+    /* Simple, clean layout */
+    main {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: none;
+    }
+
+    .bookWrapper {
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        clip-path: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .bookContainer {
+        display: block;
+        padding: 6pt 0;
+        background: none;
+        border-bottom: 1px solid #999;
+    }
+
+    .name {
+        color: black;
+        font-size: 14pt;
+        font-weight: bold;
+        text-align: left;
+    }
+}
