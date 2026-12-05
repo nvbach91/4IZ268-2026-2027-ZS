@@ -1,0 +1,107 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    margin: 0;
+    color: #222;
+}
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px;
+}
+hr {
+    border-style: solid;
+    border-color: #eee;
+}
+@keyframes spin {
+    from {
+        transform: rotate(0deg)
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.loader {
+    border: 5px solid cadetblue;
+    border-top: 5px solid #ccc;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+#search-form {
+    margin: 20px 0;
+}
+#search-form input,
+#search-form button {
+    padding: 8px 12px;
+    font-size: 16px;
+}
+#search-form button {
+    background-color: cadetblue;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.user-card {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin: 20px auto;
+    text-align: left;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+.user-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+.user-info h3 {
+    margin: 0 0 8px;
+}
+.user-info p {
+    margin: 4px 0;
+}
+.error-message {
+    color: #b00020;
+    font-weight: 700;
+}
+
+#repositories {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+.repo-item {
+    border: 1px solid #eee;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+.repo-item a {
+    font-weight: 700;
+    color: cadetblue;
+    text-decoration: none;
+}
+.repo-item a:hover {
+    text-decoration: underline;
+}
+.repo-description {
+    margin: 4px 0 0;
+    color: #555;
+    font-size: 14px;
+}
+
+footer {
+    background-color: cadetblue;
+    color: #fff;
+    padding: 20px 0;
+    margin-top: 30px;
+}
