@@ -99,7 +99,7 @@ button:hover {
 
 
 @media print {
-    /* Reset page */
+
     @page {
         margin: 1.5cm;
     }
@@ -111,7 +111,7 @@ button:hover {
         font-size: 12pt;
     }
 
-    /* Remove navigation, footer, buttons and images */
+   
     header,
     footer,
     .interactions,
@@ -120,7 +120,7 @@ button:hover {
         display: none !important;
     }
 
-    /* Simple, clean layout */
+
     main {
         display: block;
         max-width: none;
