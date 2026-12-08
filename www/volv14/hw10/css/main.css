@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    margin: 0;
+    color: #333;
+}
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+    min-height: 70vh;
+}
+#search-form {
+    margin-bottom: 25px;
+}
+#search-form input {
+    padding: 10px 14px;
+    width: 260px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+#search-form button {
+    padding: 10px 20px;
+    background-color: cadetblue;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+#search-form button:hover {
+    background-color: #4f8688;
+}
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.profile-card img {
+    border-radius: 50%;
+}
+.profile-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+}
+#repositories {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+.repo-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+.repo-item a {
+    color: cadetblue;
+    text-decoration: none;
+    font-size: 18px;
+}
+.repo-item span {
+    float: right;
+    background: #eee;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.error {
+    color: #c0392b;
+    font-weight: bold;
+}
+hr {
+    border-style: solid;
+    border-color: #eee;
+}
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.loader {
+    border: 5px solid cadetblue;
+    border-top: 5px solid #ccc;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+footer {
+    background-color: cadetblue;
+    color: white;
+    padding: 20px 0;
+    margin-top: 40px;
+}
