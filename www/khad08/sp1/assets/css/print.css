@@ -1,0 +1,394 @@
+
+@page {
+    size: A4;
+    margin: 16mm;
+}
+
+@media print {
+
+    *,
+    *::before,
+    *::after {
+        color: #000 !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    html,
+    body {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: #fff !important;
+    }
+
+    body {
+        display: block;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11pt;
+        line-height: 1.4;
+    }
+
+    nav,
+    .skip,
+    .basket-btn,
+    .basket-count,
+    .logo-img,
+    .actions,
+    .btn,
+    .section-link,
+    .in-cart,
+    .pick {
+        display: none !important;
+    }
+
+    .site-header {
+        display: block;
+        border: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .header-inner {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0 0 10pt;
+        border-bottom: 1pt solid #000;
+    }
+
+    .brand {
+        display: block;
+        text-decoration: none;
+    }
+
+    .brand strong {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 22pt;
+        font-weight: normal;
+    }
+
+    .brand small {
+        display: block;
+        font-size: 9pt;
+        letter-spacing: 1pt;
+        text-transform: uppercase;
+    }
+
+    main {
+        display: block;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 14pt 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: Georgia, serif;
+        font-weight: normal;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    h1 {
+        font-size: 23pt;
+        margin-bottom: 10pt;
+    }
+
+    h2 {
+        font-size: 16pt;
+        margin-bottom: 8pt;
+    }
+
+    h3 {
+        font-size: 13pt;
+        margin-bottom: 5pt;
+    }
+
+    p {
+        margin: 0 0 7pt;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .eyebrow {
+        font-size: 9pt;
+        margin-bottom: 5pt;
+    }
+
+    .intro {
+        padding: 0 0 10pt;
+        border-bottom: 0.5pt solid #999;
+    }
+
+    .note {
+        font-size: 9pt;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+
+    .brand {
+        text-decoration: none;
+    }
+
+    .hero,
+    .feature,
+    .contact-grid,
+    .grid-container,
+    .cart-layout,
+    .footer-inner {
+        display: block;
+    }
+
+    .hero,
+    .feature,
+    .card,
+    .panel,
+    .callout,
+    .empty-cart,
+    .cart-summary {
+        border: none;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .hero-copy,
+    .feature,
+    .card-body,
+    .panel,
+    .callout,
+    .empty-cart,
+    .cart-summary {
+        padding: 0;
+    }
+
+    .card-body {
+        display: block;
+    }
+
+    .section,
+    .callout,
+    .feature,
+    .contact-grid,
+    .cart-layout {
+        margin-top: 14pt;
+    }
+
+    .card,
+    .panel,
+    figure,
+    tr,
+    .cart-items li,
+    .cart-summary {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .card,
+    .panel {
+        margin-bottom: 10pt;
+    }
+
+    .hero-img,
+    .feature-img,
+    .product-img,
+    .contact-img,
+    .cart-items img {
+        display: none !important;
+    }
+
+    .grid-container {
+        margin-top: 8pt;
+    }
+
+    .card {
+        padding-bottom: 8pt;
+        border-bottom: 0.5pt solid #aaa;
+    }
+
+    .product-bottom {
+        display: block;
+        width: auto;
+        margin-top: 4pt;
+    }
+
+    .product-price {
+        font-size: 12pt;
+        font-weight: bold;
+        margin: 4pt 0;
+        color: #000 !important;}
+    
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10pt;
+        margin-top: 12pt;
+    }
+
+    .gallery-grid figure {
+        border-bottom: 0.5pt solid #aaa;
+        margin: 0;
+        padding-bottom: 5pt;
+    }
+
+    .gallery-img {
+        display: block !important;
+        width: 100%;
+        height: auto;
+        max-height: 100pt;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        border-radius: 0;
+        filter: grayscale(100%);
+    }
+
+    figcaption {
+        font-family: Georgia, serif;
+        font-size: 10pt;
+        padding: 5pt 0;
+    }
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    .price-list {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10pt;
+    }
+
+    .price-list caption {
+        text-align: left;
+        padding-bottom: 5pt;
+    }
+
+    .price-list thead {
+        display: table-header-group;
+    }
+
+    .price-list th,
+    .price-list td {
+        border: 0.5pt solid #000;
+        padding: 6pt;
+    }
+
+    .price-list th {
+        font-weight: bold;
+    }
+
+    .price-list td:last-child {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    address {
+        font-style: normal;
+        margin-bottom: 10pt;
+    }
+
+    .hours {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 300pt;
+    }
+
+    .hours dt,
+    .hours dd {
+        padding: 4pt 0;
+        border-bottom: 0.5pt solid #aaa;
+    }
+
+    .cart-items {
+        list-style: none;
+        margin: 0 0 12pt;
+        padding: 0;
+    }
+
+    .cart-items li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10pt;
+        padding: 8pt 0;
+        border-bottom: 0.5pt solid #aaa;
+    }
+
+    .cart-items h3 {
+        font-size: 12pt;
+        margin-bottom: 3pt;
+    }
+
+    .cart-items p {
+        margin: 0;
+    }
+
+    .cart-summary {
+        margin-top: 14pt;
+        padding-top: 10pt;
+        border-top: 1pt solid #000;
+    }
+
+    .cart-summary dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 5pt;
+        max-width: 300pt;
+    }
+
+    .cart-summary dd {
+        margin: 0;
+        text-align: right;
+    }
+
+    .total {
+        font-size: 12pt;
+        font-weight: bold;
+        padding-top: 6pt;
+        border-top: 1pt solid #000;
+    }
+
+    .site-footer {
+        display: block;
+        margin-top: 10pt;
+        padding: 10pt 0 0;
+        border-top: 1pt solid #000;
+    }
+
+    .footer-inner {
+        max-width: none;
+        margin: 0;
+        font-size: 9pt;
+    }
+
+    .footer-inner strong {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 11pt;
+        margin-bottom: 4pt;
+    }
+
+    .footer-inner > div {
+        margin-bottom: 6pt;
+    }
+
+    .footer-inner p {
+        margin-bottom: 3pt;
+    }
+
+    .copyright {
+        display: block;
+        text-align: left;
+        font-size: 8pt;
+        margin: 8pt 0 0;
+    }
+
+}
