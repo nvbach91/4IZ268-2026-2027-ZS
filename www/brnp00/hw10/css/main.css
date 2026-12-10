@@ -1,0 +1,183 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    margin: 0;
+    color: #222222;
+}
+
+hr {
+    border-style: solid;
+    border-color: #eee;
+}
+
+#app {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* vyhledávací formulář */
+#search-form {
+    background-color: #e0e0e0;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+#search-form input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 3px;
+    font-family: inherit;
+}
+
+#search-form button {
+    width: 100%;
+    padding: 10px;
+    background-color: crimson;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#search-form button:hover {
+    background-color: #b0102f;
+}
+
+/* profil uživatele */
+.user-header {
+    background-color: cadetblue;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px;
+    font-size: 18px;
+}
+
+.user-body {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.user-left {
+    width: 50%;
+}
+
+.user-right {
+    width: 50%;
+}
+
+.user-avatar {
+    width: 100%;
+    display: block;
+}
+
+.profile-button {
+    display: block;
+    background-color: crimson;
+    color: #ffffff;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.profile-button:hover {
+    background-color: #b0102f;
+}
+
+.info-row {
+    display: flex;
+    background-color: #e0e0e0;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 3px;
+    text-align: left;
+    word-break: break-word;
+}
+
+.info-label {
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.info-value {
+    font-weight: 700;
+}
+
+.error {
+    color: crimson;
+    font-weight: 700;
+}
+
+/* repozitáře */
+#repositories {
+    list-style: none;
+    padding: 0;
+}
+
+.repo-item {
+    display: flex;
+    background-color: #e0e0e0;
+    padding: 6px 10px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.repo-name {
+    width: 200px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* načítání */
+@keyframes spin {
+    from {
+        transform: rotate(0deg)
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loader {
+    border: 5px solid cadetblue;
+    border-top: 5px solid #ccc;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+footer {
+    background-color: cadetblue;
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .user-body {
+        flex-direction: column;
+    }
+
+    .user-left,
+    .user-right {
+        width: 100%;
+    }
+
+    .repo-item {
+        flex-direction: column;
+    }
+}
