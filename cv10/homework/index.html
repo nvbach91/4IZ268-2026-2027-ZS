@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git The Hub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Git The Hub</h1>
+            <p class="subtitle">Enter a username to search for an user on GitHub</p>
+        </header>
+
+        <form id="search-form" class="search-box">
+            <input type="text" id="username-input" placeholder="e.g. egoist" required>
+            <button type="submit" id="find-btn">Find</button>
+        </form>
+
+        <!-- Zde se vykreslí profil uživatele nebo chybová hláška -->
+        <main id="user-profile"></main>
+
+        <!-- Zde se vykreslí seznam repozitářů -->
+        <section id="repositories-section"></section>
+    </div>
+
+    <!-- Načtení jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
