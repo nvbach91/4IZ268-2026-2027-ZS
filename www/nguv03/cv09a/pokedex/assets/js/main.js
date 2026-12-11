@@ -22,6 +22,7 @@ const createPokemonElement = (pokemonName, data) => {
     removeButton.addEventListener('click', () => {
         pokemonElement.remove();
         existingPokemons.delete(pokemonName);
+        savePokemonToLocalStorage(pokemonName);
     });
     const pokemonImage = document.createElement('img');
     pokemonImage.classList.add('pokemon-image');
@@ -72,6 +73,7 @@ pokemonForm.addEventListener('submit', async (e) => {
             const pokemonElement = createPokemonElement(pokemonName, data);
             pokemonsContainer.appendChild(pokemonElement);
             existingPokemons.add(pokemonName);
+            savePokemonToLocalStorage();
             errorContainer.textContent = '';
         } catch (err) {
             console.error(err);
@@ -84,20 +86,51 @@ pokemonForm.addEventListener('submit', async (e) => {
     spinner.remove();
 });
 
+/*
+    pokemons: [
+        { name: '', ... },
+        ...
+    ]
+*/
+// READ
+const getPokemonsFromLocalStorage = () => {
+    const value = localStorage.getItem('pokemons') || '[]';
+    const pokemons = JSON.parse(value);
+    return pokemons;
+};
 
-// console.log('Start');
-// const load = async () => {
-//   console.log("B");
-//   const response = await fetch('https://dummyjson.com/c/705a-50d9-4de3-abc5');
-//   const data = await response.text();
-//   console.log(data);
-// };
+// SAVE
+const savePokemonToLocalStorage = () => {
+    const values = [];
+    for (const pokemon of existingPokemons.values()) {
+        values.push({ name: pokemon });
+    }
+    localStorage.setItem('pokemons', JSON.stringify(values));
+};
 
-// console.log("A");
-// load();
-// console.log("C");
+(async () => {
+    const pokemons = getPokemonsFromLocalStorage();
+    for (const pokemon of pokemons) {
+        existingPokemons.add(pokemon.name);
+        try {
+            const data = await fetchPokemonData(pokemon.name);
+            const pokemonElement = createPokemonElement(pokemon.name, data);
+            pokemonsContainer.appendChild(pokemonElement);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+})();
 
-// output: A B C "D"
 
 
+/*
 
+localStorage.clear();
+localStorage.setItem('name', 'Barrack Obama');
+localStorage.setItem('age', '60');
+localStorage.getItem('age');
+localStorage.removeItem('name');
+
+console.log(localStorage);
+*/
