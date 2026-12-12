@@ -43,6 +43,7 @@ const createPokemonElement = (pokemonName, data) => {
     removeButton.addEventListener('click', () => {
         pokemonElement.remove();
         existingPokemons.delete(pokemonName);
+        savePokemonsToLocalStorage();
     });
 
     const pokemonInfoElement = document.createElement('div');
@@ -83,6 +84,7 @@ pokemonForm.addEventListener('submit', async (e) => {
             // pokemonsContainer.appendChild(pokemonElement);
             pokemonElements.push(pokemonElement);
             existingPokemons.add(pokemonName);
+            savePokemonsToLocalStorage();
             errorContainer.textContent = '';
         } catch (err) {
             if (err.status === 404) {
@@ -95,21 +97,45 @@ pokemonForm.addEventListener('submit', async (e) => {
     spinner.remove();
 });
 
+/*
+[
+    {"name":"pikachu"},
+    {"name":"charmander"},
+    {"name":"charizard"}
+]
+*/
+const savePokemonsToLocalStorage = () => {
+    const pokemonNames = existingPokemons.values();
+    const values = [];
+    for (const pokemonName of pokemonNames) {
+        values.push({ name: pokemonName });
+    }
+    localStorage.setItem('pokemons', JSON.stringify(values));
+};
 
-// const load = async () => {
-//   console.log("B");
-//   const response = await fetch('https://dummyjson.com/c/705a-50d9-4de3-abc5');
-//   const data = await response.text();
-//   console.log(data);
-// };
+const getPokemonsFromLocalStorage = () => {
+    const values = localStorage.getItem('pokemons') || '[]';
+    const pokemons = JSON.parse(values);
+    return pokemons;
+};
 
-// console.log("A");
-// load();
-// console.log("C");
+(async () => {
+    const pokemons = getPokemonsFromLocalStorage();
+    for (const pokemon of pokemons) {
+        const pokemonName = pokemon.name;
+        try {
+            const data = await fetchPokemonData(pokemonName);
+            const pokemonElement = createPokemonElement(pokemonName, data);
+            pokemonsContainer.append(pokemonElement);
+            existingPokemons.add(pokemonName);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+})();
 
-// output: A B C "D"
 
-
-
-
-
+// localStorage.setItem(key, value);
+// localStorage.getItem(key);
+// localStorage.removeItem(key);
+// localStorage.clear();

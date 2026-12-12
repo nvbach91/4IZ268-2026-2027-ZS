@@ -2,6 +2,7 @@ if ('geolocation' in navigator) {
     const mapContainer = $('#map');
     const coordinatesContainer = $('#coordinates');
     navigator.geolocation.getCurrentPosition((position) => {
+        console.log(position);
         mapContainer.geomap({
             center: [
                 position.coords.longitude,
