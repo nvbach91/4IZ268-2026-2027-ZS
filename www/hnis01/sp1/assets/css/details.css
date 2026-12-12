@@ -1,0 +1,93 @@
+@page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+/* Columns start at the top and don't stretch */
+.page {
+    align-items: flex-start;
+}
+
+/* Never split these blocks across two sheets */
+.abilities,
+.additionalProf,
+.savingThrows,
+.proficiencyContainer,
+.basicCombat,
+.basicCombatBox,
+.basicHealth,
+.advanceHealth,
+.attacks,
+.basicEquipment,
+.currencyContainer,
+.skills > div,
+.notesContainer,
+.featuresContainer,
+.spellSection,
+.attackRow,
+.proficiencyRow {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Compact skills and saving throws: one line each
+   (name ... checkbox ... bonus) instead of three */
+.proficiencyRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4pt;
+}
+
+.proficiencyRow label {
+    font-size: 8pt;
+}
+
+.proficiencyRow > div {
+    display: flex;
+    align-items: center;
+    gap: 3pt;
+    white-space: nowrap;
+}
+
+.proficiencyRow input[type="text"] {
+    max-width: 26pt;
+    text-align: center;
+}
+
+.proficiencyRow input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Tighter vertical spacing overall */
+.abilities {
+    gap: 6pt;
+    padding: 6pt 10pt;
+}
+
+.abilityBox {
+    padding: 2pt;
+    gap: 1pt;
+}
+
+.basicHealth {
+    margin: 0 0 6pt;
+}
+
+.advanceHealth {
+    margin-bottom: 6pt;
+}
+
+/* Notes / Features were rows="50", so shrink them to fit */
+.notesContainer textarea,
+.featuresContainer textarea {
+    height: 10cm;
+}
+
+#equipmentDescription {
+    height: 5cm;
+}
+
+#attacksDescription {
+    height: 3cm;
+}
