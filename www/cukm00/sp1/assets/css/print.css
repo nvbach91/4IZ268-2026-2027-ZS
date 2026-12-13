@@ -1,0 +1,167 @@
+@page {
+    margin: 1.5cm;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.5;
+}
+
+.main-nav,
+.editorial-btn,
+.photo-zoom-hint,
+.booking-form,
+.lightbox-overlay,
+.protection-toast,
+.ba-divider,
+.ba-range {
+    display: none;
+}
+
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #000000;
+    padding: 0 0 10pt 0;
+    margin-bottom: 16pt;
+}
+
+.brand-name {
+    color: #000000;
+    font-size: 18pt;
+}
+
+.brand-tagline {
+    color: #333333;
+}
+
+.container {
+    max-width: 100%;
+    padding: 0;
+}
+
+.main-content {
+    padding: 0;
+}
+
+.editorial-hero {
+    border-bottom: 1px solid #000000;
+    margin-bottom: 16pt;
+    padding-bottom: 12pt;
+}
+
+.editorial-hero h1,
+.editorial-hero h1 em,
+.section-title,
+.photo-title,
+.editorial-block h2,
+.contact-sidebar h3 {
+    color: #000000;
+}
+
+.hero-kicker,
+.section-index,
+.spec-label {
+    color: #333333;
+}
+
+.hero-lead,
+.hero-subnote,
+.section-lead,
+.photo-desc,
+.editorial-block p,
+.spec-list li {
+    color: #111111;
+}
+
+.hero-grid,
+.asymmetric-grid,
+.manifesto-grid,
+.booking-grid {
+    display: block;
+}
+
+.editorial-block,
+.contact-sidebar,
+.photo-card {
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    margin-bottom: 12pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.photo-frame {
+    border: none;
+    background-color: #ffffff;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12pt;
+}
+
+.photo-frame img,
+.featured-lead-card .photo-frame img,
+.featured-stack .photo-frame img {
+    height: 150pt;
+}
+
+.portrait-grid .photo-frame img {
+    height: 210pt;
+}
+
+.ba-wrapper,
+.ba-wrapper.ba-interactive {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+    background-color: #ffffff;
+    border: 1px solid #999999;
+}
+
+.ba-wrapper.ba-interactive .ba-before {
+    position: static;
+    clip-path: none;
+}
+
+.ba-badge {
+    position: static;
+    background-color: #eeeeee;
+    color: #000000;
+}
+
+.pricing-table {
+    background-color: #ffffff;
+}
+
+.pricing-table th,
+.pricing-table td,
+.pricing-table thead th,
+.pricing-table tbody th,
+.price-cell {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    padding: 6pt 8pt;
+}
+
+.pricing-table thead th {
+    background-color: #eeeeee;
+}
+
+a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.site-footer {
+    background-color: #ffffff;
+    color: #000000;
+    border-top: 1px solid #000000;
+    margin-top: 16pt;
+    padding-top: 8pt;
+}
