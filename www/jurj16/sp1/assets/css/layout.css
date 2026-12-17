@@ -1,0 +1,322 @@
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/kalam-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kalam";
+  src: url("../fonts/kalam-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #26262b;
+  --pen: #1b2f8f;
+  --red-ink: #b3202a;
+  --pencil: #55555a;
+  --hand: "Kalam", cursive;
+  --paper: #fcfbf6 url("../img/paper.webp");
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Courier Prime", "Courier New", monospace;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a[href*="glossary.html#"] {
+  text-decoration-style: dotted;
+}
+
+a:hover,
+a:focus {
+  color: var(--red-ink);
+  text-decoration-color: currentcolor;
+}
+
+main {
+  max-width: 42rem;
+  padding: 2rem 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+main h1 {
+  width: fit-content;
+  margin-top: 0;
+  padding-bottom: 0.75rem;
+  background: url("../img/underline.svg") bottom / 100% 0.75rem no-repeat;
+}
+
+.note,
+s + em {
+  color: var(--pen);
+  font-family: var(--hand);
+  font-style: normal;
+}
+
+.note {
+  font-size: 1.0625rem;
+}
+
+main h1:has(+ .note) {
+  margin-bottom: 0;
+}
+
+h1 + .note {
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+h1 ~ .note {
+  rotate: -1deg;
+}
+
+s {
+  text-decoration: line-through 2px var(--pen);
+}
+
+body > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 4rem;
+  padding: 0.5rem 0 1rem;
+  background: url("../img/line.svg") repeat-x left bottom;
+}
+
+body > header p {
+  margin: 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  background: url("../img/line.svg") repeat-x left top;
+}
+
+body > header ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body > header nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+body > header nav a {
+  display: block;
+  width: fit-content;
+  padding: 0.5rem;
+}
+
+body > header nav a[aria-current="page"],
+body > header nav li:has([aria-current="page"]) > a {
+  font-weight: bold;
+}
+
+/* reanchor position for the red circle highlight */
+body > header nav > ul > li > a,
+dt {
+  position: relative;
+}
+
+/* the aformentioned red circle */
+body > header nav > ul > li:has([aria-current="page"]) > a::before,
+dt:target::before {
+  content: "";
+  position: absolute;
+  inset: -0.4rem -1rem;
+  background: url("../img/circle.svg") center / 100% 100% no-repeat;
+}
+
+/* width correction for the red circle */
+body > header nav > ul > li:has([aria-current="page"]) > a::before {
+  inset: 0 -0.4rem;
+}
+
+/* dropdown for primers */
+@media (hover: hover) and (min-width: 40rem) {
+  body > header nav li {
+    position: relative;
+  }
+
+  body > header nav li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    width: max-content;
+    background: var(--paper);
+    border: 8px solid transparent;
+    border-image: url("../img/box.svg") 12 / 8px;
+  }
+
+  body > header nav li:hover > ul,
+  body > header nav li:focus-within > ul {
+    display: block;
+  }
+}
+
+.with-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem;
+  max-width: none;
+}
+
+.sidebar,
+.decklist {
+  font-size: 0.875rem;
+}
+
+.sidebar h2,
+.decklist h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.sidebar ol,
+.decklist ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* conditional left aside */
+@media screen and (min-width: 48rem) {
+  .with-sidebar {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
+
+@media screen and (min-width: 75rem) {
+  .with-sidebar {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+.photo {
+  margin: 1.5rem 0;
+  break-inside: avoid;
+}
+
+.photo img {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  filter: saturate(0.85) contrast(0.95);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+
+.chart img {
+  filter: none;
+}
+
+@media print {
+  body {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+
+  body > header {
+    display: none;
+  }
+
+  body > main > aside {
+    display: none;
+  }
+
+  .photo img {
+    filter: none;
+  }
+
+  /* grid made the prints break leters in half on page break */
+  .with-sidebar {
+    display: block;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  body > footer {
+    display: none;
+  }
+}

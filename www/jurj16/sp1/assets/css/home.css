@@ -1,0 +1,38 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* pseudo element for fancy padding for flex-growth */
+.home::before {
+  content: "";
+  flex-grow: 1;
+}
+
+.home > div {
+  flex-grow: 2;
+}
+
+.home h1 + .note {
+  margin-top: 1.25rem;
+}
+
+@media screen and (min-width: 48rem) {
+  .home {
+    position: relative;
+    max-width: none;
+  }
+
+  .home > * {
+    max-width: 55%;
+  }
+
+  .home::after {
+    content: "";
+    position: absolute;
+    inset: 1.5rem 0 1.5rem 58%;
+    max-width: none;
+    background: url("../img/home-cards.avif") center / contain no-repeat;
+  }
+}
