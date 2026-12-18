@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="setup-view">
+      <h1>Quiz App</h1>
+      <form id="quiz-form">
+        <label for="amount">Count</label>
+        <input id="amount" name="amount" type="number" min="1" max="20" value="5" required>
+        <button type="submit">Start</button>
+      </form>
+      <div id="stats"></div>
+    </section>
+    <section id="quiz-view" hidden>
+      <div id="loader" hidden>Loading</div>
+      <div id="question-box"></div>
+      <button id="next-btn" type="button">Next</button>
+    </section>
+    <section id="result-view" hidden>
+      <div id="score-box"></div>
+      <canvas id="result-chart" width="300" height="150"></canvas>
+      <button id="restart-btn" type="button">Restart</button>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
