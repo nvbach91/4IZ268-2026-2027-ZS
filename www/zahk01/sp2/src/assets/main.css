@@ -1,0 +1,36 @@
+@import 'leaflet/dist/leaflet.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Brand colors – change them here only. Generates bg-primary, text-primary, border-primary, … */
+@theme inline {
+  --color-primary: var(--color-pink-500);
+  --color-primary-hover: var(--color-pink-600);
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+}
+
+/* Tailwind v4 resets buttons to the default cursor – restore the pointer. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Leaflet sets Helvetica on the map – use the app font instead. */
+.leaflet-container {
+  font-family: inherit;
+}

@@ -1,0 +1,17 @@
+# Apache config for https://eso.vse.cz/~zahk01/sp2/
+# Sends every URL that isn't a real file (e.g. /~zahk01/sp2/day/2026-12-05) to index.html,
+# so Vue Router can handle it and page refreshes don't end in 404.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /~zahk01/sp2/
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . index.html [L]
+</IfModule>
+
+# Fallback if mod_rewrite is not available (the page still loads, but with a 404 status).
+<IfModule !mod_rewrite.c>
+  ErrorDocument 404 /~zahk01/sp2/index.html
+</IfModule>
