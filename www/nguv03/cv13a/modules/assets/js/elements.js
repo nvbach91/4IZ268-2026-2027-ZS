@@ -1,0 +1,1 @@
+export const photosList = document.querySelector('#photos');
