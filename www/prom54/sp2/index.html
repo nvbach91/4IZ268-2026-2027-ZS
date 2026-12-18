@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- Načtení knihovny jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Náš skript (musí být AŽ PO jQuery) -->
+    <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <section id="page-intro">
+            <h1>My recipe book</h1>
+            <form id="search-form">
+                <input type="text" id="search-input" placeholder="Search recipes...">
+                <button type="submit">Search</button>
+            </form>
+            <button id="my-favorites">My favorites</button>
+
+            <div id="search-results"></div>
+        </section>
+
+        <section id="favorite-recipes" class="hidden">
+            <h1>My favorite recipes</h1>
+            <div class="recipe-miniature"></div>
+            <div class="rewiev"></div>
+        </section>
+
+        <section id="recipe" class="hidden">
+            <h1 id="recipe-name"> </h1>
+
+            <table id="recipe-info">
+                <tr>
+                    <td id="category"></td>
+                </tr>
+                <tr>
+                    <td id="area"></td>
+                </tr>
+                <tr>
+                    <td id="tutorial-link"></td>
+                </tr>
+            </table>
+
+            <div class="ingredients">Ingredients</div>
+            <div class="my-notes">Notes</div>
+            <div class="recipe-picture">
+                <img src="">
+            </div>
+            <div class="instructions">Instructions</div>
+        </section>
+    </main>
+    <script src="assets/js/main.js"></script>
+    <!-- musí být na konci, jinak by se kod spustil ještě před načtením stránky -->
+</body>
+
+<footer>
+    <p>&copy; 2026 Martina Prostecká | ZS 2026/27</p>
+</footer>
+
+</html>
