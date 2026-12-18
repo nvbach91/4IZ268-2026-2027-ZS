@@ -1,0 +1,129 @@
+.decklist p {
+  margin: 0;
+}
+
+.decklist h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.875rem;
+  break-after: avoid;
+}
+
+.previews {
+  display: none;
+}
+
+@media screen and (min-width: 48rem) {
+  .decklist {
+    margin-top: 2rem;
+    columns: 13rem;
+  }
+}
+
+@media screen and (min-width: 75rem) {
+  .primer article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: 3rem;
+  }
+
+  .primer article > * {
+    grid-column: 1;
+  }
+
+  .primer article > .decklist {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+  }
+
+  .decklist {
+    margin-top: 0;
+    columns: auto;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+@media screen and (hover: hover) and (min-width: 48rem) {
+  .previews {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    box-sizing: border-box;
+    min-height: 31rem;
+    margin-top: 1.5rem;
+    padding: 0.25rem;
+    border: 12px solid transparent;
+    border-image: url("../img/box-dashed.svg") 12 / 12px round;
+    color: var(--pencil);
+    font-family: var(--hand);
+  }
+
+  .previews h2 {
+    display: block;
+    text-align: center;
+  }
+
+  .card-preview {
+    grid-area: 2 / 1;
+    background: var(--paper);
+  }
+
+  .card-preview[data-preview="empty"] {
+    display: grid;
+    align-content: start;
+  }
+
+  .card-preview[data-preview="empty"] > * {
+    grid-area: 1 / 1;
+  }
+
+  .card-preview[data-preview="empty"] p {
+    place-self: center;
+    max-width: 9rem;
+    text-align: center;
+  }
+
+  .card-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 484 / 660;
+    margin-bottom: 0.5rem;
+    background: url("../img/loading.svg") center / 100% 100% no-repeat;
+  }
+
+  .card-preview p {
+    margin: 0 0 0.25rem;
+  }
+}
+
+@media print {
+  .decklist {
+    break-before: page;
+    columns: 2;
+    column-gap: 2rem;
+    font-size: 8pt;
+    line-height: 1.25;
+  }
+
+  .decklist h2,
+  .decklist > p {
+    column-span: all;
+  }
+
+  .decklist > p {
+    margin-bottom: 0.75rem;
+  }
+
+  .decklist h3 {
+    margin: 0.5rem 0 0;
+    font-size: inherit;
+  }
+
+  .decklist ul {
+    break-inside: avoid;
+  }
+}

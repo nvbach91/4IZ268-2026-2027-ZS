@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Primer for my Naru Meha, Master Wizard Commander deck: game plan, combos, tutors and card choices">
+  <meta name="author" content="Jan Jurka">
+  <title>Mitotically Manipulated | Naru Meha, Master Wizard</title>
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/primer.css">
+  <link rel="stylesheet" href="../../assets/css/card-previews.css">
+  <link rel="icon" href="../../assets/img/favicon.png" type="image/png">
+</head>
+
+<body>
+  <header>
+    <p><a href="../../">Mitotically Manipulated</a></p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../../">Home</a></li>
+        <li>
+          <a href="../">Primers</a>
+          <ul>
+            <li>
+              <a href="../azami/">Azami, Lady of Scrolls</a>
+            </li>
+            <li>
+              <a href="../ayara/">Ayara, First of Locthwain</a>
+            </li>
+            <li>
+              <a href="./" aria-current="page">Naru Meha, Master Wizard</a>
+            </li>
+          </ul>
+        </li>
+        <li><a href="../../glossary/">Glossary</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="with-sidebar primer">
+    <aside class="sidebar">
+      <nav aria-label="Table of contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#game-plan">Game plan</a></li>
+          <li><a href="#combos">Combos</a></li>
+          <li><a href="#tutors">Tutors</a></li>
+          <li><a href="#exclusions">Notable exclusions</a></li>
+          <li><a href="#decklist">Decklist</a></li>
+        </ol>
+      </nav>
+
+      <section class="previews" aria-label="Card preview">
+        <h2 hidden>Card preview</h2>
+        <div class="card-preview" data-preview="empty" hidden>
+          <img src="../../assets/img/cards/card-empty.avif" alt="" width="484" height="660">
+          <p>Hover over a card name to see what it does.</p>
+        </div>
+        <div class="card-preview" data-preview="academy-ruins-plst-2xm-309" hidden>
+          <img src="../../assets/img/cards/academy-ruins-plst-2xm-309.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Academy Ruins</strong></p>
+          <p>Legendary Land</p>
+          <p>{T}: Add {C}.</p>
+          <p>{1}{U}, {T}: Put target artifact card from your graveyard on top of your library.</p>
+        </div>
+        <div class="card-preview" data-preview="aether-channeler-j25-283" hidden>
+          <img src="../../assets/img/cards/aether-channeler-j25-283.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Aether Channeler</strong> {2}{U}</p>
+          <p>Creature — Human Wizard 2/1</p>
+          <p>When this creature enters, choose one —</p>
+          <p>• Create a 1/1 white Bird creature token with flying.</p>
+          <p>• Return another target nonland permanent to its owner's hand.</p>
+          <p>• Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="aether-vial-2x2-298" hidden>
+          <img src="../../assets/img/cards/aether-vial-2x2-298.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Aether Vial</strong> {1}</p>
+          <p>Artifact</p>
+          <p>At the beginning of your upkeep, you may put a charge counter on this artifact.</p>
+          <p>{T}: You may put a creature card with mana value equal to the number of charge counters on this artifact
+            from your hand onto the battlefield.</p>
+        </div>
+        <div class="card-preview" data-preview="agna-qel-a-tla-264" hidden>
+          <img src="../../assets/img/cards/agna-qel-a-tla-264.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Agna Qel'a</strong></p>
+          <p>Land</p>
+          <p>This land enters tapped unless you control a basic land.</p>
+          <p>{T}: Add {U}.</p>
+          <p>{2}{U}, {T}: Draw a card, then discard a card.</p>
+        </div>
+        <div class="card-preview" data-preview="altar-of-the-brood-ktk-216" hidden>
+          <img src="../../assets/img/cards/altar-of-the-brood-ktk-216.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Altar of the Brood</strong> {1}</p>
+          <p>Artifact</p>
+          <p>Whenever another permanent you control enters, each opponent mills a card.</p>
+        </div>
+        <div class="card-preview" data-preview="ancestral-vision-tdc-144" hidden>
+          <img src="../../assets/img/cards/ancestral-vision-tdc-144.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Ancestral Vision</strong></p>
+          <p>Sorcery</p>
+          <p>Suspend 4—{U} (Rather than cast this card from your hand, pay {U} and exile it with four time counters on
+            it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it
+            without paying its mana cost.)</p>
+          <p>Target player draws three cards.</p>
+        </div>
+        <div class="card-preview" data-preview="arcane-denial-m3c-176" hidden>
+          <img src="../../assets/img/cards/arcane-denial-m3c-176.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Arcane Denial</strong> {1}{U}</p>
+          <p>Instant</p>
+          <p>Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.
+          </p>
+          <p>You draw a card at the beginning of the next turn's upkeep.</p>
+        </div>
+        <div class="card-preview" data-preview="arcane-signet-m3c-283" hidden>
+          <img src="../../assets/img/cards/arcane-signet-m3c-283.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Arcane Signet</strong> {2}</p>
+          <p>Artifact</p>
+          <p>{T}: Add one mana of any color in your commander's color identity.</p>
+        </div>
+        <div class="card-preview" data-preview="as-foretold-akh-42" hidden>
+          <img src="../../assets/img/cards/as-foretold-akh-42.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>As Foretold</strong> {2}{U}</p>
+          <p>Enchantment</p>
+          <p>At the beginning of your upkeep, put a time counter on this enchantment.</p>
+          <p>Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or
+            less, where X is the number of time counters on this enchantment.</p>
+        </div>
+        <div class="card-preview" data-preview="augur-of-bolas-m13-43" hidden>
+          <img src="../../assets/img/cards/augur-of-bolas-m13-43.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Augur of Bolas</strong> {1}{U}</p>
+          <p>Creature — Merfolk Wizard 1/3</p>
+          <p>When this creature enters, look at the top three cards of your library. You may reveal an instant or
+            sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in any
+            order.</p>
+        </div>
+        <div class="card-preview" data-preview="back-to-basics-uma-46" hidden>
+          <img src="../../assets/img/cards/back-to-basics-uma-46.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Back to Basics</strong> {2}{U}</p>
+          <p>Enchantment</p>
+          <p>Nonbasic lands don't untap during their controllers' untap steps.</p>
+        </div>
+        <div class="card-preview" data-preview="brainstorm-plst-a25-46" hidden>
+          <img src="../../assets/img/cards/brainstorm-plst-a25-46.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Brainstorm</strong> {U}</p>
+          <p>Instant</p>
+          <p>Draw three cards, then put two cards from your hand on top of your library in any order.</p>
+        </div>
+        <div class="card-preview" data-preview="cackling-counterpart-mm3-32" hidden>
+          <img src="../../assets/img/cards/cackling-counterpart-mm3-32.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Cackling Counterpart</strong> {1}{U}{U}</p>
+          <p>Instant</p>
+          <p>Create a token that's a copy of target creature you control.</p>
+          <p>Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)</p>
+        </div>
+        <div class="card-preview" data-preview="circuit-mender-blc-267" hidden>
+          <img src="../../assets/img/cards/circuit-mender-blc-267.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Circuit Mender</strong> {3}</p>
+          <p>Artifact Creature — Insect 2/3</p>
+          <p>When this creature enters, you gain 2 life.</p>
+          <p>When this creature leaves the battlefield, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="cloudkin-seer-j25-300" hidden>
+          <img src="../../assets/img/cards/cloudkin-seer-j25-300.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Cloudkin Seer</strong> {2}{U}</p>
+          <p>Creature — Elemental Wizard 2/1</p>
+          <p>Flying</p>
+          <p>When this creature enters, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="conjurer-s-closet-drc-126" hidden>
+          <img src="../../assets/img/cards/conjurer-s-closet-drc-126.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Conjurer's Closet</strong> {5}</p>
+          <p>Artifact</p>
+          <p>At the beginning of your end step, you may exile target creature you control, then return that card to the
+            battlefield under your control.</p>
+        </div>
+        <div class="card-preview" data-preview="consider-mid-44" hidden>
+          <img src="../../assets/img/cards/consider-mid-44.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Consider</strong> {U}</p>
+          <p>Instant</p>
+          <p>Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)</p>
+          <p>Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="cyclonic-rift-rvr-40" hidden>
+          <img src="../../assets/img/cards/cyclonic-rift-rvr-40.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Cyclonic Rift</strong> {1}{U}</p>
+          <p>Instant</p>
+          <p>Return target nonland permanent you don't control to its owner's hand.</p>
+          <p>Overload {6}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to
+            "each.")</p>
+        </div>
+        <div class="card-preview" data-preview="displace-plst-emn-55" hidden>
+          <img src="../../assets/img/cards/displace-plst-emn-55.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Displace</strong> {2}{U}</p>
+          <p>Instant</p>
+          <p>Exile up to two target creatures you control, then return those cards to the battlefield under their
+            owner's control.</p>
+        </div>
+        <div class="card-preview" data-preview="dour-port-mage-blb-47" hidden>
+          <img src="../../assets/img/cards/dour-port-mage-blb-47.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Dour Port-Mage</strong> {1}{U}</p>
+          <p>Creature — Frog Wizard 1/3</p>
+          <p>Whenever one or more other creatures you control leave the battlefield without dying, draw a card.</p>
+          <p>{1}{U}, {T}: Return another target creature you control to its owner's hand.</p>
+        </div>
+        <div class="card-preview" data-preview="echocasting-symposium-sos-44" hidden>
+          <img src="../../assets/img/cards/echocasting-symposium-sos-44.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Echocasting Symposium</strong> {4}{U}{U}</p>
+          <p>Sorcery — Lesson</p>
+          <p>Target player creates a token that's a copy of target creature you control.</p>
+          <p>Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it
+            from exile without paying its mana cost at the beginning of each of your first main phases.)</p>
+        </div>
+        <div class="card-preview" data-preview="eldrazi-skyspawner-plst-bfz-58" hidden>
+          <img src="../../assets/img/cards/eldrazi-skyspawner-plst-bfz-58.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Eldrazi Skyspawner</strong> {2}{U}</p>
+          <p>Creature — Eldrazi Drone 2/1</p>
+          <p>Devoid (This card has no color.)</p>
+          <p>Flying</p>
+          <p>When this creature enters, create a 1/1 colorless Eldrazi Scion creature token. It has "Sacrifice this
+            token: Add {C}."</p>
+        </div>
+        <div class="card-preview" data-preview="engulf-the-shore-ddt-5" hidden>
+          <img src="../../assets/img/cards/engulf-the-shore-ddt-5.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Engulf the Shore</strong> {3}{U}</p>
+          <p>Instant</p>
+          <p>Return to their owners' hands all creatures with toughness less than or equal to the number of Islands you
+            control.</p>
+        </div>
+        <div class="card-preview" data-preview="essence-flux-soi-61" hidden>
+          <img src="../../assets/img/cards/essence-flux-soi-61.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Essence Flux</strong> {U}</p>
+          <p>Instant</p>
+          <p>Exile target creature you control, then return that card to the battlefield under its owner's control. If
+            it's a Spirit, put a +1/+1 counter on it.</p>
+        </div>
+        <div class="card-preview" data-preview="evacuation-9ed-75" hidden>
+          <img src="../../assets/img/cards/evacuation-9ed-75.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Evacuation</strong> {3}{U}{U}</p>
+          <p>Instant</p>
+          <p>Return all creatures to their owners' hands.</p>
+        </div>
+        <div class="card-preview" data-preview="explore-tle-259" hidden>
+          <img src="../../assets/img/cards/explore-tle-259.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Explore</strong> {1}{G}</p>
+          <p>Sorcery</p>
+          <p>You may play an additional land this turn.</p>
+          <p>Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="extraplanar-lens-cmm-381" hidden>
+          <img src="../../assets/img/cards/extraplanar-lens-cmm-381.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Extraplanar Lens</strong> {3}</p>
+          <p>Artifact</p>
+          <p>Imprint — When this artifact enters, you may exile target land you control.</p>
+          <p>Whenever a land with the same name as the exiled card is tapped for mana, its controller adds one mana of
+            any type that land produced.</p>
+        </div>
+        <div class="card-preview" data-preview="fact-or-fiction-clb-720" hidden>
+          <img src="../../assets/img/cards/fact-or-fiction-clb-720.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Fact or Fiction</strong> {3}{U}</p>
+          <p>Instant</p>
+          <p>Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile
+            into your hand and the other into your graveyard.</p>
+        </div>
+        <div class="card-preview" data-preview="fear-of-impostors-dsk-57" hidden>
+          <img src="../../assets/img/cards/fear-of-impostors-dsk-57.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Fear of Impostors</strong> {1}{U}{U}</p>
+          <p>Enchantment Creature — Nightmare 3/2</p>
+          <p>Flash</p>
+          <p>When this creature enters, counter target spell. Its controller manifests dread. (That player looks at the
+            top two cards of their library, then puts one onto the battlefield face down as a 2/2 creature and the other
+            into their graveyard. If it's a creature card, it can be turned face up any time for its mana cost.)</p>
+        </div>
+        <div class="card-preview" data-preview="fierce-guardianship-cmm-94" hidden>
+          <img src="../../assets/img/cards/fierce-guardianship-cmm-94.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Fierce Guardianship</strong> {2}{U}</p>
+          <p>Instant</p>
+          <p>If you control a commander, you may cast this spell without paying its mana cost.</p>
+          <p>Counter target noncreature spell.</p>
+        </div>
+        <div class="card-preview" data-preview="fountainport-blb-253" hidden>
+          <img src="../../assets/img/cards/fountainport-blb-253.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Fountainport</strong></p>
+          <p>Land</p>
+          <p>{T}: Add {C}.</p>
+          <p>{2}, {T}, Sacrifice a token: Draw a card.</p>
+          <p>{3}, {T}, Pay 1 life: Create a 1/1 blue Fish creature token.</p>
+          <p>{4}, {T}: Create a Treasure token.</p>
+        </div>
+        <div class="card-preview" data-preview="genesis-chamber-bbd-235" hidden>
+          <img src="../../assets/img/cards/genesis-chamber-bbd-235.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Genesis Chamber</strong> {2}</p>
+          <p>Artifact</p>
+          <p>Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1
+            colorless Myr artifact creature token.</p>
+        </div>
+        <div class="card-preview" data-preview="ghostly-flicker-cmm-98" hidden>
+          <img src="../../assets/img/cards/ghostly-flicker-cmm-98.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Ghostly Flicker</strong> {2}{U}</p>
+          <p>Instant</p>
+          <p>Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield
+            under your control.</p>
+        </div>
+        <div class="card-preview" data-preview="golden-argosy-dmu-230" hidden>
+          <img src="../../assets/img/cards/golden-argosy-dmu-230.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Golden Argosy</strong> {4}</p>
+          <p>Legendary Artifact — Vehicle 3/6</p>
+          <p>Whenever Golden Argosy attacks, exile each creature that crewed it this turn. Return them to the
+            battlefield tapped under their owner's control at the beginning of the next end step.</p>
+          <p>Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an
+            artifact creature until end of turn.)</p>
+        </div>
+        <div class="card-preview" data-preview="gossip-s-talent-blb-51" hidden>
+          <img src="../../assets/img/cards/gossip-s-talent-blb-51.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Gossip's Talent</strong> {1}{U}</p>
+          <p>Enchantment — Class</p>
+          <p>(Gain the next level as a sorcery to add its ability.)</p>
+          <p>Whenever a creature you control enters, surveil 1.</p>
+          <p>{1}{U}: Level 2</p>
+          <p>Whenever you attack, target attacking creature with power 3 or less can't be blocked this turn.</p>
+          <p>{3}{U}: Level 3</p>
+          <p>Whenever a creature you control deals combat damage to a player, you may exile it, then return it to the
+            battlefield under its owner's control.</p>
+        </div>
+        <div class="card-preview" data-preview="high-tide-fem-18c" hidden>
+          <img src="../../assets/img/cards/high-tide-fem-18c.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>High Tide</strong> {U}</p>
+          <p>Instant</p>
+          <p>Until end of turn, whenever a player taps an Island for mana, that player adds an additional {U}.</p>
+        </div>
+        <div class="card-preview" data-preview="hope-ender-coatl-mh3-64" hidden>
+          <img src="../../assets/img/cards/hope-ender-coatl-mh3-64.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Hope-Ender Coatl</strong> {2}{U}</p>
+          <p>Creature — Eldrazi Snake 2/2</p>
+          <p>Devoid (This card has no color.)</p>
+          <p>Flash</p>
+          <p>When you cast this spell, counter target spell an opponent controls unless they pay {1}.</p>
+          <p>Flying</p>
+        </div>
+        <div class="card-preview" data-preview="hydroelectric-specimen-mh3-240" hidden>
+          <img src="../../assets/img/cards/hydroelectric-specimen-mh3-240.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Hydroelectric Specimen</strong> {2}{U}</p>
+          <p>Creature — Weird 1/4</p>
+          <p>Flash</p>
+          <p>When this creature enters, you may change the target of target instant or sorcery spell with a single
+            target to this creature.</p>
+          <p><strong>Hydroelectric Laboratory</strong></p>
+          <p>Land</p>
+          <p>As this land enters, you may pay 3 life. If you don't, it enters tapped.</p>
+          <p>{T}: Add {U}.</p>
+        </div>
+        <div class="card-preview" data-preview="into-the-flood-maw-blb-52" hidden>
+          <img src="../../assets/img/cards/into-the-flood-maw-blb-52.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Into the Flood Maw</strong> {U}</p>
+          <p>Instant</p>
+          <p>Gift a tapped Fish (You may promise an opponent a gift as you cast this spell. If you do, they create a
+            tapped 1/1 blue Fish creature token before its other effects.)</p>
+          <p>Return target creature an opponent controls to its owner's hand. If the gift was promised, instead return
+            target nonland permanent an opponent controls to its owner's hand.</p>
+        </div>
+        <div class="card-preview" data-preview="mechanized-production-aer-38" hidden>
+          <img src="../../assets/img/cards/mechanized-production-aer-38.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Mechanized Production</strong> {2}{U}{U}</p>
+          <p>Enchantment — Aura</p>
+          <p>Enchant artifact you control</p>
+          <p>At the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control
+            eight or more artifacts with the same name as one another, you win the game.</p>
+        </div>
+        <div class="card-preview" data-preview="memory-deluge-inr-361" hidden>
+          <img src="../../assets/img/cards/memory-deluge-inr-361.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Memory Deluge</strong> {2}{U}{U}</p>
+          <p>Instant</p>
+          <p>Look at the top X cards of your library, where X is the amount of mana spent to cast this spell. Put two of
+            them into your hand and the rest on the bottom of your library in a random order.</p>
+          <p>Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)</p>
+        </div>
+        <div class="card-preview" data-preview="merchant-of-secrets-8ed-90" hidden>
+          <img src="../../assets/img/cards/merchant-of-secrets-8ed-90.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Merchant of Secrets</strong> {2}{U}</p>
+          <p>Creature — Human Wizard 1/1</p>
+          <p>When this creature enters, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="merchant-scroll-8ed-91" hidden>
+          <img src="../../assets/img/cards/merchant-scroll-8ed-91.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Merchant Scroll</strong> {1}{U}</p>
+          <p>Sorcery</p>
+          <p>Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="mind-stone-blc-280" hidden>
+          <img src="../../assets/img/cards/mind-stone-blc-280.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Mind Stone</strong> {2}</p>
+          <p>Artifact</p>
+          <p>{T}: Add {C}.</p>
+          <p>{1}, {T}, Sacrifice this artifact: Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="misleading-signpost-woc-11" hidden>
+          <img src="../../assets/img/cards/misleading-signpost-woc-11.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Misleading Signpost</strong> {2}{U}</p>
+          <p>Artifact</p>
+          <p>Flash</p>
+          <p>When this artifact enters during the declare attackers step, you may reselect which player or permanent
+            target attacking creature is attacking. (It can't attack its controller or their permanents.)</p>
+          <p>{T}: Add {U}.</p>
+        </div>
+        <div class="card-preview" data-preview="mitotic-manipulation-mbs-27" hidden>
+          <img src="../../assets/img/cards/mitotic-manipulation-mbs-27.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Mitotic Manipulation</strong> {1}{U}{U}</p>
+          <p>Sorcery</p>
+          <p>Look at the top seven cards of your library. You may put one of those cards onto the battlefield if it has
+            the same name as a permanent. Put the rest on the bottom of your library in any order.</p>
+        </div>
+        <div class="card-preview" data-preview="mox-diamond-tpr-228" hidden>
+          <img src="../../assets/img/cards/mox-diamond-tpr-228.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Mox Diamond</strong> {0}</p>
+          <p>Artifact</p>
+          <p>If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the
+            battlefield. If you don't, put it into its owner's graveyard.</p>
+          <p>{T}: Add one mana of any color.</p>
+        </div>
+        <div class="card-preview" data-preview="mox-tantalite-mh1-226" hidden>
+          <img src="../../assets/img/cards/mox-tantalite-mh1-226.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Mox Tantalite</strong></p>
+          <p>Artifact</p>
+          <p>Suspend 3—{0} (Rather than cast this card from your hand, pay {0} and exile it with three time counters on
+            it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it
+            without paying its mana cost.)</p>
+          <p>{T}: Add one mana of any color.</p>
+        </div>
+        <div class="card-preview" data-preview="mulldrifter-ecc-67" hidden>
+          <img src="../../assets/img/cards/mulldrifter-ecc-67.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Mulldrifter</strong> {4}{U}</p>
+          <p>Creature — Elemental 2/2</p>
+          <p>Flying</p>
+          <p>When this creature enters, draw two cards.</p>
+          <p>Evoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)</p>
+        </div>
+        <div class="card-preview" data-preview="myriad-landscape-dsc-289" hidden>
+          <img src="../../assets/img/cards/myriad-landscape-dsc-289.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Myriad Landscape</strong></p>
+          <p>Land</p>
+          <p>This land enters tapped.</p>
+          <p>{T}: Add {C}.</p>
+          <p>{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type,
+            put them onto the battlefield tapped, then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="mystic-remora-dmr-59" hidden>
+          <img src="../../assets/img/cards/mystic-remora-dmr-59.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Mystic Remora</strong> {U}</p>
+          <p>Enchantment</p>
+          <p>Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then
+            sacrifice it unless you pay its upkeep cost for each age counter on it.)</p>
+          <p>Whenever an opponent casts a noncreature spell, you may draw a card unless that player pays {4}.</p>
+        </div>
+        <div class="card-preview" data-preview="mystic-sanctuary-soc-388" hidden>
+          <img src="../../assets/img/cards/mystic-sanctuary-soc-388.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Mystic Sanctuary</strong></p>
+          <p>Land — Island</p>
+          <p>({T}: Add {U}.)</p>
+          <p>This land enters tapped unless you control three or more other Islands.</p>
+          <p>When this land enters untapped, you may put target instant or sorcery card from your graveyard on top of
+            your library.</p>
+        </div>
+        <div class="card-preview" data-preview="naru-meha-master-wizard-c21-124" hidden>
+          <img src="../../assets/img/cards/naru-meha-master-wizard-c21-124.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Naru Meha, Master Wizard</strong> {2}{U}{U}</p>
+          <p>Legendary Creature — Human Wizard 3/3</p>
+          <p>Flash</p>
+          <p>When Naru Meha enters, copy target instant or sorcery spell you control. You may choose new targets for the
+            copy.</p>
+          <p>Other Wizards you control get +1/+1.</p>
+        </div>
+        <div class="card-preview" data-preview="opt-inv-64" hidden>
+          <img src="../../assets/img/cards/opt-inv-64.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Opt</strong> {U}</p>
+          <p>Instant</p>
+          <p>Scry 1. (Look at the top card of your library. You may put that card on the bottom.)</p>
+          <p>Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="otawara-soaring-city-neo-271" hidden>
+          <img src="../../assets/img/cards/otawara-soaring-city-neo-271.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Otawara, Soaring City</strong></p>
+          <p>Legendary Land</p>
+          <p>{T}: Add {U}.</p>
+          <p>Channel — {3}{U}, Discard this card: Return target artifact, creature, enchantment, or planeswalker to its
+            owner's hand. This ability costs {1} less to activate for each legendary creature you control.</p>
+        </div>
+        <div class="card-preview" data-preview="overwhelmed-apprentice-j22-333" hidden>
+          <img src="../../assets/img/cards/overwhelmed-apprentice-j22-333.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Overwhelmed Apprentice</strong> {U}</p>
+          <p>Creature — Human Wizard 1/2</p>
+          <p>When this creature enters, each opponent mills two cards. Then you scry 2. (Look at the top two cards of
+            your library, then put any number of them on the bottom and the rest on top in any order.)</p>
+        </div>
+        <div class="card-preview" data-preview="planar-incision-neo-72" hidden>
+          <img src="../../assets/img/cards/planar-incision-neo-72.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Planar Incision</strong> {1}{U}</p>
+          <p>Instant</p>
+          <p>Exile target artifact or creature, then return it to the battlefield under its owner's control with a +1/+1
+            counter on it.</p>
+        </div>
+        <div class="card-preview" data-preview="ponder-tdc-159" hidden>
+          <img src="../../assets/img/cards/ponder-tdc-159.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Ponder</strong> {U}</p>
+          <p>Sorcery</p>
+          <p>Look at the top three cards of your library, then put them back in any order. You may shuffle.</p>
+          <p>Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="preordain-cmr-84" hidden>
+          <img src="../../assets/img/cards/preordain-cmr-84.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Preordain</strong> {U}</p>
+          <p>Sorcery</p>
+          <p>Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of
+            them on the bottom and the rest on top in any order.)</p>
+        </div>
+        <div class="card-preview" data-preview="rhystic-study-j22-114" hidden>
+          <img src="../../assets/img/cards/rhystic-study-j22-114.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Rhystic Study</strong> {2}{U}</p>
+          <p>Enchantment</p>
+          <p>Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.</p>
+        </div>
+        <div class="card-preview" data-preview="riptide-laboratory-mh2-303" hidden>
+          <img src="../../assets/img/cards/riptide-laboratory-mh2-303.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Riptide Laboratory</strong></p>
+          <p>Land</p>
+          <p>{T}: Add {C}.</p>
+          <p>{1}{U}, {T}: Return target Wizard you control to its owner's hand.</p>
+        </div>
+        <div class="card-preview" data-preview="roll-roll-roll-roll-hob-54" hidden>
+          <img src="../../assets/img/cards/roll-roll-roll-roll-hob-54.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Roll-Roll-Roll-Roll</strong> {2}{U}</p>
+          <p>Enchantment — Saga</p>
+          <p>(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)</p>
+          <p>I, II, III, IV — Exile up to one target creature or land you control. If you do, return it to the
+            battlefield under its owner's control at the beginning of the next end step.</p>
+        </div>
+        <div class="card-preview" data-preview="sage-s-row-denizen-m20-73" hidden>
+          <img src="../../assets/img/cards/sage-s-row-denizen-m20-73.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Sage's Row Denizen</strong> {2}{U}</p>
+          <p>Creature — Vedalken Wizard 2/3</p>
+          <p>Whenever another blue creature you control enters, target player mills two cards.</p>
+        </div>
+        <div class="card-preview" data-preview="sapphire-medallion-mh3-296" hidden>
+          <img src="../../assets/img/cards/sapphire-medallion-mh3-296.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Sapphire Medallion</strong> {2}</p>
+          <p>Artifact</p>
+          <p>Blue spells you cast cost {1} less to cast.</p>
+        </div>
+        <div class="card-preview" data-preview="savor-the-moment-shm-50" hidden>
+          <img src="../../assets/img/cards/savor-the-moment-shm-50.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Savor the Moment</strong> {1}{U}{U}</p>
+          <p>Sorcery</p>
+          <p>Take an extra turn after this one. Skip the untap step of that turn.</p>
+        </div>
+        <div class="card-preview" data-preview="sea-gate-oracle-khc-43" hidden>
+          <img src="../../assets/img/cards/sea-gate-oracle-khc-43.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Sea Gate Oracle</strong> {2}{U}</p>
+          <p>Creature — Human Wizard 1/3</p>
+          <p>When this creature enters, look at the top two cards of your library. Put one of them into your hand and
+            the other on the bottom of your library.</p>
+        </div>
+        <div class="card-preview" data-preview="serum-visionary-mh3-69" hidden>
+          <img src="../../assets/img/cards/serum-visionary-mh3-69.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Serum Visionary</strong> {2}{U}</p>
+          <p>Creature — Vedalken Wizard 2/2</p>
+          <p>When this creature enters, draw a card, then scry 2.</p>
+        </div>
+        <div class="card-preview" data-preview="sink-into-stupor-mh3-241" hidden>
+          <img src="../../assets/img/cards/sink-into-stupor-mh3-241.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Sink into Stupor</strong> {1}{U}{U}</p>
+          <p>Instant</p>
+          <p>Return target spell or nonland permanent an opponent controls to its owner's hand.</p>
+          <p><strong>Soporific Springs</strong></p>
+          <p>Land</p>
+          <p>As this land enters, you may pay 3 life. If you don't, it enters tapped.</p>
+          <p>{T}: Add {U}.</p>
+        </div>
+        <div class="card-preview" data-preview="siren-s-ruse-xln-80" hidden>
+          <img src="../../assets/img/cards/siren-s-ruse-xln-80.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Siren's Ruse</strong> {1}{U}</p>
+          <p>Instant</p>
+          <p>Exile target creature you control, then return that card to the battlefield under its owner's control. If a
+            Pirate was exiled this way, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="sky-diamond-scd-273" hidden>
+          <img src="../../assets/img/cards/sky-diamond-scd-273.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Sky Diamond</strong> {2}</p>
+          <p>Artifact</p>
+          <p>This artifact enters tapped.</p>
+          <p>{T}: Add {U}.</p>
+        </div>
+        <div class="card-preview" data-preview="skycoach-conductor-all-aboard-sos-67" hidden>
+          <img src="../../assets/img/cards/skycoach-conductor-all-aboard-sos-67.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Skycoach Conductor</strong> {2}{U}</p>
+          <p>Creature — Bird Pilot 2/3</p>
+          <p>Flash</p>
+          <p>Flying, vigilance</p>
+          <p>This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares
+            it.)</p>
+          <p><strong>All Aboard</strong> {U}</p>
+          <p>Instant</p>
+          <p>Exile target non-Pilot creature you control, then return that card to the battlefield under its owner's
+            control.</p>
+        </div>
+        <div class="card-preview" data-preview="sleight-of-hand-9ed-99" hidden>
+          <img src="../../assets/img/cards/sleight-of-hand-9ed-99.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Sleight of Hand</strong> {U}</p>
+          <p>Sorcery</p>
+          <p>Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of
+            your library.</p>
+        </div>
+        <div class="card-preview" data-preview="snapcaster-mage-plst-isd-78" hidden>
+          <img src="../../assets/img/cards/snapcaster-mage-plst-isd-78.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Snapcaster Mage</strong> {1}{U}</p>
+          <p>Creature — Human Wizard 2/1</p>
+          <p>Flash</p>
+          <p>When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of
+            turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its
+            flashback cost. Then exile it.)</p>
+        </div>
+        <div class="card-preview" data-preview="snow-covered-island-j22-833" hidden>
+          <img src="../../assets/img/cards/snow-covered-island-j22-833.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Snow-Covered Island</strong></p>
+          <p>Basic Snow Land — Island</p>
+          <p>({T}: Add {U}.)</p>
+        </div>
+        <div class="card-preview" data-preview="sol-ring-m3c-305" hidden>
+          <img src="../../assets/img/cards/sol-ring-m3c-305.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Sol Ring</strong> {1}</p>
+          <p>Artifact</p>
+          <p>{T}: Add {C}{C}.</p>
+        </div>
+        <div class="card-preview" data-preview="solemn-simulacrum-c14-271" hidden>
+          <img src="../../assets/img/cards/solemn-simulacrum-c14-271.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Solemn Simulacrum</strong> {4}</p>
+          <p>Artifact Creature — Golem 2/2</p>
+          <p>When this creature enters, you may search your library for a basic land card, put that card onto the
+            battlefield tapped, then shuffle.</p>
+          <p>When this creature dies, you may draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="splash-portal-blb-74" hidden>
+          <img src="../../assets/img/cards/splash-portal-blb-74.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Splash Portal</strong> {U}</p>
+          <p>Sorcery</p>
+          <p>Exile target creature you control, then return it to the battlefield under its owner's control. If that
+            creature is a Bird, Frog, Otter, or Rat, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="step-through-mh2-66" hidden>
+          <img src="../../assets/img/cards/step-through-mh2-66.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Step Through</strong> {3}{U}{U}</p>
+          <p>Sorcery</p>
+          <p>Return two target creatures to their owners' hands.</p>
+          <p>Wizardcycling {2} ({2}, Discard this card: Search your library for a Wizard card, reveal it, put it into
+            your hand, then shuffle.)</p>
+        </div>
+        <div class="card-preview" data-preview="stock-up-dft-67" hidden>
+          <img src="../../assets/img/cards/stock-up-dft-67.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Stock Up</strong> {2}{U}</p>
+          <p>Sorcery</p>
+          <p>Look at the top five cards of your library. Put two of them into your hand and the rest on the bottom of
+            your library in any order.</p>
+        </div>
+        <div class="card-preview" data-preview="sunscorched-desert-akh-249" hidden>
+          <img src="../../assets/img/cards/sunscorched-desert-akh-249.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Sunscorched Desert</strong></p>
+          <p>Land — Desert</p>
+          <p>When this land enters, it deals 1 damage to target player or planeswalker.</p>
+          <p>{T}: Add {C}.</p>
+        </div>
+        <div class="card-preview" data-preview="suspend-mh2-68" hidden>
+          <img src="../../assets/img/cards/suspend-mh2-68.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Suspend</strong> {U}</p>
+          <p>Instant</p>
+          <p>Exile target creature and put two time counters on it. If it doesn't have suspend, it gains suspend. (At
+            the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they may play it
+            without paying its mana cost. If it's a creature, it has haste.)</p>
+        </div>
+        <div class="card-preview" data-preview="sword-of-hearth-and-home-mh2-238" hidden>
+          <img src="../../assets/img/cards/sword-of-hearth-and-home-mh2-238.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Sword of Hearth and Home</strong> {3}</p>
+          <p>Artifact — Equipment</p>
+          <p>Equipped creature gets +2/+2 and has protection from green and from white.</p>
+          <p>Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then
+            search your library for a basic land card. Put both cards onto the battlefield under your control, then
+            shuffle.</p>
+          <p>Equip {2}</p>
+        </div>
+        <div class="card-preview" data-preview="thalakos-seer-tmp-94" hidden>
+          <img src="../../assets/img/cards/thalakos-seer-tmp-94.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Thalakos Seer</strong> {U}{U}</p>
+          <p>Creature — Thalakos Wizard 1/1</p>
+          <p>Shadow (This creature can block or be blocked by only creatures with shadow.)</p>
+          <p>When this creature leaves the battlefield, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="thassa-deep-dwelling-thb-71" hidden>
+          <img src="../../assets/img/cards/thassa-deep-dwelling-thb-71.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Thassa, Deep-Dwelling</strong> {3}{U}</p>
+          <p>Legendary Enchantment Creature — God 6/5</p>
+          <p>Indestructible</p>
+          <p>As long as your devotion to blue is less than five, Thassa isn't a creature.</p>
+          <p>At the beginning of your end step, exile up to one other target creature you control, then return that card
+            to the battlefield under your control.</p>
+          <p>{3}{U}: Tap another target creature.</p>
+        </div>
+        <div class="card-preview" data-preview="three-steps-ahead-otj-75" hidden>
+          <img src="../../assets/img/cards/three-steps-ahead-otj-75.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Three Steps Ahead</strong> {U}</p>
+          <p>Instant</p>
+          <p>Spree (Choose one or more additional costs.)</p>
+          <p>+ {1}{U} — Counter target spell.</p>
+          <p>+ {3} — Create a token that's a copy of target artifact or creature you control.</p>
+          <p>+ {2} — Draw two cards, then discard a card.</p>
+        </div>
+        <div class="card-preview" data-preview="thundertrap-trainer-blb-78" hidden>
+          <img src="../../assets/img/cards/thundertrap-trainer-blb-78.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Thundertrap Trainer</strong> {1}{U}</p>
+          <p>Creature — Otter Wizard 1/2</p>
+          <p>Offspring {4} (You may pay an additional {4} as you cast this spell. If you do, when this creature enters,
+            create a 1/1 token copy of it.)</p>
+          <p>When this creature enters, look at the top four cards of your library. You may reveal a noncreature,
+            nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a
+            random order.</p>
+        </div>
+        <div class="card-preview" data-preview="tolaria-west-tsr-286" hidden>
+          <img src="../../assets/img/cards/tolaria-west-tsr-286.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Tolaria West</strong></p>
+          <p>Land</p>
+          <p>This land enters tapped.</p>
+          <p>{T}: Add {U}.</p>
+          <p>Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with mana value 0, reveal
+            it, put it into your hand, then shuffle. Transmute only as a sorcery.)</p>
+        </div>
+        <div class="card-preview" data-preview="tome-raider-plst-eld-68" hidden>
+          <img src="../../assets/img/cards/tome-raider-plst-eld-68.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Tome Raider</strong> {2}{U}</p>
+          <p>Creature — Faerie 1/1</p>
+          <p>Flying</p>
+          <p>When this creature enters, draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="tribute-mage-mh1-73" hidden>
+          <img src="../../assets/img/cards/tribute-mage-mh1-73.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Tribute Mage</strong> {2}{U}</p>
+          <p>Creature — Human Wizard 2/2</p>
+          <p>When this creature enters, you may search your library for an artifact card with mana value 2, reveal that
+            card, put it into your hand, then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="trinket-mage-plst-ddu-41" hidden>
+          <img src="../../assets/img/cards/trinket-mage-plst-ddu-41.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Trinket Mage</strong> {2}{U}</p>
+          <p>Creature — Human Wizard 2/2</p>
+          <p>When this creature enters, you may search your library for an artifact card with mana value 1 or less,
+            reveal that card, put it into your hand, then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="trophy-mage-ddu-42" hidden>
+          <img src="../../assets/img/cards/trophy-mage-ddu-42.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Trophy Mage</strong> {2}{U}</p>
+          <p>Creature — Human Wizard 2/2</p>
+          <p>When this creature enters, you may search your library for an artifact card with mana value 3, reveal it,
+            put it into your hand, then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="urza-s-cave-mh3-234" hidden>
+          <img src="../../assets/img/cards/urza-s-cave-mh3-234.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>Urza's Cave</strong></p>
+          <p>Land — Urza's Cave</p>
+          <p>{T}: Add {C}.</p>
+          <p>{3}, {T}, Sacrifice this land: Search your library for a land card, put it onto the battlefield tapped,
+            then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="venser-shaper-savant-2x2-66" hidden>
+          <img src="../../assets/img/cards/venser-shaper-savant-2x2-66.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Venser, Shaper Savant</strong> {2}{U}{U}</p>
+          <p>Legendary Creature — Human Wizard 2/2</p>
+          <p>Flash (You may cast this spell any time you could cast an instant.)</p>
+          <p>When Venser enters, return target spell or permanent to its owner's hand.</p>
+        </div>
+        <div class="card-preview" data-preview="war-room-soc-422" hidden>
+          <img src="../../assets/img/cards/war-room-soc-422.avif" alt="" width="484" height="660" loading="lazy">
+          <p><strong>War Room</strong></p>
+          <p>Land</p>
+          <p>{T}: Add {C}.</p>
+          <p>{3}, {T}, Pay life equal to the number of colors in your commanders' color identity: Draw a card.</p>
+        </div>
+        <div class="card-preview" data-preview="watcher-for-tomorrow-plst-mh1-76" hidden>
+          <img src="../../assets/img/cards/watcher-for-tomorrow-plst-mh1-76.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Watcher for Tomorrow</strong> {1}{U}</p>
+          <p>Creature — Human Wizard 2/1</p>
+          <p>Hideaway 4 (When this creature enters, look at the top four cards of your library, exile one face down,
+            then put the rest on the bottom in a random order.)</p>
+          <p>This creature enters tapped.</p>
+          <p>When this creature leaves the battlefield, put the exiled card into its owner's hand.</p>
+        </div>
+        <div class="card-preview" data-preview="wayfarer-s-bauble-m3c-315" hidden>
+          <img src="../../assets/img/cards/wayfarer-s-bauble-m3c-315.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Wayfarer's Bauble</strong> {1}</p>
+          <p>Artifact</p>
+          <p>{2}, {T}, Sacrifice this artifact: Search your library for a basic land card, put that card onto the
+            battlefield tapped, then shuffle.</p>
+        </div>
+        <div class="card-preview" data-preview="whir-of-invention-plst-aer-49" hidden>
+          <img src="../../assets/img/cards/whir-of-invention-plst-aer-49.avif" alt="" width="484" height="660"
+            loading="lazy">
+          <p><strong>Whir of Invention</strong> {X}{U}{U}{U}</p>
+          <p>Instant</p>
+          <p>Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana
+            abilities pays for {1}.)</p>
+          <p>Search your library for an artifact card with mana value X or less, put it onto the battlefield, then
+            shuffle.</p>
+        </div>
+      </section>
+    </aside>
+
+    <article>
+      <h1>Naru Meha, Master Wizard</h1>
+      <p class="note">Vibrating at 650 terahertz while the Eiffel 65 guy watches</p>
+      <figure class="photo">
+        <img src="../../assets/img/naru.webp" width="626" height="457"
+          alt="Ghostly Flicker with Naru Meha photoshopped in, holding Altar of the Brood while the blue alien thing from Eiffel 65 stands behind her">
+      </figure>
+
+      <section id="game-plan">
+        <h2>Game plan</h2>
+        <ol>
+          <li>
+            Incrementally generate resources
+            <ol>
+              <li><a href="../../glossary/#ramp">ramp</a></li>
+              <li>
+                drop creatures with <a href="../../glossary/#etb">ETBs</a>
+              </li>
+              <li>sculpt your hand</li>
+            </ol>
+          </li>
+          <li>
+            Try to keep some mana up, but it's mostly for bluffin, this deck
+            does not have that much
+            <a href="../../glossary/#interaction">interaction</a> and the
+            little you have should be used only when things go south. Don't
+            bother saving your permanents, rather make sure your opponents don't
+            just win while you're
+            <a href="https://scryfall.com/card/hob/54/roll-roll-roll-roll"
+              data-card="roll-roll-roll-roll-hob-54">Roll-Roll-Roll-Roll</a>ing
+            your
+            <a href="https://scryfall.com/card/c14/271/solemn-simulacrum" data-card="solemn-simulacrum-c14-271">Solemn
+              Simulacrum</a>
+          </li>
+          <li><a href="../../glossary/#flicker">Flicker</a> stuff</li>
+          <li>
+            Assemble one of the <a href="../../glossary/#combo">combos</a>
+          </li>
+        </ol>
+        <p class="note">
+          *Don't hold combo pieces, there are redundancies everywhere in this,
+          losing <a href="../../glossary/#tempo">tempo</a> is how you fumble.
+        </p>
+      </section>
+
+      <section id="combos">
+        <h2>Combos</h2>
+        <p>
+          This deck wants 2 things, Naru to oscillate at 650 Terahertz, and
+          something that goes crazy watching it happen.
+        </p>
+        <p>
+          We can get the first part, by casting
+          <a href="https://scryfall.com/card/c21/124/naru-meha-master-wizard"
+            data-card="naru-meha-master-wizard-c21-124">Naru Meha, Master Wizard</a>
+          while there is any flicker (which returns the creature after
+          resolution like
+          <a href="https://scryfall.com/card/soi/61/essence-flux" data-card="essence-flux-soi-61">Essence Flux</a>)
+          or a creature <a href="../../glossary/#clone">clone</a> effect (like
+          <a href="https://scryfall.com/card/mm3/32/cackling-counterpart"
+            data-card="cackling-counterpart-mm3-32">Cackling Counterpart</a>)
+          on the <a href="../../glossary/#stack">stack</a>. Sure clones die due
+          to the <a href="../../glossary/#legend-rule">legend rule</a>, but we
+          just need the ETB, which still happens. See the <strong>Combo -
+            Loop</strong> section.
+        </p>
+        <p>The second part is, where it gets fun:</p>
+        <ol>
+          <li>
+            <a href="https://scryfall.com/card/ktk/216/altar-of-the-brood" data-card="altar-of-the-brood-ktk-216">Altar
+              of the Brood</a>:
+            let the snake lady politely compost your opponent's libraries
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/bbd/235/genesis-chamber" data-card="genesis-chamber-bbd-235">Genesis
+              Chamber</a>:
+            reclaim the lost glory of Mirrodin with an army of myrs
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/m20/73/sages-row-denizen" data-card="sage-s-row-denizen-m20-73">Sage's
+              Row Denizen</a>:
+            see #1, but this time it's a member of Eiffel 65 doing the
+            composting
+          </li>
+          <li>
+            Did you combo over
+            <a href="https://scryfall.com/card/cmm/98/ghostly-flicker" data-card="ghostly-flicker-cmm-98">Ghostly
+              Flicker</a>
+            or
+            <a href="https://scryfall.com/card/plst/EMN-55/displace" data-card="displace-plst-emn-55">Displace</a>:
+            You can use any card from the <strong>Combo - Payoff Backup</strong>
+            as the second target, they all either
+            <a href="../../glossary/#mill">mill</a>,
+            <a href="../../glossary/#bounce">bounce</a> (including lands), or
+            create <a href="../../glossary/#token">tokens</a> on etb
+            <ol>
+              <li>
+                Was it exactly
+                <a href="https://scryfall.com/card/cmm/98/ghostly-flicker" data-card="ghostly-flicker-cmm-98">Ghostly
+                  Flicker</a>?:
+                <a href="https://scryfall.com/card/akh/249/sunscorched-desert"
+                  data-card="sunscorched-desert-akh-249">Sunscorched Desert</a>,
+                or well, since you have infinite mana and unlimited access to
+                utility land abilities, work something out yourself with that
+              </li>
+            </ol>
+          </li>
+        </ol>
+        <p class="note">
+          *you can do almost all the combos at
+          <a href="../../glossary/#instant-speed">instant speed</a>, do so if
+          people are untapped or if you are doing a creature flood to get that
+          sweet sweet pseudo <a href="../../glossary/#haste">haste</a>
+        </p>
+        <p class="note">
+          **you can combo over the paradigm copy of
+          <a href="https://scryfall.com/card/sos/44/echocasting-symposium"
+            data-card="echocasting-symposium-sos-44">Echocasting Symposium</a>,
+          but it has to be on your turn, locking you into the mill paths
+        </p>
+      </section>
+
+      <section id="tutors">
+        <h2>Tutors</h2>
+        <p>
+          You should be using these for ramp early and for a
+          <a href="../../glossary/#wincon">finisher</a> late, as they can do
+          both:
+        </p>
+        <ol>
+          <li>
+            <a href="https://scryfall.com/card/plst/DDU-41/trinket-mage" data-card="trinket-mage-plst-ddu-41">Trinket
+              Mage</a>
+            <ol>
+              <li>
+                Ramp:
+                <a href="https://scryfall.com/card/2x2/298/aether-vial" data-card="aether-vial-2x2-298">Aether Vial</a>,
+                <a href="https://scryfall.com/card/m3c/305/sol-ring" data-card="sol-ring-m3c-305">Sol Ring</a>,
+                <a href="https://scryfall.com/card/m3c/315/wayfarers-bauble"
+                  data-card="wayfarer-s-bauble-m3c-315">Wayfarer's Bauble</a>
+              </li>
+              <li>
+                Finisher:
+                <a href="https://scryfall.com/card/ktk/216/altar-of-the-brood"
+                  data-card="altar-of-the-brood-ktk-216">Altar of the Brood</a>
+              </li>
+            </ol>
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/mh1/73/tribute-mage" data-card="tribute-mage-mh1-73">Tribute Mage</a>
+            <ol>
+              <li>
+                Ramp:
+                <a href="https://scryfall.com/card/mh3/296/sapphire-medallion"
+                  data-card="sapphire-medallion-mh3-296">Sapphire Medallion</a>,
+                <a href="https://scryfall.com/card/m3c/283/arcane-signet" data-card="arcane-signet-m3c-283">Arcane
+                  Signet</a>,
+                <a href="https://scryfall.com/card/blc/280/mind-stone" data-card="mind-stone-blc-280">Mind Stone</a>,
+                <a href="https://scryfall.com/card/scd/273/sky-diamond" data-card="sky-diamond-scd-273">Sky Diamond</a>
+              </li>
+              <li>
+                Finisher:
+                <a href="https://scryfall.com/card/bbd/235/genesis-chamber" data-card="genesis-chamber-bbd-235">Genesis
+                  Chamber</a>
+              </li>
+            </ol>
+          </li>
+        </ol>
+        <p>
+          These are your <a href="../../glossary/#toolbox">toolbox</a>
+          <a href="../../glossary/#tutor">tutors</a>:
+        </p>
+        <ol>
+          <li>
+            <a href="https://scryfall.com/card/mh2/66/step-through" data-card="step-through-mh2-66">Step Through</a>:
+            <ol>
+              <li>
+                Finisher:
+                <a href="https://scryfall.com/card/m20/73/sages-row-denizen"
+                  data-card="sage-s-row-denizen-m20-73">Sage's Row Denizen</a>
+              </li>
+              <li>
+                Universal answer:
+                <a href="https://scryfall.com/card/2x2/66/venser-shaper-savant"
+                  data-card="venser-shaper-savant-2x2-66">Venser, Shaper Savant</a>
+              </li>
+              <li>
+                <a href="../../glossary/#recursion">Recursion</a>:
+                <a href="https://scryfall.com/card/plst/ISD-78/snapcaster-mage"
+                  data-card="snapcaster-mage-plst-isd-78">Snapcaster Mage</a>
+              </li>
+              <li>
+                Draw: if you have flicker
+                <a href="../../glossary/#engine">engine</a> up, go for
+                <a href="https://scryfall.com/card/plst/MH1-76/watcher-for-tomorrow"
+                  data-card="watcher-for-tomorrow-plst-mh1-76">Watcher for Tomorrow</a>,
+                if not do
+                <a href="https://scryfall.com/card/mh3/69/serum-visionary" data-card="serum-visionary-mh3-69">Serum
+                  Visionary</a>
+              </li>
+            </ol>
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/8ed/91/merchant-scroll" data-card="merchant-scroll-8ed-91">Merchant
+              Scroll</a>
+            <ol>
+              <li>
+                Finisher:
+                <a href="https://scryfall.com/card/soi/61/essence-flux" data-card="essence-flux-soi-61">Essence Flux</a>
+              </li>
+              <li>
+                Universal answer:
+                <a href="https://scryfall.com/card/blb/52/into-the-flood-maw" data-card="into-the-flood-maw-blb-52">Into
+                  the Flood Maw</a>
+              </li>
+              <li>
+                <a href="../../glossary/#wipe">Wipe</a>:
+                <a href="https://scryfall.com/card/ddt/5/engulf-the-shore" data-card="engulf-the-shore-ddt-5">Engulf the
+                  Shore</a>
+                (if you squint, it's even a mass flicker)
+              </li>
+              <li>
+                Draw:
+                <a href="https://scryfall.com/card/inr/361/memory-deluge" data-card="memory-deluge-inr-361">Memory
+                  Deluge</a>
+              </li>
+            </ol>
+          </li>
+        </ol>
+        <p>These are your land tutors:</p>
+        <ol>
+          <li>
+            <a href="https://scryfall.com/card/mh3/234/urzas-cave" data-card="urza-s-cave-mh3-234">Urza's Cave</a>:
+            unless you really need the card draw of something like
+            <a href="https://scryfall.com/card/soc/422/war-room" data-card="war-room-soc-422">War Room</a>
+            or the colored mana, don't ever crack it, it's there for when you
+            find
+            <a href="https://scryfall.com/card/cmm/98/ghostly-flicker" data-card="ghostly-flicker-cmm-98">Ghostly
+              Flicker</a>
+            as de facto another copy of
+            <a href="https://scryfall.com/card/akh/249/sunscorched-desert"
+              data-card="sunscorched-desert-akh-249">Sunscorched Desert</a>
+            and/or a way to on demand <a href="../../glossary/#fetch">fetch</a>
+            <a href="https://scryfall.com/card/soc/388/mystic-sanctuary" data-card="mystic-sanctuary-soc-388">Mystic
+              Sanctuary</a>
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/tsr/286/tolaria-west" data-card="tolaria-west-tsr-286">Tolaria West</a>:
+            not in right now, since only targets are
+            <a href="https://scryfall.com/card/neo/271/otawara-soaring-city"
+              data-card="otawara-soaring-city-neo-271">Otawara, Soaring City</a>
+            and
+            <a href="https://scryfall.com/card/akh/249/sunscorched-desert"
+              data-card="sunscorched-desert-akh-249">Sunscorched Desert</a>,
+            neither is good enough to justify the
+            3<a href="../../glossary/#cmc">cmc</a> tax // tapped land. Maybe if
+            the deck leaned into 0 cmc stuff with
+            <a href="https://scryfall.com/card/mh1/226/mox-tantalite" data-card="mox-tantalite-mh1-226">Mox
+              Tantalite</a>
+            and
+            <a href="https://scryfall.com/card/tdc/144/ancestral-vision" data-card="ancestral-vision-tdc-144">Ancestral
+              Vision</a>
+            as we do already run
+            <a href="https://scryfall.com/card/akh/42/as-foretold" data-card="as-foretold-akh-42">As Foretold</a>.
+          </li>
+        </ol>
+      </section>
+
+      <section id="exclusions">
+        <h2>Notable exclusions</h2>
+
+        <h3>Deck constraints</h3>
+        <p>Due to the deck constraints:</p>
+        <ol>
+          <li>
+            <a href="https://scryfall.com/card/plst/AER-49/whir-of-invention"
+              data-card="whir-of-invention-plst-aer-49">Whir of Invention</a>:
+            while it was supposed to be a toolbox card, most of the time, I
+            ended up holding it up to fetch a combo piece, which is neither fun
+            nor efficient at this cmc.
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/ddu/42/trophy-mage" data-card="trophy-mage-ddu-42">Trophy Mage</a>:
+            It could fetch Extraplanar lens, which is probably the best ramp in
+            here, but at combined cmc of 6, it's just too slow. It could also
+            fetch Twinning staff as an alternative
+            <a href="../../glossary/#payoff">payoff</a>, but that was clunky
+            and stray staff is a <a href="../../glossary/#removal">removal</a>
+            magnet.
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/aer/38/mechanized-production"
+              data-card="mechanized-production-aer-38">Mechanized Production</a>:
+            slow
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/mbs/27/mitotic-manipulation"
+              data-card="mitotic-manipulation-mbs-27">Mitotic Manipulation</a>:
+            probability of hitting an island is <code>p = 1 - [(100 -
+              n)/100]^7</code> where n is the amount of islands you run, that is
+            ~89% for 27, spending 3 mana to MAYBE get an island is atrocious
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/shm/50/savor-the-moment" data-card="savor-the-moment-shm-50">Savor the
+              Moment</a>:
+            basically a blue
+            <a href="https://scryfall.com/card/tle/259/explore" data-card="explore-tle-259">Explore</a>
+            which also triggers <a href="../../glossary/#upkeep">upkeep</a>
+            stuff and gives haste to your creatures, that said, explore is bad,
+            especially at 3cmc, and the other benefits do not do enough to
+            offset that.
+          </li>
+        </ol>
+
+        <h3>Self-imposed soft bans</h3>
+        <p>
+          Due to my self imposed
+          <a href="../../glossary/#soft-ban">soft bans</a>:
+        </p>
+        <ol>
+          <li>
+            <a href="https://scryfall.com/card/rvr/40/cyclonic-rift" data-card="cyclonic-rift-rvr-40">Cyclonic Rift</a>:
+            <a href="../../glossary/#p2w">p2w</a> and kind of lame
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/j22/114/rhystic-study" data-card="rhystic-study-j22-114">Rhystic
+              Study</a>
+            &amp;
+            <a href="https://scryfall.com/card/dmr/59/mystic-remora" data-card="mystic-remora-dmr-59">Mystic Remora</a>:
+            p2w and kind of lame
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/cmm/94/fierce-guardianship" data-card="fierce-guardianship-cmm-94">Fierce
+              Guardianship</a>
+            &amp; <strong>other good free
+              <a href="../../glossary/#counterspell">counterspells</a></strong>:
+            p2w and kind of lame
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/tpr/228/mox-diamond" data-card="mox-diamond-tpr-228">Mox Diamond</a>
+            &amp; <strong>other
+              <a href="../../glossary/#fast-mana">fast mana</a></strong>: our
+            <a href="../../glossary/#pod">pod</a> doesn't do fast mana
+          </li>
+          <li>
+            <a href="https://scryfall.com/card/uma/46/back-to-basics" data-card="back-to-basics-uma-46">Back to
+              Basics</a>
+            &amp; <strong>other <a href="../../glossary/#mld">MLD</a></strong>:
+            this is a maybe, for now I opted not to, until I find out how the
+            deck does in this less oppressive shell
+          </li>
+        </ol>
+      </section>
+
+      <section id="decklist" class="decklist">
+        <h2>Decklist</h2>
+        <p><a href="https://archidekt.com/decks/25553186/">View on Archidekt</a></p>
+
+        <h3>Commander (1)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/c21/124/naru-meha-master-wizard"
+              data-card="naru-meha-master-wizard-c21-124">Naru Meha, Master Wizard</a>
+          </li>
+        </ul>
+
+        <h3>Combo - Loop (8)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/plst/EMN-55/displace" data-card="displace-plst-emn-55">Displace</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/soi/61/essence-flux" data-card="essence-flux-soi-61">Essence Flux</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/cmm/98/ghostly-flicker" data-card="ghostly-flicker-cmm-98">Ghostly
+              Flicker</a></li>
+          <li>1 <a href="https://scryfall.com/card/neo/72/planar-incision" data-card="planar-incision-neo-72">Planar
+              Incision</a></li>
+          <li>1 <a href="https://scryfall.com/card/xln/80/sirens-ruse" data-card="siren-s-ruse-xln-80">Siren's Ruse</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/sos/67/skycoach-conductor-all-aboard"
+              data-card="skycoach-conductor-all-aboard-sos-67">Skycoach Conductor //
+              All Aboard</a></li>
+          <li>1 <a href="https://scryfall.com/card/blb/74/splash-portal" data-card="splash-portal-blb-74">Splash
+              Portal</a></li>
+          <li>1 <a href="https://scryfall.com/card/otj/75/three-steps-ahead" data-card="three-steps-ahead-otj-75">Three
+              Steps Ahead</a></li>
+        </ul>
+
+        <h3>Combo - Payoff (3)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/ktk/216/altar-of-the-brood"
+              data-card="altar-of-the-brood-ktk-216">Altar of the Brood</a></li>
+          <li>1 <a href="https://scryfall.com/card/bbd/235/genesis-chamber" data-card="genesis-chamber-bbd-235">Genesis
+              Chamber</a></li>
+          <li>1 <a href="https://scryfall.com/card/m20/73/sages-row-denizen"
+              data-card="sage-s-row-denizen-m20-73">Sage's Row Denizen</a></li>
+        </ul>
+
+        <h3>Combo - Payoff Backup (4)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/j25/283/aether-channeler" data-card="aether-channeler-j25-283">Aether
+              Channeler</a></li>
+          <li>1 <a href="https://scryfall.com/card/plst/BFZ-58/eldrazi-skyspawner"
+              data-card="eldrazi-skyspawner-plst-bfz-58">Eldrazi Skyspawner</a></li>
+          <li>1 <a href="https://scryfall.com/card/j22/333/overwhelmed-apprentice"
+              data-card="overwhelmed-apprentice-j22-333">Overwhelmed Apprentice</a></li>
+          <li>1 <a href="https://scryfall.com/card/2x2/66/venser-shaper-savant"
+              data-card="venser-shaper-savant-2x2-66">Venser, Shaper Savant</a></li>
+        </ul>
+
+        <h3>Counterspell (2)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/m3c/176/arcane-denial" data-card="arcane-denial-m3c-176">Arcane
+              Denial</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh3/241/sink-into-stupor-soporific-springs"
+              data-card="sink-into-stupor-mh3-241">Sink into Stupor
+              // Soporific Springs</a></li>
+        </ul>
+
+        <h3>Draw (9)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/plst/A25-46/brainstorm"
+              data-card="brainstorm-plst-a25-46">Brainstorm</a></li>
+          <li>1 <a href="https://scryfall.com/card/mid/44/consider" data-card="consider-mid-44">Consider</a></li>
+          <li>1 <a href="https://scryfall.com/card/clb/720/fact-or-fiction" data-card="fact-or-fiction-clb-720">Fact or
+              Fiction</a></li>
+          <li>1 <a href="https://scryfall.com/card/inr/361/memory-deluge" data-card="memory-deluge-inr-361">Memory
+              Deluge</a></li>
+          <li>1 <a href="https://scryfall.com/card/inv/64/opt" data-card="opt-inv-64">Opt</a></li>
+          <li>1 <a href="https://scryfall.com/card/tdc/159/ponder" data-card="ponder-tdc-159">Ponder</a></li>
+          <li>1 <a href="https://scryfall.com/card/cmr/84/preordain" data-card="preordain-cmr-84">Preordain</a></li>
+          <li>1 <a href="https://scryfall.com/card/9ed/99/sleight-of-hand" data-card="sleight-of-hand-9ed-99">Sleight of
+              Hand</a></li>
+          <li>1 <a href="https://scryfall.com/card/dft/67/stock-up" data-card="stock-up-dft-67">Stock Up</a></li>
+        </ul>
+
+        <h3>Flicker - Engine (6)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/drc/126/conjurers-closet"
+              data-card="conjurer-s-closet-drc-126">Conjurer's Closet</a></li>
+          <li>1 <a href="https://scryfall.com/card/sos/44/echocasting-symposium"
+              data-card="echocasting-symposium-sos-44">Echocasting Symposium</a></li>
+          <li>1 <a href="https://scryfall.com/card/dmu/230/golden-argosy" data-card="golden-argosy-dmu-230">Golden
+              Argosy</a></li>
+          <li>1 <a href="https://scryfall.com/card/blb/51/gossips-talent" data-card="gossip-s-talent-blb-51">Gossip's
+              Talent</a></li>
+          <li>1 <a href="https://scryfall.com/card/hob/54/roll-roll-roll-roll"
+              data-card="roll-roll-roll-roll-hob-54">Roll-Roll-Roll-Roll</a></li>
+          <li>1 <a href="https://scryfall.com/card/thb/71/thassa-deep-dwelling"
+              data-card="thassa-deep-dwelling-thb-71">Thassa, Deep-Dwelling</a></li>
+        </ul>
+
+        <h3>Flickerable - Draw (12)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/m13/43/augur-of-bolas" data-card="augur-of-bolas-m13-43">Augur of
+              Bolas</a></li>
+          <li>1 <a href="https://scryfall.com/card/blc/267/circuit-mender" data-card="circuit-mender-blc-267">Circuit
+              Mender</a></li>
+          <li>1 <a href="https://scryfall.com/card/j25/300/cloudkin-seer" data-card="cloudkin-seer-j25-300">Cloudkin
+              Seer</a></li>
+          <li>1 <a href="https://scryfall.com/card/blb/47/dour-port-mage" data-card="dour-port-mage-blb-47">Dour
+              Port-Mage</a></li>
+          <li>1 <a href="https://scryfall.com/card/8ed/90/merchant-of-secrets"
+              data-card="merchant-of-secrets-8ed-90">Merchant of Secrets</a></li>
+          <li>1 <a href="https://scryfall.com/card/ecc/67/mulldrifter" data-card="mulldrifter-ecc-67">Mulldrifter</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/khc/43/sea-gate-oracle" data-card="sea-gate-oracle-khc-43">Sea Gate
+              Oracle</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh3/69/serum-visionary" data-card="serum-visionary-mh3-69">Serum
+              Visionary</a></li>
+          <li>1 <a href="https://scryfall.com/card/tmp/94/thalakos-seer" data-card="thalakos-seer-tmp-94">Thalakos
+              Seer</a></li>
+          <li>1 <a href="https://scryfall.com/card/blb/78/thundertrap-trainer"
+              data-card="thundertrap-trainer-blb-78">Thundertrap Trainer</a></li>
+          <li>1 <a href="https://scryfall.com/card/plst/ELD-68/tome-raider" data-card="tome-raider-plst-eld-68">Tome
+              Raider</a></li>
+          <li>1 <a href="https://scryfall.com/card/plst/MH1-76/watcher-for-tomorrow"
+              data-card="watcher-for-tomorrow-plst-mh1-76">Watcher for Tomorrow</a></li>
+        </ul>
+
+        <h3>Flickerable - Interaction (3)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/dsk/57/fear-of-impostors" data-card="fear-of-impostors-dsk-57">Fear
+              of Impostors</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh3/64/hope-ender-coatl"
+              data-card="hope-ender-coatl-mh3-64">Hope-Ender Coatl</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh3/240/hydroelectric-specimen-hydroelectric-laboratory"
+              data-card="hydroelectric-specimen-mh3-240">Hydroelectric
+              Specimen // Hydroelectric Laboratory</a></li>
+        </ul>
+
+        <h3>Flickerable - Recursion (1)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/plst/ISD-78/snapcaster-mage"
+              data-card="snapcaster-mage-plst-isd-78">Snapcaster Mage</a></li>
+        </ul>
+
+        <h3>Flickerable - Tutor (2)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/mh1/73/tribute-mage" data-card="tribute-mage-mh1-73">Tribute Mage</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/plst/DDU-41/trinket-mage"
+              data-card="trinket-mage-plst-ddu-41">Trinket Mage</a></li>
+        </ul>
+
+        <h3>Flickerrable - Ramp (1)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/c14/271/solemn-simulacrum"
+              data-card="solemn-simulacrum-c14-271">Solemn Simulacrum</a></li>
+        </ul>
+
+        <h3>Ramp (10)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/m3c/283/arcane-signet" data-card="arcane-signet-m3c-283">Arcane
+              Signet</a></li>
+          <li>1 <a href="https://scryfall.com/card/akh/42/as-foretold" data-card="as-foretold-akh-42">As Foretold</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/cmm/381/extraplanar-lens"
+              data-card="extraplanar-lens-cmm-381">Extraplanar Lens</a></li>
+          <li>1 <a href="https://scryfall.com/card/fem/18c/high-tide" data-card="high-tide-fem-18c">High Tide</a></li>
+          <li>1 <a href="https://scryfall.com/card/woc/11/misleading-signpost"
+              data-card="misleading-signpost-woc-11">Misleading Signpost</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh3/296/sapphire-medallion"
+              data-card="sapphire-medallion-mh3-296">Sapphire Medallion</a></li>
+          <li>1 <a href="https://scryfall.com/card/scd/273/sky-diamond" data-card="sky-diamond-scd-273">Sky Diamond</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/m3c/305/sol-ring" data-card="sol-ring-m3c-305">Sol Ring</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh2/238/sword-of-hearth-and-home"
+              data-card="sword-of-hearth-and-home-mh2-238">Sword of Hearth and Home</a></li>
+          <li>1 <a href="https://scryfall.com/card/m3c/315/wayfarers-bauble"
+              data-card="wayfarer-s-bauble-m3c-315">Wayfarer's Bauble</a></li>
+        </ul>
+
+        <h3>Removal (2)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/blb/52/into-the-flood-maw" data-card="into-the-flood-maw-blb-52">Into
+              the Flood Maw</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh2/68/suspend" data-card="suspend-mh2-68">Suspend</a></li>
+        </ul>
+
+        <h3>Tutor (2)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/8ed/91/merchant-scroll" data-card="merchant-scroll-8ed-91">Merchant
+              Scroll</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh2/66/step-through" data-card="step-through-mh2-66">Step Through</a>
+          </li>
+        </ul>
+
+        <h3>Wipe (2)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/ddt/5/engulf-the-shore" data-card="engulf-the-shore-ddt-5">Engulf the
+              Shore</a></li>
+          <li>1 <a href="https://scryfall.com/card/9ed/75/evacuation" data-card="evacuation-9ed-75">Evacuation</a></li>
+        </ul>
+
+        <h3>Land (32)</h3>
+        <ul>
+          <li>1 <a href="https://scryfall.com/card/plst/2XM-309/academy-ruins"
+              data-card="academy-ruins-plst-2xm-309">Academy Ruins</a></li>
+          <li>1 <a href="https://scryfall.com/card/tla/264/agna-qela" data-card="agna-qel-a-tla-264">Agna Qel'a</a></li>
+          <li>1 <a href="https://scryfall.com/card/blb/253/fountainport"
+              data-card="fountainport-blb-253">Fountainport</a></li>
+          <li>1 <a href="https://scryfall.com/card/dsc/289/myriad-landscape" data-card="myriad-landscape-dsc-289">Myriad
+              Landscape</a></li>
+          <li>1 <a href="https://scryfall.com/card/soc/388/mystic-sanctuary" data-card="mystic-sanctuary-soc-388">Mystic
+              Sanctuary</a></li>
+          <li>1 <a href="https://scryfall.com/card/neo/271/otawara-soaring-city"
+              data-card="otawara-soaring-city-neo-271">Otawara, Soaring City</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh2/303/riptide-laboratory"
+              data-card="riptide-laboratory-mh2-303">Riptide Laboratory</a></li>
+          <li>22 <a href="https://scryfall.com/card/j22/833/snow-covered-island"
+              data-card="snow-covered-island-j22-833">Snow-Covered Island</a></li>
+          <li>1 <a href="https://scryfall.com/card/akh/249/sunscorched-desert"
+              data-card="sunscorched-desert-akh-249">Sunscorched Desert</a></li>
+          <li>1 <a href="https://scryfall.com/card/mh3/234/urzas-cave" data-card="urza-s-cave-mh3-234">Urza's Cave</a>
+          </li>
+          <li>1 <a href="https://scryfall.com/card/soc/422/war-room" data-card="war-room-soc-422">War Room</a></li>
+        </ul>
+      </section>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>Jan Jurka © 2026</p>
+    <p><a href="mailto:jurj16@vse.cz">jurj16@vse.cz</a></p>
+  </footer>
+</body>
+
+</html>

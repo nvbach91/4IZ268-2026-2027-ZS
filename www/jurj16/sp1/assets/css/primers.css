@@ -1,0 +1,64 @@
+.overview {
+  max-width: none;
+}
+
+.overview article {
+  position: relative;
+  padding: 2rem 0;
+  break-inside: avoid;
+  background: url("../img/line.svg") repeat-x left top;
+}
+
+.overview h2 {
+  margin: 0;
+}
+
+.overview h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.overview .photo {
+  margin: 1rem 0;
+}
+
+.overview article p {
+  max-width: 32rem;
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .overview article {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 0.5rem 3rem;
+  }
+
+  .overview h2 {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .overview article p {
+    grid-column: 2;
+  }
+
+  .overview .photo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .overview article:nth-of-type(even) {
+    grid-template-columns: 6fr 5fr;
+  }
+
+  .overview article:nth-of-type(even) > * {
+    grid-column: 1;
+  }
+
+  .overview article:nth-of-type(even) .photo {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,29 @@
+dl {
+  margin: 0;
+}
+
+dt {
+  width: fit-content;
+  font-weight: bold;
+  scroll-margin-top: 4rem;
+}
+
+dd {
+  margin: 0;
+}
+
+dl > div {
+  padding: 0.5rem 0;
+  break-inside: avoid;
+}
+
+section {
+  scroll-margin-top: 1rem;
+}
+
+@media screen and (min-width: 64rem) {
+  dl {
+    columns: 2;
+    column-gap: 3rem;
+  }
+}
