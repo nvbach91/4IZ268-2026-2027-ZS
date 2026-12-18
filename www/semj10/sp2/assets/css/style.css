@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: #f5f5f7;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.site-header {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 32px;
+  color: #ffffff;
+  background-color: #0d253f;
+}
+
+.site-header a {
+  color: inherit;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.nav-link {
+  text-decoration: none;
+}
+
+.nav-link.is-active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.movie-poster {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+}
+
+.movie-title {
+  margin: 8px 12px 12px;
+  font-size: 1rem;
+}
+
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-overlay[hidden] {
+  display: none;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #d9d9d9;
+  border-top-color: #01b4e4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.site-footer {
+  padding: 16px 32px;
+  font-size: 0.875rem;
+  text-align: center;
+}
