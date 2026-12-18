@@ -68,7 +68,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a[href*="glossary.html#"] {
+a[href*="/glossary/#"] {
   text-decoration-style: dotted;
 }
 
