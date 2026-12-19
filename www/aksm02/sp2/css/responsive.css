@@ -1,0 +1,45 @@
+/* Responsive layout: preserve reading size and allow the prayer controls to wrap. */
+@media (max-width: 1000px) {
+    .site-header { gap: 18px; padding-inline: 8px; }
+    .navigation { gap: 24px; }
+    .today-grid, .today-bottom, .prayers-layout { gap: 26px; }
+    .rosary-page { grid-template-columns: minmax(0, 1.15fr) minmax(280px, 1fr); gap: 16px; }
+    .services-layout { gap: 22px; }
+    .service-card h2 { font-size: 32px; }
+}
+@media (max-width: 720px) {
+    .site-header { grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 5px 0; width: 92%; }
+    .wordmark { font-size: 39px; }
+    .languages { grid-column: 2; grid-row: 1; }
+    .navigation { grid-row: 2; grid-column: 1 / -1; width: 100%; justify-content: space-between; gap: 8px; }
+    .navigation a { font-size: 14px; padding: 11px 0; }
+    .page { width: 90%; padding-top: 23px; padding-bottom: 36px; }
+    .page-heading { margin-bottom: 21px; }
+    h1 { font-size: 56px; }
+    .today-grid, .today-bottom, .prayers-layout, .services-layout { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+    .calendar-section { padding: 0; }
+    .reading-section { padding: 23px; }
+    .prayer-card { min-height: 225px; }
+    .prayer-preview { min-height: 225px; }
+    .preview-copy { padding: 19px 14px 19px 8px; }
+    .preview-copy h2 { font-size: 35px; }
+    .preview-copy p:not(.eyebrow) { font-size: 21px; }
+    .rosary-page { width: 91%; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; padding: 15px 0 36px; }
+    .doily { width: min(100%, 410px, max(240px, 66dvh)); }
+    .rosary-sidebar { width: min(100%, 510px); justify-self: center; }
+    .rosary-sidebar h1 { font-size: 52px; }
+    .prayers-menu { gap: 17px; }
+    .prayers-menu button { font-size: 24px; }
+    .church-artwork { order: 2; }
+    .services-content { order: 1; }
+    .service-card { padding: 20px; }
+    .site-footer { font-size: 11px; }
+}
+@media (max-width: 365px) {
+    .navigation a { font-size: 12px; }
+    .navigation { gap: 5px; }
+    .prayer-card { grid-template-columns: 1fr; }
+    .prayer-preview { min-height: 0; aspect-ratio: 4 / 3; }
+    .preview-copy { padding: 0 21px 24px; }
+    .prayer-controls .button { padding-inline: 10px; }
+}
