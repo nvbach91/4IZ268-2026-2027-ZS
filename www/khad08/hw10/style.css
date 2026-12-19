@@ -1,0 +1,148 @@
+:root { 
+    color-scheme: dark; 
+    --bg:#0b1020; 
+    --panel:#151c30; 
+    --line:#2a344c; 
+    --text:#edf0fa; 
+    --muted:#a5afc7; 
+    --accent:#a78bfa; 
+}
+* {
+    box-sizing:border-box; 
+}
+body { 
+    margin:0; 
+    min-height:100vh; 
+    display:flex; 
+    flex-direction:column; 
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; 
+    color:var(--text); 
+    background:radial-gradient(ellipse at 50% 0%,#29204b 0%,transparent 48%),var(--bg); 
+    background-attachment:fixed; 
+}
+main {
+    width:min(1100px,92%); 
+    margin:0 auto; 
+    flex:1; 
+}
+h1 { 
+    text-align:center; 
+    font-size:clamp(2.5rem,6vw,4rem); 
+    letter-spacing:-.06em; 
+    margin:64px 0 8px; 
+    background:linear-gradient(110deg,#fff 25%,#a78bfa 75%); 
+    background-clip:text; 
+    -webkit-text-fill-color:transparent;
+}
+h2 { 
+    font-size:1.55rem; 
+    letter-spacing:-.035em; 
+    margin:0; 
+}
+.center { 
+    color:var(--muted); 
+    text-align:center; 
+}
+form { 
+    display:flex; 
+    gap:12px; 
+    max-width:760px; 
+    margin:30px auto 0; 
+    padding:10px; 
+    border:1px solid var(--line); 
+    background:var(--panel); 
+    border-radius:18px; 
+    box-shadow:0 12px 40px #0003; 
+}
+input,button,.profile-link { 
+    font:inherit; 
+    border-radius:11px; 
+    padding:14px 20px; 
+}
+input { 
+    min-width:0; 
+    flex:1; 
+    background:#0d1426; 
+    color:var(--text); 
+    border:1px solid var(--line); 
+}
+input::placeholder { 
+    color:var(--muted); 
+}
+button,.profile-link { 
+    background:#a78bfa; 
+    color:#17112c; 
+    border:0; 
+    font-weight:700; 
+    cursor:pointer; 
+    text-decoration:none; 
+    text-align:center; 
+    transition:background .2s,transform .2s; 
+}
+button { min-width:112px; }
+button:hover,.profile-link:hover { 
+    background:#c4b5fd; 
+    transform:translateY(-2px); 
+}
+:focus-visible { 
+    outline:3px solid #c4b5fd; 
+    outline-offset:3px; 
+}
+#status { 
+    text-align:center; 
+    color:var(--muted); 
+    margin:20px 0; }
+#status.error { color:#fda4af; }
+#user-profile:not(:empty) { 
+    background:var(--panel); 
+    border:1px solid var(--line); 
+    border-radius:24px; 
+    padding:28px; 
+    box-shadow:0 16px 50px #0003; 
+}
+.profile-title { 
+    font-size:1.65rem; 
+    font-weight:750; 
+    letter-spacing:-.03em; 
+    padding-bottom:20px; 
+    margin-bottom:24px; 
+    border-bottom:1px solid var(--line); 
+}
+.profile-grid { 
+    display:grid; 
+    grid-template-columns:minmax(0, .7fr) minmax(0,1.3fr); 
+    gap:32px; align-items:start; 
+}
+.profile-grid > div:first-child { 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    gap:22px; 
+    padding:12px; 
+}
+.avatar { 
+    display:block; 
+    width:min(220px,100%); 
+    aspect-ratio:1; 
+    object-fit:cover; 
+    border-radius:50%; 
+    border:4px solid #a78bfa; 
+    box-shadow:0 0 35px #a78bfa22; 
+}
+.profile-link { width:min(260px,100%); }
+.info-row { display:grid; grid-template-columns: minmax(90px,30%) 1fr; gap:12px; padding:13px 15px; background:#0f1729; border:1px solid #253048; border-radius:10px; margin-bottom:7px; overflow-wrap:anywhere; }
+.info-row span { color:var(--muted); font-size:.9rem; }
+.info-row strong { font-weight:550; }
+a { color:#c4b5fd; text-underline-offset:3px; }
+#repositories:not(:empty) { margin:36px 0 50px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+#repositories h2,#repositories .center { grid-column:1/-1; text-align:left; }
+#repositories .center { margin:0 0 8px; }
+.repo-row { min-width:0; display:flex; flex-direction:column; gap:12px; padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:16px; transition:transform .2s,border-color .2s; overflow-wrap:anywhere; }
+.repo-row:hover { transform:translateY(-3px); border-color:var(--accent); }
+.repo-row span { font-size:1.05rem; font-weight:700; }
+.repo-row span::before { content:'◇'; color:var(--accent); margin-right:10px; }
+.repo-row a { font-size:.82rem; color:var(--muted); }
+.repo-row a:hover { color:var(--accent); }
+footer { margin-top:35px; border-top:1px solid var(--line); padding:25px; text-align:center; color:var(--muted); font-size:.85rem; }
+@media(max-width:650px) { h1{margin-top:38px} .profile-grid,#repositories:not(:empty){grid-template-columns:1fr} #user-profile:not(:empty){padding:18px} form{gap:7px} input,button{padding:12px} button{min-width:72px} }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
