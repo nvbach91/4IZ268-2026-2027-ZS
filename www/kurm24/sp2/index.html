@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filmový kvíz</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Filmový kvíz</h1>
+    <nav>
+      <a href="#/home">Hrát</a>
+      <a href="#/stats">Statistiky</a>
+      <a href="#/help">Jak hrát</a>
+    </nav>
+    <div>Kolo <span id="round">0</span> / <span id="rounds-total">10</span></div>
+    <div>Skóre: <span id="score">0</span></div>
+  </header>
+
+  <main>
+    <p id="loading" hidden>Načítám…</p>
+
+    <!-- Úvod -->
+    <section id="screen-home" class="screen">
+      <h2>Vyber herní sadu</h2>
+      <a href="#/quiz?set=top">Top filmy</a>
+    </section>
+
+    <!-- Hra -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div>
+        <img id="screenshot" src="" alt="Screenshot z filmu">
+        <button id="prev-shot">‹</button>
+        <button id="next-shot">›</button>
+      </div>
+
+      <div>
+        <h2>Nápovědy</h2>
+        <p>Každá další nápověda = méně bodů</p>
+        <ul id="hints"></ul>
+      </div>
+
+      <form id="answer-form">
+        <label for="answer">Tvoje odpověď</label>
+        <input id="answer" type="text" placeholder="Napiš název filmu…">
+        <button type="submit">Odpovědět</button>
+        <button type="button" id="next-hint">Další nápověda −20</button>
+        <button type="button" id="skip">Přeskočit film</button>
+      </form>
+    </section>
+
+    <!-- Statistiky -->
+    <section id="screen-stats" class="screen" hidden>
+      <h2>Statistiky</h2>
+      <p>Nejlepší skóre: <span id="best-score">0</span></p>
+      <canvas id="stats-chart"></canvas>
+    </section>
+
+    <!-- Jak hrát -->
+    <section id="screen-help" class="screen" hidden>
+      <h2>Jak hrát</h2>
+      <p>Hádej film podle nápověd. Čím méně nápověd použiješ, tím víc bodů získáš.</p>
+    </section>
+  </main>
+
+  <footer>
+    <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB logo" width="100">
+    <p>Tato aplikace používá TMDB API, ale není produktem TMDB ani jím není schválena.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
