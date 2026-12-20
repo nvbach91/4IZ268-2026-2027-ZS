@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Recipes</title>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Easy Recipes</h1>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#">Search</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Favourites</a></li>
+                <li><a href="#">Shopping list</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <section>
+            <h2>What ingredients do you have?</h2>
+            <form id="search-form">
+                <label for="ingredient-input">Ingredient</label>
+                <input type="text" id="ingredient-input" name="ingredient" placeholder="e.g. chicken" required>
+                <button id="search-button">Search</button>
+            </form>
+            <p id="error-message" class="error-message"></p>
+            <ul id="results-list" class="results-list"></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Recipes from <a href="https://www.themealdb.com/">TheMealDB</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>
