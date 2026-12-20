@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Knihovna</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <h1>Virtualni knihovna</h1>
+
+    <h2>Vyhledat knihy</h2>
+    <form id="search-form">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Nazev, tema, ISBN"
+        required
+      />
+      <button type="submit">Hledat</button>
+    </form>
+    <p id="status"></p>
+    <ul id="search-results"></ul>
+
+    <h2>Moje knihy</h2>
+    <ul id="my-books"></ul>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>
