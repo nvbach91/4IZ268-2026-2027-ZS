@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book Journal – osobní digitální čtenářský deník a správce knihovny s napojením na Google Books API.">
+  <title>Book Journal – Čtenářský deník</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/stats.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#library" class="brand" data-nav="library">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Book Journal</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <a href="#library" class="nav-link active" data-nav="library">Knihovna</a>
+        <a href="#search" class="nav-link" data-nav="search">Vyhledat knihu</a>
+        <a href="#stats" class="nav-link" data-nav="stats">Statistiky</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Sekce 1: Osobní knihovna -->
+    <section id="view-library" class="view-section" aria-labelledby="heading-library">
+      <div class="section-header">
+        <div>
+          <h1 id="heading-library">Moje knihovna</h1>
+          <p class="section-subtitle">Přehled rozpracovaných, přečtených i plánovaných knih.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-add-manual" class="btn btn-primary">+ Přidat ručně</button>
+          <a href="#search" class="btn btn-secondary" data-nav="search">Hledat v Google Books</a>
+        </div>
+      </div>
+
+      <div class="status-tabs" role="tablist" aria-label="Filtr podle stavu čtení">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status-filter="all">
+          Všechny <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="reading">
+          Právě čtu <span class="tab-count" id="count-reading">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="finished">
+          Přečteno <span class="tab-count" id="count-finished">0</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-filter="want_to_read">
+          Chci přečíst <span class="tab-count" id="count-want">0</span>
+        </button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group control-search">
+          <label for="library-search" class="sr-only">Hledat v knihovně</label>
+          <input type="search" id="library-search" class="input" placeholder="Filtrovat podle názvu nebo autora…">
+        </div>
+
+        <div class="control-group">
+          <label for="library-genre" class="sr-only">Filtr podle žánru</label>
+          <select id="library-genre" class="select">
+            <option value="all">Všechny žánry</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="library-sort" class="sr-only">Řazení</label>
+          <select id="library-sort" class="select">
+            <option value="added_desc">Naposledy přidané</option>
+            <option value="title_asc">Název (A–Z)</option>
+            <option value="author_asc">Autor (A–Z)</option>
+            <option value="rating_desc">Hodnocení (nejvyšší)</option>
+            <option value="pages_desc">Počet stran (nejvíce)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="library-grid" class="book-grid"></div>
+      <div id="library-empty" class="empty-state" hidden></div>
+    </section>
+
+    <!-- Sekce 2: Vyhledávání přes Google Books API -->
+    <section id="view-search" class="view-section" aria-labelledby="heading-search" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="heading-search">Vyhledat knihu</h1>
+          <p class="section-subtitle">Vyhledávání v databázi Google Books pomocí AJAX (Fetch API).</p>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-form" novalidate>
+        <label for="search-input" class="sr-only">Název knihy nebo autor</label>
+        <input
+          type="search"
+          id="search-input"
+          class="input search-input"
+          placeholder="Zadejte název knihy nebo autora (např. Duna, Orwell, Malý princ)…"
+          autocomplete="off"
+        >
+        <button type="submit" id="search-submit" class="btn btn-primary">Vyhledat</button>
+      </form>
+
+      <div id="search-status" class="search-status" aria-live="polite"></div>
+      <div id="search-results" class="book-grid"></div>
+    </section>
+
+    <!-- Sekce 3: Statistiky a čtenářský cíl -->
+    <section id="view-stats" class="view-section" aria-labelledby="heading-stats" hidden>
+      <div class="section-header">
+        <div>
+          <h1 id="heading-stats">Čtenářské statistiky</h1>
+          <p class="section-subtitle">Přehled přečtených knih, stran a plnění ročního cíle.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Přečtené knihy</span>
+          <strong class="kpi-value" id="stat-finished">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Právě čtu</span>
+          <strong class="kpi-value" id="stat-reading">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Přečtené strany</span>
+          <strong class="kpi-value" id="stat-pages">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Průměrné hodnocení</span>
+          <strong class="kpi-value" id="stat-rating">–</strong>
+        </article>
+      </div>
+
+      <article class="card goal-card">
+        <div class="goal-header">
+          <div>
+            <h2>Roční čtenářský cíl (<span id="goal-year">2026</span>)</h2>
+            <p class="muted" id="goal-summary">0 z 12 knih přečteno v tomto roce</p>
+          </div>
+          <form id="goal-form" class="goal-form">
+            <label for="goal-input" class="sr-only">Cílový počet knih</label>
+            <input type="number" id="goal-input" class="input goal-input" min="1" max="500" value="12" required>
+            <button type="submit" class="btn btn-primary btn-sm">Uložit cíl</button>
+          </form>
+        </div>
+        <div class="progress-track" aria-label="Plnění ročního cíle">
+          <div class="progress-fill" id="goal-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="goal-meta">
+          <span id="goal-percent">0 % splněno</span>
+          <span class="muted">Počítají se knihy se stavem „Přečteno“ a datem dokončení v aktuálním roce.</span>
+        </div>
+      </article>
+
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <h2>Přečtené knihy po měsících</h2>
+          <div class="chart-wrapper">
+            <canvas id="monthly-chart" aria-label="Sloupcový graf přečtených knih po měsících" role="img"></canvas>
+          </div>
+          <p id="monthly-chart-empty" class="chart-empty" hidden>Zatím nemáte v tomto roce žádné dokončené knihy s vyplněným datem dokončení.</p>
+        </article>
+
+        <article class="card chart-card">
+          <h2>Rozložení podle stavu</h2>
+          <div class="chart-wrapper chart-wrapper-doughnut">
+            <canvas id="status-chart" aria-label="Koláčový graf rozložení knih podle stavu" role="img"></canvas>
+          </div>
+          <p id="status-chart-empty" class="chart-empty" hidden>V knihovně zatím nejsou žádné knihy.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Book Journal · SP2 (4IZ268) · Vyhledávání přes Google Books API · Data uložena lokálně v prohlížeči (Local Storage)</p>
+    </div>
+  </footer>
+
+  <!-- Modální okno pro detail, přidání a úpravu knihy -->
+  <div id="book-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">Detail knihy</h2>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Zavřít okno">×</button>
+      </div>
+
+      <form id="book-form" class="modal-body" novalidate>
+        <div class="modal-top">
+          <img id="modal-cover" src="assets/no-cover.svg" alt="Obálka knihy" class="modal-cover" data-fallback="assets/no-cover.svg">
+          <div class="modal-meta-block">
+            <div class="form-row">
+              <label for="field-title">Název knihy *</label>
+              <input type="text" id="field-title" class="input" required placeholder="Např. Duna">
+            </div>
+            <div class="form-row">
+              <label for="field-authors">Autor / autoři (oddělení čárkou)</label>
+              <input type="text" id="field-authors" class="input" placeholder="Např. Frank Herbert">
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="field-genre">Žánr</label>
+                <input type="text" id="field-genre" class="input" placeholder="Např. Sci-fi">
+              </div>
+              <div class="form-row">
+                <label for="field-year">Rok vydání</label>
+                <input type="text" id="field-year" class="input" placeholder="Např. 1965">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="modal-extra-info" class="extra-info" hidden></div>
+
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="field-status">Stav čtení</label>
+            <select id="field-status" class="select">
+              <option value="want_to_read">Chci přečíst</option>
+              <option value="reading">Právě čtu</option>
+              <option value="finished">Přečteno</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="field-page-count">Počet stran celkem</label>
+            <input type="number" id="field-page-count" class="input" min="0" max="10000" placeholder="0">
+          </div>
+          <div class="form-row">
+            <label for="field-pages-read">Přečtené strany</label>
+            <input type="number" id="field-pages-read" class="input" min="0" max="10000" placeholder="0">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="field-start-date">Datum začátku</label>
+            <input type="date" id="field-start-date" class="input">
+          </div>
+          <div class="form-row">
+            <label for="field-finish-date">Datum dokončení</label>
+            <input type="date" id="field-finish-date" class="input">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <span class="field-label">Vlastní hodnocení</span>
+          <div class="star-picker" id="star-picker" role="group" aria-label="Hodnocení 1 až 5 hvězdiček">
+            <button type="button" class="star-btn" data-rating="1" aria-label="1 hvězdička">★</button>
+            <button type="button" class="star-btn" data-rating="2" aria-label="2 hvězdičky">★</button>
+            <button type="button" class="star-btn" data-rating="3" aria-label="3 hvězdičky">★</button>
+            <button type="button" class="star-btn" data-rating="4" aria-label="4 hvězdičky">★</button>
+            <button type="button" class="star-btn" data-rating="5" aria-label="5 hvězdiček">★</button>
+            <button type="button" class="btn-link" id="star-clear">Vymazat</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="field-notes">Osobní poznámky a recenze</label>
+          <textarea id="field-notes" class="textarea" rows="4" placeholder="Zapište si své dojmy, citáty nebo krátkou recenzi…"></textarea>
+        </div>
+
+        <p id="modal-error" class="form-error" hidden></p>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-delete" class="btn btn-danger-outline" hidden>Smazat knihu</button>
+          <div class="modal-footer-right">
+            <button type="button" id="modal-cancel" class="btn btn-secondary">Zrušit</button>
+            <button type="submit" id="modal-save" class="btn btn-primary">Uložit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifikace (toast) -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
