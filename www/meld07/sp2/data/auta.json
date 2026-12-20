@@ -1,0 +1,228 @@
+{
+  "kategorie": {
+    "mestske": "Městské",
+    "crossover": "Crossover",
+    "rodinne": "Rodinné",
+    "suv": "SUV pro náročné"
+  },
+  "auta": [
+    {
+      "id": "hyundai_inster",
+      "nazev": "Hyundai Inster",
+      "kategorie": "mestske",
+      "cenaOd": 599990,
+      "baterieKwh": [
+        42,
+        49
+      ],
+      "dojezdWltpKm": 370,
+      "spotrebaWltpKwh": 14.3,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 73,
+        "max": 85
+      },
+      "foto": "img/auta/hyundai_inster-mini.jpg"
+    },
+    {
+      "id": "skoda_epiq",
+      "nazev": "Škoda Epiq",
+      "kategorie": "mestske",
+      "cenaOd": 634000,
+      "baterieKwh": [
+        38.5,
+        55
+      ],
+      "dojezdWltpKm": 442,
+      "spotrebaWltpKwh": 13.6,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 88,
+        "max": 105
+      },
+      "foto": "img/auta/skoda_epiq-mini.jpg"
+    },
+    {
+      "id": "vw_id_polo",
+      "nazev": "Volkswagen ID. Polo",
+      "kategorie": "mestske",
+      "cenaOd": 599000,
+      "baterieKwh": [
+        37,
+        52
+      ],
+      "dojezdWltpKm": 454,
+      "spotrebaWltpKwh": 13.5,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 88,
+        "max": 105
+      },
+      "foto": "img/auta/vw_id_polo-mini.jpg"
+    },
+    {
+      "id": "skoda_elroq",
+      "nazev": "Škoda Elroq",
+      "kategorie": "crossover",
+      "cenaOd": 899000,
+      "baterieKwh": [
+        63,
+        82,
+        84
+      ],
+      "dojezdWltpKm": 576,
+      "spotrebaWltpKwh": 15.2,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 165,
+        "max": 185
+      },
+      "foto": "img/auta/skoda_elroq-mini.jpg"
+    },
+    {
+      "id": "hyundai_ioniq_3",
+      "nazev": "Hyundai Ioniq 3",
+      "kategorie": "crossover",
+      "cenaOd": 719990,
+      "baterieKwh": [
+        42.2,
+        61
+      ],
+      "dojezdWltpKm": 497,
+      "spotrebaWltpKwh": 13.7,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 90,
+        "max": 110
+      },
+      "foto": "img/auta/hyundai_ioniq_3-mini.jpg"
+    },
+    {
+      "id": "vw_id_cross",
+      "nazev": "Volkswagen ID. Cross",
+      "kategorie": "crossover",
+      "cenaOd": 691000,
+      "baterieKwh": [
+        37,
+        52
+      ],
+      "dojezdWltpKm": 429,
+      "spotrebaWltpKwh": 14.1,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 88,
+        "max": 105
+      },
+      "foto": "img/auta/vw_id_cross-mini.jpg"
+    },
+    {
+      "id": "skoda_enyaq",
+      "nazev": "Škoda Enyaq",
+      "kategorie": "rodinne",
+      "cenaOd": 1045000,
+      "baterieKwh": [
+        63,
+        82,
+        84
+      ],
+      "dojezdWltpKm": 582,
+      "spotrebaWltpKwh": 15.1,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 165,
+        "max": 185
+      },
+      "foto": "img/auta/skoda_enyaq-mini.jpg"
+    },
+    {
+      "id": "vw_id_3_neo",
+      "nazev": "Volkswagen ID.3 Neo",
+      "kategorie": "rodinne",
+      "cenaOd": 749000,
+      "baterieKwh": [
+        50,
+        58,
+        79
+      ],
+      "dojezdWltpKm": 630,
+      "spotrebaWltpKwh": 14.2,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 105,
+        "max": 183
+      },
+      "foto": "img/auta/vw_id_3_neo-mini.jpg"
+    },
+    {
+      "id": "hyundai_ioniq_5",
+      "nazev": "Hyundai Ioniq 5",
+      "kategorie": "rodinne",
+      "cenaOd": 1139990,
+      "baterieKwh": [
+        63,
+        84
+      ],
+      "dojezdWltpKm": 570,
+      "spotrebaWltpKwh": 16.1,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 220,
+        "max": 260
+      },
+      "foto": "img/auta/hyundai_ioniq_5-mini.jpg"
+    },
+    {
+      "id": "skoda_peaq",
+      "nazev": "Škoda Peaq",
+      "kategorie": "suv",
+      "cenaOd": 1185000,
+      "baterieKwh": [
+        63,
+        91
+      ],
+      "dojezdWltpKm": 646,
+      "spotrebaWltpKwh": 14.8,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 160,
+        "max": 199
+      },
+      "foto": "img/auta/skoda_peaq-mini.jpg"
+    },
+    {
+      "id": "hyundai_ioniq_9",
+      "nazev": "Hyundai Ioniq 9",
+      "kategorie": "suv",
+      "cenaOd": 1764990,
+      "baterieKwh": [
+        110.3
+      ],
+      "dojezdWltpKm": 620,
+      "spotrebaWltpKwh": 19.9,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 233,
+        "max": 233
+      },
+      "foto": "img/auta/hyundai_ioniq_9-mini.jpg"
+    },
+    {
+      "id": "vw_id_tiguan",
+      "nazev": "Volkswagen ID. Tiguan",
+      "kategorie": "suv",
+      "cenaOd": 1029000,
+      "baterieKwh": [
+        58,
+        77
+      ],
+      "dojezdWltpKm": 607,
+      "spotrebaWltpKwh": 14.9,
+      "maxAcKw": 11,
+      "maxDcKw": {
+        "min": 105,
+        "max": 165
+      },
+      "foto": "img/auta/vw_id_tiguan-mini.jpg"
+    }
+  ]
+}
