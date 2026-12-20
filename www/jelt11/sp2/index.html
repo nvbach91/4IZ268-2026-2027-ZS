@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Čtenářský deník: vyhledávání knih a vlastní knihovna.">
+    <title>Čtenářský deník</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Čtenářský deník</h1>
+    </header>
+
+    <main class="layout">
+        <section class="search-section">
+            <h2>Hledat knihy</h2>
+            <form class="search-form" id="search-form">
+                <label for="search-input" class="visually-hidden">Název knihy nebo autor</label>
+                <input type="text" id="search-input" name="query" placeholder="Název knihy nebo autor" required>
+                <button type="submit">Hledat</button>
+            </form>
+            <p class="status" id="search-status"></p>
+            <div class="results" id="search-results"></div>
+        </section>
+
+        <section class="library-section">
+            <h2>Moje knihovna</h2>
+            <ul class="library" id="library-list"></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Tadeáš Jelínek</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
