@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WatchList - aplikace pro správu a evidenci sledovaných seriálů.">
+    <title>WatchList</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+</head>
+
+<body>
+    <header>
+        <a href="?page=search" class="header-logo">WatchList</a>
+        <nav>
+            <a class="nav-link" href="?page=search">Vyhledávání</a>
+            <a class="nav-link" href="?page=watchlist">Moje seriály</a>
+            <a class="nav-link" href="?page=statistics">Statistiky</a>
+        </nav>
+        <div></div>
+    </header>
+    <main>
+        <section class="page hidden" id="search">
+            <h1>Vyhledávání seriálů</h1>
+            <form class="search-form" id="search-form">
+                <input type="search" id="search-input" placeholder="Název seriálu" aria-label="Název seriálu" required>
+                <button type="submit">Hledat</button>
+            </form>
+            <h2>Výsledky vyhledávání</h2>
+            <div class="show-cards" id="search-results">
+            </div>
+            <template id="show-card-template">
+                <article class="show-card">
+                    <div class="show-poster">Seriál nemá plakát</div>
+                    <div class="show-info">
+                        <h3 class="show-name"></h3>
+                        <p class="show-genres"></p>
+                        <p class="show-years"></p>
+                    </div>
+                    <div class="show-actions">
+                        <a href="?page=detail" class="button">Detaili</a>
+                        <button type="button">Přidat</button>
+                    </div>
+                </article>
+            </template>
+        </section>
+        <section class="page hidden" id="detail">
+            <h1>Detail seriálu</h1>
+            <template id="show-detail-template">
+                <div class="show-detail">
+                    <div class="detail-poster" id="detail-poster">Seriál nemá plakát</div>
+                    <div class="detail-info">
+                        <h2 id="detail-name"></h2>
+                        <p id="detail-genres"></p>
+                        <p id="detail-years"></p>
+                        <p id="detail-summary"></p>
+                        <p>Hodnocení TVmaze: <span id="detail-rating"></span></p>
+                        <label>
+                            Moje hodnocení:
+                            <select id="my-rating">
+                                <option value="0" selected>Nehodnoceno</option>
+                                <option value="1">1/10</option>
+                                <option value="2">2/10</option>
+                                <option value="3">3/10</option>
+                                <option value="4">4/10</option>
+                                <option value="5">5/10</option>
+                                <option value="6">6/10</option>
+                                <option value="7">7/10</option>
+                                <option value="8">8/10</option>
+                                <option value="9">9/10</option>
+                                <option value="10">10/10</option>
+                            </select>
+                        </label>
+                        <p>
+                            <label>
+                                Stav:
+                                <select id="show-status">
+                                    <option value="none" selected>Není v seznamu</option>
+                                    <option value="planned">Chci sledovat</option>
+                                    <option value="watching">Sleduji</option>
+                                    <option value="completed">Dokončeno</option>
+                                    <option value="paused">Odloženo</option>
+                                    <option value="dropped">Vyřazeno</option>
+                                </select>
+                            </label>
+                        </p>
+                        <button class="primary" type="button">Přidat do seznamu</button>
+                    </div>
+                </div>
+            </template>
+            <template>
+                <div class="show-progress">
+                    <p id="progress-text"></p>
+                    <progress id="show-progress" value="2" max="4" aria-label="Pokrok sledování"></progress>
+                    <p>Další nezhlédnutá epizoda: <span id="next-episode"></span></p>
+                </div>
+                <section class="episodes">
+                    <h2>Epizody</h2>
+                    <div class="episode-content">
+                        <div class="episode-options">
+                            <label>
+                                Série:
+                                <select id="season">
+                                </select>
+                            </label>
+                            <button class="primary" id="mark-season" type="button" disabled>Označit celou sérii</button>
+                        </div>
+                        <div class="episode-list" id="episode-list">
+                        </div>
+                    </div>
+                </section>
+            </template>
+        </section>
+        <section class="page hidden" id="watchlist">
+            <h1>Moje seriály</h1>
+        </section>
+        <section class="page hidden" id="statistics">
+            <h1>Statistiky</h1>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-info">
+            <p>WatchList - studentský projekt pro předmět 4IZ268 - Webové technologie.</p>
+            <p>API data: <a target="_blank" href="https://www.tvmaze.com/">TVmaze</a></p>
+        </div>
+        <div class="footer-author">
+            <p>Autor: Adam Hlaváčik - hlaa13</p>
+            <a href="https://github.com/Sharkpb8" target="_blank" class="footer-github">
+                <img src="./assets/img/GitHub_Invertocat_White.png" alt="GitHub profil autora webu">
+            </a>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>
