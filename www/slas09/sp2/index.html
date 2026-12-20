@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Najděte útulek pro opuštěné zvíře v Kraji Vysočina podle obce a druhu zvířete.">
+    <title>Najdi útulek | Kraj Vysočina</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-layout">
+            <a class="brand" href="./" aria-label="Najdi útulek - úvod">
+                <span class="brand-mark" aria-hidden="true">U</span>
+                <span><strong>Útulky</strong><small>Kraj Vysočina</small></span>
+            </a>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="intro" aria-labelledby="page-title">
+            <div class="intro-copy">
+                <p class="eyebrow">Rychlá pomoc pro nalezené zvíře</p>
+                <h1 id="page-title">Najdi útulek</h1>
+                <p>Vyberte obec na Vysočině a druh zvířete. Aplikace zobrazí tři doporučené útulky.</p>
+            </div>
+
+            <form class="search-form" id="search-form" novalidate>
+                <div class="field-group">
+                    <label for="town-select">Obec nálezu</label>
+                    <select id="town-select" name="town" required disabled>
+                        <option value="">Načítám obce...</option>
+                    </select>
+                    <button class="location-button" id="location-button" type="button" disabled>Použít mou polohu</button>
+                    <p class="field-error" id="town-error" aria-live="polite"></p>
+                </div>
+
+                <fieldset class="animal-fieldset">
+                    <legend>Druh zvířete</legend>
+                    <div class="segmented-control">
+                        <label>
+                            <input type="radio" name="animal" value="dog" checked>
+                            <span>Pes</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="animal" value="cat">
+                            <span>Kočka</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button class="primary-button" type="submit" disabled>Najít útulky</button>
+            </form>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+            <p class="eyebrow">Podle doby jízdy</p>
+            <h2 id="results-title">Doporučené útulky</h2>
+
+            <div class="status" id="status" role="status" aria-live="polite">
+                <span class="spinner" aria-hidden="true"></span>
+                Načítám údaje o útulcích...
+            </div>
+            <div class="results-grid" id="results"></div>
+            <div class="empty-state" id="empty-state" hidden>
+                <h3>Žádný útulek nenalezen</h3>
+                <p>Zkuste jinou obec nebo druh zvířete.</p>
+            </div>
+        </section>
+
+        <p class="notice"><strong>Před cestou volejte.</strong> Uvedená čísla představují celkovou kapacitu, nikoli počet aktuálně volných míst.</p>
+    </main>
+
+    <footer>
+        <div class="shell footer-layout">
+            <p>Seminární práce z webových technologií</p>
+            <p>Data převzatá z původního návrhu aplikace pro Kraj Vysočina.</p>
+        </div>
+    </footer>
+
+    <noscript>
+        <p class="noscript-message">Pro vyhledávání útulků je nutné povolit JavaScript.</p>
+    </noscript>
+</body>
+</html>
