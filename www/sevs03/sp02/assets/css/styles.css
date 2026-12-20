@@ -1,0 +1,65 @@
+* {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.menu {
+    width: 10%;
+}
+
+.main {
+    width: 90%;
+    text-align: center;
+    
+}
+
+
+.title {
+    font-size: 30px;
+    text-align: center;
+}
+
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 400px;
+    background-color: rgb(182, 197, 209);
+    padding: 20px;
+    text-align: center;
+    margin: auto;
+
+}
+
+.option {
+    width: calc(100%/3-60);
+    background-color: rgb(129, 151, 168);
+    justify-content: center;
+    text-align: center;
+    border-radius: 10%;
+    justify-content: center;
+    margin: auto;
+    padding: 30px;
+    max-height: 100px;
+    max-width: 150px;
+    padding-block: 20%;
+    
+}
+
+
+/*================
+HOVERING
+=================*/
+
+#history:hover,#api:hover{
+    background-color: rgb(129, 151, 168);
+    cursor: pointer;
+    color:azure;
+
+}
