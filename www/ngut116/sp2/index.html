@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Planner</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Trip Planner</h1>
+    <nav>
+      <a href="#planner" data-view="planner">Planner</a>
+      <a href="#trips" data-view="trips">My trips</a>
+      <a href="#help" data-view="help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-planner" class="view planner">
+      <aside class="panel">
+        <div class="suggest">
+          <input id="search" type="search" placeholder="Search place…" autocomplete="off" aria-label="Search place">
+          <ul id="suggestions"></ul>
+        </div>
+        <input id="trip-name" placeholder="Trip name" maxlength="60" aria-label="Trip name">
+        <div class="row">
+          <input id="trip-date" type="date" aria-label="Date">
+          <select id="trip-mode" aria-label="Mode">
+            <option value="foot_hiking">Walk</option>
+            <option value="bike_road">Bike</option>
+          </select>
+        </div>
+        <ol id="points"></ol>
+        <p id="points-empty" class="hint">Click the map or search a place to add the first point.</p>
+        <button id="btn-locate">Use my location</button>
+        <div class="row">
+          <button id="btn-save" class="primary">Save</button>
+          <button id="btn-share">Share</button>
+          <button id="btn-clear">New trip</button>
+        </div>
+      </aside>
+      <div id="map"></div>
+      <div class="info">
+        <div class="side">
+          <div id="stats" class="box">Distance / time: –</div>
+          <div id="weather" class="box">Weather: pick a date</div>
+        </div>
+        <div class="box chart"><canvas id="elevation"></canvas></div>
+      </div>
+    </section>
+
+    <section id="view-trips" class="view trips" hidden>
+      <div class="row">
+        <input id="trip-filter" type="search" placeholder="Filter by name…" aria-label="Filter by name">
+        <select id="trip-sort" aria-label="Sort">
+          <option value="date">Sort by date</option>
+          <option value="name">Sort by name</option>
+        </select>
+      </div>
+      <ul id="trip-list"></ul>
+    </section>
+
+    <section id="view-help" class="view help" hidden>
+      <h2>How it works</h2>
+      <p>Click the map to add points, drag a marker to move it, and use the arrows to reorder. The route, elevation
+        profile and weather update on their own. Save a trip to get a link you can share.</p>
+      <p>Map data © Seznam.cz a.s. and contributors (Mapy.com). Weather by Open-Meteo.</p>
+    </section>
+  </main>
+
+  <div id="loader" aria-live="polite"><span></span>Loading…</div>
+  <div id="toast" role="status"></div>
+  <dialog id="confirm">
+    <form method="dialog">
+      <p id="confirm-msg"></p>
+      <button value="cancel">Cancel</button>
+      <button value="ok" class="primary">Delete</button>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/planner.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
