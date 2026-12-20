@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHL Tracker – 4IZ268 SP2</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-box">🏒</div>
+            <h1>NHL Tracker</h1>
+        </div>
+
+        <div class="header-controls">
+            <select id="team-select" aria-label="Vybrat tým">
+                <option value="">Načítám týmy...</option>
+            </select>
+
+            <nav class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="roster">Soupiska</button>
+                <button class="tab-btn" data-tab="matches">Zápasy</button>
+                <button class="tab-btn" data-tab="favorites">Oblíbené (<span id="fav-count">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <!-- Levý hlavní panel -->
+        <section class="main-panel">
+            <!-- Záložka: Soupiska -->
+            <div id="tab-roster" class="tab-content active">
+                <div class="filter-bar">
+                    <input type="text" id="player-search" placeholder="Hledat hráče podle jména...">
+                    <div class="position-filters">
+                        <button class="pos-btn active" data-pos="all">Vše</button>
+                        <button class="pos-btn" data-pos="forward">Útočníci</button>
+                        <button class="pos-btn" data-pos="defense">Obránci</button>
+                        <button class="pos-btn" data-pos="goalie">Brankáři</button>
+                    </div>
+                </div>
+
+                <div id="roster-loader" class="loader hidden">Načítám soupisku...</div>
+                <div id="roster-error" class="error-box hidden"></div>
+
+                <div class="table-wrapper">
+                    <table id="roster-table">
+                        <thead>
+                            <tr>
+                                <th>Číslo</th>
+                                <th>Jméno</th>
+                                <th>Pozice</th>
+                                <th>Národnost</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roster-body">
+                            <!-- Vygenerováno přes JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+           <!-- Záložka: Zápasy -->
+            <div id="tab-matches" class="tab-content">
+                <h2>Zápasy</h2>
+                <div id="matches-loader" class="loader hidden">Načítám zápasy...</div>
+                <div id="matches-error" class="error-box hidden"></div>
+
+                <h3 class="matches-subheading">Nejbližší zápasy</h3>
+                <div id="matches-upcoming" class="matches-grid">
+                </div>
+
+                <h3 class="matches-subheading">Poslední výsledky</h3>
+                <div id="matches-past" class="matches-grid">
+                </div>
+            </div>
+
+            <!-- Záložka: Oblíbené -->
+            <div id="tab-favorites" class="tab-content">
+                <h2>Moje oblíbené týmy</h2>
+                <div id="favorites-list" class="favorites-grid">
+                </div>
+            </div>
+        </section>
+
+        <!-- Pravý postranní panel -->
+        <aside class="sidebar">
+            <div class="team-summary">
+                <img id="team-badge" src="" alt="Logo týmu" class="hidden">
+                <h2 id="selected-team-name">Vyber tým</h2>
+                <button id="fav-toggle-btn" class="btn-secondary">☆ Přidat do oblíbených</button>
+            </div>
+
+            <hr>
+
+            <form id="note-form" class="note-form">
+                <label for="note-input"><strong>Poznámka / tip k týmu</strong></label>
+                <textarea id="note-input" rows="4" placeholder="Např. Tip: Příští zápas vyhrají 4:2..."></textarea>
+                <button type="submit" class="btn-primary">Uložit poznámku</button>
+            </form>
+
+            <div class="notes-section">
+                <h3>Uložené poznámky</h3>
+                <div id="notes-list">
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Knihovny -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
