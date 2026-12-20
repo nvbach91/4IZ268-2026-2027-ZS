@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Snake</h1>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#hra">Hrát</a>
+      <a href="#zebricek">Žebříček</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1) MENU -->
+    <section id="menu">
+      <h2>Nová hra</h2>
+      <form id="formular">
+        <label for="jmeno">Přezdívka</label>
+        <input type="text" id="jmeno">
+        <p id="chyba"></p>
+
+        <label for="obtiznost">Obtížnost</label>
+        <select id="obtiznost">
+          <option value="180">Lehká</option>
+          <option value="120">Normální</option>
+          <option value="70">Těžká</option>
+        </select>
+
+        <button type="submit">Start</button>
+      </form>
+
+      <p>Tvůj rekord: <strong id="menu-rekord">0</strong></p>
+
+      <h3>Tvoje poslední hry</h3>
+      <ul id="posledni-hry"></ul>
+      <button type="button" id="smazat-historii">Smazat historii</button>
+    </section>
+
+    <!-- 2) HRA -->
+    <section id="hra">
+      <p>
+        Hráč: <strong id="info-jmeno"></strong> |
+        Skóre: <strong id="info-skore">0</strong> |
+        Rekord: <strong id="info-rekord">0</strong>
+      </p>
+      <canvas id="plocha" width="400" height="400"></canvas>
+    </section>
+
+    <!-- 3) ŽEBŘÍČEK -->
+    <section id="zebricek">
+      <h2>Žebříček – top 10</h2>
+      <ol id="seznam"></ol>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
