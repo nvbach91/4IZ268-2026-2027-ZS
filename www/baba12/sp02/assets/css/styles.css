@@ -1,0 +1,139 @@
+:root {
+  --ink: #2a1f14;
+  --sand: #ecdcb0;
+  --sand-2: #d9c28a;
+  --ochre: #b9772e;
+  --lapis: #1f4e79;
+  --blood: #8c2f1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--sand);
+  font: 15px/1.5 system-ui, sans-serif;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 16px;
+}
+
+h1 {
+  font: 700 28px Georgia, serif;
+  letter-spacing: .02em;
+  margin: 0;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.games {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+select {
+  font: inherit;
+  color: var(--sand);
+  background: transparent;
+  border: 1px solid var(--sand-2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--ochre);
+  border-color: var(--ochre);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.parameters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--sand-2);
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  border: 1px solid var(--sand-2);
+  border-radius: 6px;
+  padding: 3px 10px;
+}
+
+.diff {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+select option {
+  color: var(--ink);
+  background: #d9c28a;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  padding: 10px;
+  background: #1c140c;
+  border: 1px solid var(--sand-2);
+  border-radius: 8px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 15px Georgia, serif;
+  user-select: none;
+  background: var(--sand-2);
+  color: var(--ink);
+  border: 1px solid var(--ochre);
+  border-radius: 4px;
+}
+
+.tile:hover {
+  background: var(--sand);
+}
+
+.tile.open {
+  background: #3a2c1b;
+  border-color: #4a3a26;
+  color: var(--sand);
+}
+
+.tile.flag {
+  background: var(--lapis);
+  border-color: var(--lapis);
+  color: #fff;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 12px 0 4px;
+}
+
+.legend {
+  color: var(--sand-2);
+  font-size: 13px;
+  margin: 0;
+}
