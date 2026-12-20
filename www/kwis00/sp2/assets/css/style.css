@@ -1,0 +1,32 @@
+#meal-container {
+  max-width: 50%;
+}
+
+@media (max-width: 1250px) {
+  #recipes-container {
+    flex-wrap: wrap !important;
+  }
+  #drink-container, #meal-container {
+    min-width: 100% !important;
+  }
+}
+
+#recipes-container {
+  display: none;
+}
+
+#recipes-container div ul {
+  min-width: 50% !important;
+}
+
+.img-container {
+  max-width: 50% !important;
+  border: none !important;
+  outline: none;
+  border-radius: 20px;
+}
+
+.img-container img {
+  object-fit: contain;
+  max-height: 300px;
+}
