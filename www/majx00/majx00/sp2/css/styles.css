@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333333;
+}
+
+a {
+    color: #333333;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+main.container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.site-header {
+    background-color: #ffe0ec;
+    border-bottom: 2px solid #333333;
+}
+
+.logo {
+    display: inline-block;
+    padding: 16px 0;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-footer {
+    padding: 16px 0;
+    border-top: 2px solid #bbbbbb;
+    font-size: 14px;
+    color: #666666;
+}
+
+.box {
+    max-width: 560px;
+    padding: 24px;
+    border: 2px solid #333333;
+}
+
+.form-row {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row label {
+    font-weight: bold;
+}
+
+.form-row input,
+.form-row select {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 16px;
+    border: 2px solid #333333;
+}
+
+.button {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ffe066;
+    border: 2px solid #333333;
+    cursor: pointer;
+}
+
+.field-error {
+    font-size: 14px;
+    color: #c2255c;
+}
+
+.error-box {
+    padding: 12px 16px;
+    background-color: #ffe0ec;
+    border: 2px solid #e64980;
+}
+
+.loader {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.spinner {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    border: 6px solid #eeeeee;
+    border-top-color: #e64980;
+    border-radius: 50%;
+    animation: spinning 1s linear infinite;
+}
+
+@keyframes spinning {
+    to {
+        transform: rotate(360deg);
+    }
+}

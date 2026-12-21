@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quizzz</title>
+    <link rel="icon" href="./img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="./">quizzz</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <p id="error-box" class="error-box" role="alert" hidden></p>
+
+        <div id="loader" class="loader" hidden>
+            <span class="spinner"></span>
+            <p>Načítám…</p>
+        </div>
+
+        <section id="setup-screen">
+            <h1>Nová hra</h1>
+            <form id="setup-form" class="box">
+                <div class="form-row">
+                    <label for="nickname">Přezdívka</label>
+                    <input id="nickname" name="nickname" type="text" minlength="2" maxlength="15" required>
+                    <span id="nickname-error" class="field-error" hidden></span>
+                </div>
+                <div class="form-row">
+                    <label for="category">Kategorie</label>
+                    <select id="category" name="category">
+                        <option value="">Libovolná kategorie</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="difficulty">Obtížnost</label>
+                    <select id="difficulty" name="difficulty">
+                        <option value="">Libovolná</option>
+                        <option value="easy">Lehká</option>
+                        <option value="medium">Střední</option>
+                        <option value="hard">Těžká</option>
+                    </select>
+                </div>
+                <button class="button" type="submit">Spustit kvíz</button>
+            </form>
+        </section>
+
+        <!-- TODO: otázka, výsledky, žebříček -->
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            Otázky poskytuje <a href="https://opentdb.com/" target="_blank" rel="noopener">Open Trivia DB</a>.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
