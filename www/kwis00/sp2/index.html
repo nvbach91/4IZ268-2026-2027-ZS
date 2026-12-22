@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinner Roulette</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <h1 class="text-center p-4">Dinner Roulette</h1>
+  <button class="btn btn-outline theme-primary w-100" id="random-recipes">Spin the Roulette</button>
+  <div class="d-flex flex-row" id="recipes-container">
+    <div class="card text-justify p-4 m-3" id="meal-container"></div>
+    <div class="card text-justify p-4 m-3 flex-fill" id="drink-container"></div>
+  </div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+
+</html>
