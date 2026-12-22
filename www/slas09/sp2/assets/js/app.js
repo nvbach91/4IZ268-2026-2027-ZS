@@ -359,7 +359,8 @@
     }
 
     function renderResults() {
-        const recommendations = state.recommendations[state.animal]
+        const recommendations = [...state.recommendations[state.animal]]
+            .sort((first, second) => first.minutes - second.minutes || first.kilometers - second.kilometers)
             .map((recommendation, index) => ({ ...recommendation, rank: index + 1 }));
 
         elements.status.hidden = true;
