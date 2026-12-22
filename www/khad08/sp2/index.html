@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy TARDIS – Doctor Who Web Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header class="top-bar">
+            <span class="game-title">FLAPPY TARDIS</span>
+            <span id="eraBadge" class="era-badge">Časový vír</span>
+            <button id="muteBtn" class="icon-btn" title="Zapnout/vypnout zvuk">🔊</button>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="400" height="550"></canvas>
+
+            <div id="liveScore" class="live-score hidden">0</div>
+
+            <div id="startScreen" class="overlay">
+                <div class="card">
+                    <h1>FLAPPY TARDIS</h1>
+                    <p class="subtitle">Proleť časoprostorem! Každých 5 bodů změníš éru.</p>
+                    
+                    <button id="startBtn" class="btn primary-btn">▶ VYRAZIT DO ČASOPROSTORU</button>
+                    
+                    <div class="stats-box">
+                        <p>Předchozí skóre: <strong id="startLastScore">0</strong></p>
+                        <p>Nejlepší skóre: <strong id="startBestScore">0</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameOverScreen" class="overlay hidden">
+                <div class="card">
+                    <h2 class="game-over-title">EXTERMINATE!</h2>
+                    <p class="subtitle">TARDIS narazila do časové anomálie</p>
+                    
+                    <div class="stats-box">
+                        <p>Dosažené skóre: <strong id="finalScore">0</strong></p>
+                        <p>Nejlepší rekord: <strong id="bestScore">0</strong></p>
+                        <p id="newRecordBadge" class="new-record hidden">🏆 Nový časoprostorový rekord!</p>
+                    </div>
+
+                    <div class="save-form">
+                        <input type="text" id="playerName" placeholder="Jméno Pána času..." maxlength="12">
+                        <button id="saveScoreBtn" class="btn save-btn">ULOŽIT</button>
+                    </div>
+
+                    <button id="restartBtn" class="btn primary-btn">↻ REGENEROVAT (HRÁT ZNOVU)</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="leaderboard">
+            <h3>🏆 Síň slávy Pánů času (TOP 5)</h3>
+            <ol id="leaderboardList">
+                <li>Zatím žádné uložené výsledky</li>
+            </ol>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
