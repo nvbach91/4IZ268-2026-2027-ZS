@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="cs">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Fotbalový trenažér</title>
+        <meta
+            name="description"
+            content="Trenažér fotbalových otázek: vyber sadu, procvičuj a spravuj vlastní otázky.">
+        <meta name="author" content="Petr Brnický">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+
+        <header>
+            <div class="wrapper">
+                <h1>Fotbalový trenažér</h1>
+            </div>
+        </header>
+
+        <main class="wrapper" id="main-content">
+            <div class="loader" id="loader" hidden>Načítám…</div>
+
+            <section class="screen" id="screen-home">
+                <h2>Vyber sadu otázek</h2>
+                <div class="set-list" id="set-list"></div>
+                <button class="button" id="open-editor-button" type="button">
+                    Spravovat otázky
+                </button>
+            </section>
+
+            <section class="screen" id="screen-quiz" hidden>
+                <h2 id="quiz-heading">Otázka</h2>
+                <p class="score-line">Skóre: <strong id="score">0</strong></p>
+                <div id="question-box"></div>
+                <button class="button" id="quiz-back-button" type="button">
+                    Zpět na výběr
+                </button>
+            </section>
+
+            <section class="screen" id="screen-editor" hidden>
+                <h2>Správa otázek</h2>
+                <div id="question-list"></div>
+                <button class="button" id="editor-back-button" type="button">
+                    Zpět na výběr
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <div class="wrapper">
+                <p>Petr Brnický, 4IZ268 Webové technologie</p>
+            </div>
+        </footer>
+
+        <script src="js/main.js"></script>
+    </body>
+</html>
