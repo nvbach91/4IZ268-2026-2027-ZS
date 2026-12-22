@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extraliga Kvíz</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <section id="screen-start" class="screen">
+      <h1>Extraliga Kvíz</h1>
+      <p id="best-score"></p>
+      <button type="button" id="start-btn" class="primary-btn">Spustit kvíz</button>
+      <p id="start-message" class="message"></p>
+    </section>
+
+    <section id="screen-quiz" class="screen hidden">
+      <p id="progress"></p>
+      <h2 id="question-text"></h2>
+      <div id="answers"></div>
+      <button type="button" id="next-btn" class="primary-btn hidden">Další otázka</button>
+    </section>
+
+    <section id="screen-result" class="screen hidden">
+      <h2>Kvíz dokončen</h2>
+      <p id="final-score"></p>
+      <p id="result-best"></p>
+
+      <form id="score-form">
+        <input type="text" id="nickname" placeholder="Přezdívka" maxlength="20">
+        <button type="submit" id="save-btn" class="primary-btn">Uložit</button>
+      </form>
+      <p id="form-message" class="message"></p>
+
+      <h3>Žebříček</h3>
+      <ol id="leaderboard"></ol>
+      <button type="button" id="restart-btn" class="primary-btn">Hrát znovu</button>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
