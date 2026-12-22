@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOR Combat Sim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.1.0/dist/fuse.min.js" defer></script>
+  <script src="js/lor_wiki_data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/debug.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-header__title">LOR Combat Sim</h1>
+  </header>
+
+  <main class="app">
+    <section class="screen" data-screen="menu">
+      <nav class="menu" aria-label="Hlavní menu">
+        <button class="btn" type="button" disabled>Start match</button>
+        <button class="btn" type="button" disabled>Player keypage</button>
+        <button class="btn" type="button" disabled>Reset</button>
+        <button class="btn btn--accent" type="button" data-nav="debug">Debug: data z wiki</button>
+      </nav>
+      <p class="note">
+        Neoficiální fanouškovská aplikace. Data pocházejí z
+        <a href="https://libraryofruina.wiki.gg" target="_blank" rel="noopener">Library of Ruina Wiki</a>
+        (CC BY-SA 4.0).
+      </p>
+    </section>
+
+    <section class="screen" data-screen="debug" hidden>
+      <button class="btn btn--small" type="button" data-nav="menu">Zpět do menu</button>
+      <h2>Debug: data z wiki</h2>
+
+      <form class="form" id="debug-form" novalidate>
+        <fieldset class="form__group">
+          <legend>Typ dat</legend>
+          <label><input type="radio" name="kind" value="card" checked> Combat page</label>
+          <label><input type="radio" name="kind" value="keypage"> Key page</label>
+        </fieldset>
+        <div class="form__field">
+          <label for="debug-query">ID nebo název</label>
+          <input class="form__input" id="debug-query" name="query" type="search" maxlength="80" autocomplete="off" placeholder="např. 102003 nebo Struggle">
+        </div>
+        <button class="btn btn--accent" type="submit">Načíst</button>
+      </form>
+
+      <ul class="chips" id="debug-presets" aria-label="Rychlý výběr"></ul>
+      <p class="status" id="debug-status" role="status"></p>
+      <ul class="results" id="debug-results"></ul>
+      <article class="detail" id="debug-detail" hidden></article>
+
+      <p><button class="btn btn--small" type="button" id="debug-clear-cache">Smazat cache dat</button></p>
+    </section>
+  </main>
+
+  <div class="loader" id="loader" role="status" hidden>
+    <span class="loader__spinner"></span>
+    <span id="loader-text">Načítám…</span>
+  </div>
+</body>
+</html>
