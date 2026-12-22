@@ -1,0 +1,444 @@
+/*
+  1. Základ (písmo, barvy, šířka stránky, fokus)
+  2. Hlavička a hero (černý blok nahoře)
+  3. Sekce a formuláře
+  4. Načítání a zprávy (spinner, chyby)
+  5. Karty výsledků
+  6. Detail a složení
+  7. Seznamy (Nežádoucí složky, Moje produkty)
+  8. Patička
+  9. Responzivita (tablet a mobil)
+
+  - Vzhled: stejný jako SP1, písmo Jost, černá a bílá, tenké šedé čáry, žádné stíny ani kulaté rohy.
+  - Proč flexbox (a ne grid): karty dám vedle sebe a na menší obrazovce se samy zalomí, stačí mi to.
+  - Proč calc() u šířky karty: od celé šířky odečtu mezery (gap) a zbytek rozdělím mezi karty.
+  - Proč 2 sloupce na mobilu: karta s fotkou je i tak čitelná a na obrazovku se vejde víc výsledků.
+  - Proč spinner v CSS: je to jen kruh s rámečkem a animace otáčení, nepotřebuju obrázek ani knihovnu.
+  - Proč [hidden]: prvek schovám v JS přes hidden, proto prvky s hidden nemají v CSS vlastní display.
+  - Proč focus-visible: rámeček se ukáže při ovládání klávesnicí, při kliknutí myší ne.
+  - Proč červená i „(nežádoucí)“: nežádoucí složka nesmí být poznat jen podle barvy, je i tučná a má slovo navíc.
+*/
+
+/* ===== 1. Základ ===== */
+
+/* Šířka prvku zahrnuje i padding a rámeček, proto 100 % nikdy nepřeteče kvůli paddingu */
+* {
+  box-sizing: border-box;
+}
+
+/* Písmo a barvy celé stránky */
+body {
+  margin: 0;
+  font-family: "Jost", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #000000;
+  background-color: #ffffff;
+}
+
+/* Všechny nadpisy: velká písmena a mezery mezi písmeny (jako v SP1) */
+h1,
+h2,
+h3 {
+  margin: 0 0 20px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  /* Dlouhé slovo se zalomí a nevyteče z obrazovky */
+  overflow-wrap: break-word;
+}
+
+/* Velikost nadpisu h1 */
+h1 {
+  font-size: 40px;
+}
+
+/* Velikost nadpisu h2 */
+h2 {
+  font-size: 26px;
+}
+
+/* Malé nadpisy (název produktu, Složení) jsou tučnější */
+h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Barva odkazů */
+a {
+  color: #000000;
+}
+
+/* Tlačítka a pole mají jinak vlastní písmo od prohlížeče, tady dostanou písmo stránky */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* Rámeček okolo prvku, když se ovládá klávesnicí */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+/* Obsah je uprostřed (margin auto) a má maximální šířku, padding = odstup od kraje na mobilu */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== 2. Hlavička a hero ===== */
+
+/* Odkaz „Přeskočit na obsah“: normálně je schovaný mimo obrazovku */
+/* Nepoužívám display: none, protože pak by na něj nešlo skočit klávesou Tab */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Po stisku Tab se odkaz ukáže vlevo nahoře */
+.skip-link:focus {
+  left: 20px;
+  top: 10px;
+  padding: 8px 16px;
+  background-color: #000000;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Bílá hlavička s čárou dole */
+.header {
+  padding: 20px 0 15px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+/* Název webu vlevo nahoře */
+.logo {
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+
+/* Černý blok s bílým textem a nadpisem h1 */
+.hero {
+  padding: 40px 0;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Úvodní věta v hero, užší kvůli čitelnosti */
+.hero p {
+  max-width: 750px;
+  margin: 0;
+  font-size: 19px;
+}
+
+/* ===== 3. Sekce a formuláře ===== */
+
+/* Stejný odstup nahoře a dole u všech sekcí */
+.section-white,
+.section-grey {
+  padding: 50px 0;
+}
+
+/* Světle šedá sekce (Detail a Moje produkty) */
+.section-grey {
+  background-color: #f2f2f2;
+}
+
+/* Popisek nad polem */
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Řádek formuláře: flex dá pole a tlačítko vedle sebe */
+.form-row {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+}
+
+/* flex: 1 = pole vyplní zbytek řádku */
+/* min-width: 0 = pole se smí zúžit pod svou výchozí šířku a na mobilu nevyteče */
+.form-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #000000;
+  /* Safari dává polím kulaté rohy, tady je zruším */
+  border-radius: 0;
+}
+
+/* Tlačítko jako tenký rámeček */
+.button {
+  padding: 8px 20px;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+/* Po najetí myší je tlačítko černé (jen když není vypnuté) */
+.button:hover:enabled {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Vypnuté tlačítko je šedé: Uložit u uloženého produktu a Hledat při stahování dat */
+.button:disabled {
+  border-color: #d9d9d9;
+  color: #595959;
+  cursor: default;
+}
+
+/* Nápověda pod polem hledání */
+.hint {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #595959;
+}
+
+/* ===== 4. Načítání a zprávy ===== */
+
+/* Chyby jsou červené, stejná červená jako v SP1 */
+.error {
+  margin: 5px 0 0;
+  color: #c8102e;
+}
+
+/* Mezera nad a pod zprávou a řádkem „Načítám data…“ */
+/* .loading tu nemá display, jinak by přestalo fungovat schování přes hidden */
+.message,
+.loading {
+  margin: 15px 0;
+}
+
+/* Spinner: šedý kruh, horní kousek je černý a točí se */
+.spinner {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 10px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #d9d9d9;
+  border-top-color: #000000;
+  /* 50 % = z čtverce je kruh */
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Animace spinneru: jedno otočení dokola */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== 5. Karty výsledků ===== */
+
+/* Řada karet, flex-wrap = karty, které se nevejdou, jdou na další řádek, gap = mezera */
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+/* Karta je tlačítko: obrázek nahoře, text pod ním */
+.card {
+  display: flex;
+  flex-direction: column;
+  /* 4 karty v řadě: celá šířka bez tří mezer, děleno 4 */
+  width: calc((100% - 3 * 22px) / 4);
+  padding: 0 0 15px;
+  border: 1px solid #d9d9d9;
+  background-color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Po najetí myší má karta černý rámeček */
+.card:hover {
+  border-color: #000000;
+}
+
+/* Fotka na šedém čtverci, contain = celá fotka je vidět a nedeformuje se */
+/* flex a center = text „Bez obrázku“ je uprostřed šedého bloku */
+.card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 220px;
+  padding: 10px;
+  object-fit: contain;
+  background-color: #f2f2f2;
+  color: #595959;
+  font-size: 15px;
+}
+
+/* Název produktu v kartě, anywhere = dlouhé slovo se smí zalomit kdekoliv a nevyteče */
+.card-title {
+  margin: 15px 15px 5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Značka v kartě, menší a šedá */
+.card-text {
+  margin: 0 15px;
+  font-size: 15px;
+  color: #595959;
+}
+
+/* ===== 6. Detail a složení ===== */
+
+/* Fotka vlevo, text vpravo, když není místo, text spadne pod fotku */
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Fotka v detailu, rámeček, aby šedá fotka nesplynula se šedou sekcí */
+.detail-image {
+  width: 260px;
+  max-width: 100%;
+  border: 1px solid #d9d9d9;
+}
+
+/* Text v detailu: výchozí šířka 300px, zabere i zbytek místa, když se nevejde, jde pod fotku */
+/* min-width: 0 = na úzkém mobilu se text zúží a nevyteče ven */
+.detail-info {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+/* Tlačítka Uložit a Zavřít detail: gap = mezera vedle sebe i pod sebou */
+.detail-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Složení ve více sloupcích, prohlížeč jich udělá tolik, kolik se vejde (asi po 250px) */
+/* Dlouhá složka bez mezer (např. AQUA/WATER/EAU) se zalomí a nevyteče */
+.ingredients {
+  columns: 250px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Nežádoucí složka: červená a tučná, slovo „(nežádoucí)“ přidává JS */
+.unwanted {
+  color: #c8102e;
+  font-weight: 700;
+}
+
+/* ===== 7. Seznamy ===== */
+
+/* Seznam bez odrážek, dlouhý název bez mezer se zalomí */
+.list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+/* Jeden řádek: text vlevo, tlačítko Odebrat vpravo, čára dole, flex-wrap = zalomí se na mobilu */
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 15px;
+  max-width: 750px;
+  padding: 10px 0;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+/* margin-left: auto odsune tlačítko Odebrat doprava */
+.list .button {
+  margin-left: auto;
+}
+
+/* Název produktu je tlačítko, ale vypadá jako odkaz (otevře detail) */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Značka a kód za názvem, menší a šedé */
+.list-meta {
+  font-size: 15px;
+  color: #595959;
+}
+
+/* ===== 8. Patička ===== */
+
+/* Černá patička s bílým textem */
+.footer {
+  padding: 30px 0;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+/* Bílý odkaz v patičce */
+.footer a {
+  color: #ffffff;
+}
+
+/* Na černém pozadí je rámeček u klávesnice bílý */
+.footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Menší mezery mezi odstavci v patičce */
+.footer p {
+  margin: 5px 0;
+}
+
+/* ===== 9. Responzivita ===== */
+/* @media = pravidla platí jen pro určitou šířku obrazovky */
+
+/* Tablet (do 999px): 4 karty by byly moc úzké, proto 2 v řadě */
+@media (max-width: 999px) {
+  /* 2 karty v řadě: celá šířka bez jedné mezery, děleno 2 */
+  .card {
+    width: calc((100% - 22px) / 2);
+  }
+}
+
+/* Telefon (do 600px): menší nadpisy */
+@media (max-width: 600px) {
+  /* Menší nadpis h1 */
+  h1 {
+    font-size: 28px;
+  }
+
+  /* Menší nadpis h2 */
+  h2 {
+    font-size: 22px;
+  }
+}
+
+/* Malý telefon (do 500px): pořád 2 karty v řadě, jen nižší obrázek */
+@media (max-width: 500px) {
+  /* Nižší šedý blok s fotkou */
+  .card-image {
+    height: 140px;
+  }
+}
