@@ -363,7 +363,11 @@
             .sort((first, second) => first.minutes - second.minutes || first.kilometers - second.kilometers)
             .map((recommendation, index) => ({ ...recommendation, rank: index + 1 }));
 
-        elements.status.hidden = true;
+        elements.status.hidden = false;
+        elements.status.className = "status";
+        elements.status.textContent = recommendations.length > 0
+            ? `Nalezeny ${recommendations.length} útulky.`
+            : "Nenalezen žádný útulek pro vybraná kritéria.";
         elements.results.innerHTML = recommendations.map(createCard).join("");
         elements.emptyState.hidden = recommendations.length > 0;
     }
