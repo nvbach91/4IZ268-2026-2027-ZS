@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/themes/base/jquery-ui.css" integrity="sha512-k0u6mixrDpfcaeu7sUpo4OcH8rfxzgXtiqauVEbd6CXNo6Sa0SuVkxbWvT7SiPKvNpfovncDTNvm3yX1I+xiNQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Movie Quiz</h1>
+        <nav>
+            <a href="#/selection">Play</a>
+            <a href="#/stats">Stats</a>
+            <a href="#/tutorial">How to play</a>
+        </nav>
+        <div class="game-stats">
+            <div>Round <span id="rounds">0</span> / <span id="rounds-total">10</span></div>
+            <div>Score: <span id="score">0</span></div>
+        </div>
+    </header>
+
+    <section id="screen-selection">
+        <h2>Select a game set</h2>
+        <a href="#/quiz?set=top">Top Movies</a>
+        <a href="#/quiz?set=horror">Horror Movies</a>
+    </section>
+
+    <section id="screen-quiz">
+        <div class="quiz-container">
+            <div class="quiz-top">
+                <div class="quiz-screenshots">
+                    <img id="screenshot" src="https://dramasportslifeandwriting.wordpress.com/wp-content/uploads/2018/07/800px-autopx-scale-to-width-down.jpg" alt="Screenshot z filmu">
+                    <div class="quiz-screenshots-buttons">
+                        <button id="prev-shot">‹</button>
+                        <button id="next-shot">›</button>
+                    </div>
+                </div>
+                <div class="quiz-hints">
+                    <p>Nápovědy</p>
+                    <p>Každá nápověda = méně bodů</p>
+                    <div id="hint-director" class="hint">
+                        <img width="20" src="./assets/icons/lock.svg">
+                        <p>Režisér</p>
+                    </div>
+                    <div id="hint-year" class="hint">
+                        <img width="20" src="./assets/icons/lock.svg">
+                        <p>Rok vydání</p>
+                    </div>
+                    <div id="hint-slogan" class="hint">
+                        <img width="20" src="./assets/icons/lock.svg">
+                        <p>Slogan</p>
+                    </div>
+                    <div id="hint-text" class="hint">
+                        <img width="20" src="./assets/icons/lock.svg">
+                        <p>Popis</p>
+                    </div>
+                    <div id="hint-cast" class="hint">
+                        <img width="20" src="./assets/icons/lock.svg">
+                        <p>Herci</p>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-bottom">
+                <form id="answer-form">
+                    <div class="answer-field">
+                        <label for="answer">Tvoje odpověď</label>
+                        <input id="answer" type="text" placeholder="Napiš název filmu…">
+                    </div>
+                    <div class="answer-buttons">
+                        <button type="submit">Odpovědět</button>
+                        <button type="button" id="skip">Přeskočit film</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-tutorial">
+        <h2>Jak hrát?</h2>
+    </section>
+
+    <section id="screen-stats">
+        <h2>Statistiky</h2>
+    </section>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js" integrity="sha512-FoU2i0V8NLtWFqmpEj2+wM32AJJwKBc1PRdsVYsAI5Sk+j5I9++rKUoxCY4hKia7gYyi66qEliqzGZyTOTvKGA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/jquery-ui.min.js" integrity="sha512-tNGSWf0jBrMhc+g3/okGfweLw7TYGTxs3GcTK5O+gLptfqNqlkgTp8c7+mpJcJxJvAl/u8FUZtUDm3JcDJmPWQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
