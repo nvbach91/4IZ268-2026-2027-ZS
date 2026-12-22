@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  text-align: center;
+  background-color: #f6f8fa;
+  color: #24292f;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 20px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+hr {
+  border-style: solid;
+  border-color: #eee;
+}
+
+/* vyhledavani */
+#search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+#search-form input {
+  width: 300px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#search-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: cadetblue;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#search-form button:hover {
+  background-color: #4a8a8c;
+}
+
+#search-form button:disabled,
+#search-form input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* spinner pri nacitani */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  border: 5px solid cadetblue;
+  border-top: 5px solid #ccc;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+/* profil uzivatele */
+.user {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  text-align: left;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.user-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-info h2 {
+  margin: 0 0 15px;
+}
+
+.user-info table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.user-info th,
+.user-info td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.user-info th {
+  width: 140px;
+  color: #57606a;
+}
+
+.user-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: #24292f;
+  color: #fff;
+  text-decoration: none;
+}
+
+.message {
+  padding: 15px;
+  border-radius: 6px;
+  background-color: #fff3cd;
+  border: 1px solid #ffe69c;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  border-color: #f1aeb5;
+}
+
+/* repozitare */
+#repositories-section {
+  display: none;
+  margin-top: 30px;
+}
+
+#repositories {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.repository {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+}
+
+.repository a {
+  color: #0969da;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.repository a:hover {
+  text-decoration: underline;
+}
+
+.repository-meta {
+  color: #57606a;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+footer {
+  background-color: cadetblue;
+  color: #fff;
+  padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .user {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #search-form input {
+    width: 100%;
+  }
+}
