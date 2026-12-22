@@ -1,0 +1,150 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+}
+hr {
+    border-style: solid;
+    border-color: #eee;
+}
+@keyframes spin {
+    from {
+        transform: rotate(0deg)
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.loader {
+    border: 5px solid cadetblue;
+    border-top: 5px solid #ccc;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+footer {
+    background-color: cadetblue;
+    padding: 20px 0;
+}
+body {
+    margin: 0;
+    color: #333;
+    background: #fafafa;
+}
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    padding: 20px 16px 0;
+}
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px 30px;
+}
+#search-form {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+#search-form input {
+    flex: 0 1 300px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+}
+#search-form button,
+.button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    background: cadetblue;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+#search-form button:hover,
+.button:hover {
+    background: #4a8a8c;
+}
+.user {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    text-align: left;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+.avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 8px;
+}
+.user-info {
+    flex: 1 1 300px;
+}
+.user-info h2 {
+    margin-top: 0;
+}
+.user-info table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    width: 100%;
+}
+.user-info th,
+.user-info td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.user-info th {
+    width: 120px;
+    color: #777;
+    font-weight: 400;
+}
+#repositories {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+#repositories li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+#repositories a {
+    color: cadetblue;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.repo-meta {
+    color: #777;
+    white-space: nowrap;
+}
+.error {
+    color: #c0392b;
+}
+.empty,
+#repositories li.error {
+    justify-content: center;
+}
