@@ -1,0 +1,75 @@
+*{
+    box-sizing: border-box;
+
+}
+
+/*Header*/
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid black;
+    padding: 0px 20px;
+}
+
+nav{
+    display: flex;
+    gap: 20px;
+}
+
+.game-stats{
+    display: flex;    
+    gap: 20px;
+}
+
+.game-stats div{
+    border: 2px solid black;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+/*Kvíz*/
+.quiz-top{
+    display: flex;
+}
+
+.quiz-screenshots{
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+}
+
+
+/*Kvíz - nápovědy - hidden*/
+.quiz-hints{
+    display: flex;
+    flex-direction: column;
+    padding-left: 10px;
+    width: 40%;
+}
+
+.hint{
+    display: flex;
+    padding: 5px 15px;
+    border: dashed 2px black;
+    margin-bottom: 5px;
+}
+
+/*Kvíz - odpověď*/
+.quiz-bottom form{
+    display: flex;
+}
+
+.answer-field{
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+}
+
+.answer-buttons{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    padding-left: 10px;
+}
