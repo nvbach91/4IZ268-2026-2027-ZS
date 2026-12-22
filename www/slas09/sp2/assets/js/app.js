@@ -2,14 +2,22 @@
     "use strict";
 
     const FAVORITES_KEY = "vysocina-shelter-favorites";
-    const LAST_SEARCH_KEY = "vysocina-shelter-last-search";
-    const DEFAULT_TOWN_ID = "590266";
-    const ANIMALS = ["dog", "cat"];
+    const PHOTON_API_URL = "https://photon.komoot.io/api/";
+    const OSRM_TABLE_URL = "https://router.project-osrm.org/table/v1/driving/";
+    const TOWN_SEARCH_DEBOUNCE_MS = 300;
+    const TOWN_SEARCH_LIMIT = 8;
+    const VYSOCINA_BBOX = {
+        maxLatitude: 49.9,
+        maxLongitude: 16.5,
+        minLatitude: 48.9,
+        minLongitude: 14.8
+    };
     const GEOLOCATION_ERRORS = {
         1: "Přístup k poloze je zakázaný. Povolte polohu pro tuto stránku v prohlížeči a v nastavení systému.",
         2: "Polohu zařízení se nepodařilo zjistit. Zkontrolujte zapnuté polohové služby systému.",
         3: "Zjištění polohy trvalo příliš dlouho. Zkuste to znovu."
     };
+
     const elements = {
         emptyState: document.querySelector("#empty-state"),
         locationButton: document.querySelector("#location-button"),
@@ -18,16 +26,22 @@
         status: document.querySelector("#status"),
         submitButton: document.querySelector("#search-form [type='submit']"),
         townError: document.querySelector("#town-error"),
+        townOptions: document.querySelector("#town-options"),
         townSelect: document.querySelector("#town-select")
     };
+
     const state = {
         animal: "dog",
         favorites: new Set(readStorage(FAVORITES_KEY, [])),
         recommendations: { dog: [], cat: [] },
-        shardCache: new Map(),
-        townId: "",
-        towns: []
+        selectedTown: null,
+        shelterCache: new Map(),
+        shelters: null,
+        townLookupRequestId: 0,
+        townSuggestions: []
     };
+
+    let townLookupTimer = null;
 
     function readStorage(key, fallback) {
         try {
@@ -58,28 +72,264 @@
         return new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 1 }).format(distance);
     }
 
-    function distanceBetween(first, second) {
-        const earthRadius = 6371;
-        const toRadians = (degrees) => degrees * Math.PI / 180;
-        const latitudeDifference = toRadians(second.latitude - first.latitude);
-        const longitudeDifference = toRadians(second.longitude - first.longitude);
-        const firstLatitude = toRadians(first.latitude);
-        const secondLatitude = toRadians(second.latitude);
-        const term = Math.sin(latitudeDifference / 2) ** 2
-            + Math.cos(firstLatitude) * Math.cos(secondLatitude)
-            * Math.sin(longitudeDifference / 2) ** 2;
-
-        return earthRadius * 2 * Math.atan2(Math.sqrt(term), Math.sqrt(1 - term));
-    }
-
     function createPhoneUrl(phone) {
         return `tel:${phone.replaceAll(" ", "")}`;
+    }
+
+    function parseCoordinate(value) {
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function createTown({ name, label, latitude, longitude }) {
+        const normalizedName = String(name || "").trim();
+        const normalizedLabel = String(label || normalizedName).trim();
+        const normalizedLatitude = parseCoordinate(latitude);
+        const normalizedLongitude = parseCoordinate(longitude);
+
+        if (!normalizedName || !normalizedLabel || normalizedLatitude === null || normalizedLongitude === null) {
+            return null;
+        }
+
+        const key = `${normalizedName.toLowerCase()}|${normalizedLatitude.toFixed(5)}|${normalizedLongitude.toFixed(5)}`;
+
+        return {
+            key,
+            label: normalizedLabel,
+            latitude: normalizedLatitude,
+            longitude: normalizedLongitude,
+            name: normalizedName
+        };
+    }
+
+    async function fetchJson(url, options = undefined) {
+        const response = await fetch(url, options);
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        return response.json();
+    }
+
+    async function fetchTownSuggestions(query, bbox, limit) {
+        const url = new URL(PHOTON_API_URL);
+        url.searchParams.set("limit", String(limit));
+        url.searchParams.set("bbox", `${bbox.minLongitude},${bbox.minLatitude},${bbox.maxLongitude},${bbox.maxLatitude}`);
+        url.searchParams.set("q", query);
+        url.searchParams.append("osm_tag", "place:city");
+        url.searchParams.append("osm_tag", "place:town");
+        url.searchParams.append("osm_tag", "place:village");
+        const data = await fetchJson(url);
+        const suggestions = [];
+        const seen = new Set();
+
+        for (const feature of data.features || []) {
+            const properties = feature.properties || {};
+            const coordinates = feature.geometry?.coordinates;
+
+            if (!coordinates || coordinates.length < 2 || !String(properties.state || "").includes("Vysočina")) {
+                continue;
+            }
+
+            const name = String(properties.name || properties.city || properties.town || properties.village || "").trim();
+
+            if (!name) {
+                continue;
+            }
+
+            const district = String(properties.district || properties.county || "").trim();
+            const label = district && district.toLowerCase() !== name.toLowerCase() ? `${name} (${district})` : name;
+            const town = createTown({
+                name,
+                label,
+                latitude: coordinates[1],
+                longitude: coordinates[0]
+            });
+
+            if (!town || seen.has(town.key)) {
+                continue;
+            }
+
+            seen.add(town.key);
+            suggestions.push(town);
+        }
+
+        return suggestions;
+    }
+
+    const isTownMatch = (town, query) => {
+        const normalizedQuery = query.trim().toLowerCase();
+        return normalizedQuery
+            && (town.label.toLowerCase() === normalizedQuery || town.name.toLowerCase() === normalizedQuery);
+    };
+
+    function setFormDisabled(isDisabled) {
+        elements.townSelect.disabled = isDisabled;
+        elements.submitButton.disabled = isDisabled;
+        elements.locationButton.disabled = isDisabled;
+    }
+
+    function renderStatus(message, options = {}) {
+        const { clearResults = true, isError = false, retryTarget = "", showSpinner = false } = options;
+
+        elements.status.hidden = false;
+        elements.status.className = isError ? "status is-error" : "status";
+        elements.status.innerHTML = showSpinner
+            ? `<span class="spinner" aria-hidden="true"></span>${message}`
+            : retryTarget
+                ? `${message} <button type="button" data-retry="${retryTarget}">Zkusit znovu</button>`
+                : escapeHtml(message);
+
+        if (clearResults) {
+            elements.results.innerHTML = "";
+            elements.emptyState.hidden = true;
+        }
+    }
+
+    function renderTownOptions() {
+        elements.townOptions.innerHTML = state.townSuggestions
+            .map((town) => `<option value="${escapeHtml(town.label)}"></option>`)
+            .join("");
+    }
+
+    function getTownQueryMatch(query) {
+        return state.townSuggestions.find((town) => isTownMatch(town, query)) || null;
+    }
+
+    async function lookupTowns(query, requestId) {
+        try {
+            const suggestions = await fetchTownSuggestions(query, VYSOCINA_BBOX, TOWN_SEARCH_LIMIT);
+
+            if (requestId !== state.townLookupRequestId) {
+                return;
+            }
+
+            state.townSuggestions = suggestions;
+            renderTownOptions();
+
+            const matchedTown = getTownQueryMatch(elements.townSelect.value);
+
+            if (matchedTown) {
+                state.selectedTown = matchedTown;
+            }
+        } catch (error) {
+            if (requestId !== state.townLookupRequestId) {
+                return;
+            }
+
+            state.townSuggestions = [];
+            renderTownOptions();
+            elements.townError.textContent = "Obce se nepodařilo načíst. Zkontrolujte připojení a zkuste hledání znovu.";
+        }
+    }
+
+    function queueTownLookup(query) {
+        clearTimeout(townLookupTimer);
+        townLookupTimer = setTimeout(() => {
+            lookupTowns(query, ++state.townLookupRequestId);
+        }, TOWN_SEARCH_DEBOUNCE_MS);
+    }
+
+    async function ensureTownSelection() {
+        const value = elements.townSelect.value.trim();
+
+        if (!value) {
+            return null;
+        }
+
+        if (state.selectedTown && isTownMatch(state.selectedTown, value)) {
+            return state.selectedTown;
+        }
+
+        const matchedTown = getTownQueryMatch(value);
+
+        if (matchedTown) {
+            return matchedTown;
+        }
+
+        const freshSuggestions = await fetchTownSuggestions(value, VYSOCINA_BBOX, TOWN_SEARCH_LIMIT);
+        state.townSuggestions = freshSuggestions;
+        renderTownOptions();
+
+        return freshSuggestions.find((town) => isTownMatch(town, value)) || freshSuggestions[0] || null;
+    }
+
+    async function loadShelters() {
+        if (!state.shelters) {
+            state.shelters = await fetchJson("data/shelters.json");
+        }
+
+        return state.shelters;
+    }
+
+    async function fetchRecommendationsFromApi(town, animal) {
+        const shelters = await loadShelters();
+        const candidates = shelters.filter((shelter) => shelter[animal] > 0);
+
+        if (candidates.length === 0) {
+            return [];
+        }
+
+        const coordinates = [town, ...candidates]
+            .map((place) => `${place.longitude},${place.latitude}`)
+            .join(";");
+        const url = new URL(OSRM_TABLE_URL + coordinates);
+        url.searchParams.set("sources", "0");
+        url.searchParams.set("annotations", "duration,distance");
+        const data = await fetchJson(url);
+
+        if (data.code !== "Ok" || !Array.isArray(data.distances?.[0]) || !Array.isArray(data.durations?.[0])) {
+            throw new Error("OSRM returned an invalid route table");
+        }
+
+        return candidates
+            .map((shelter, index) => {
+                const distanceMeters = data.distances[0][index + 1];
+                const durationSeconds = data.durations[0][index + 1];
+
+                if (!Number.isFinite(distanceMeters) || !Number.isFinite(durationSeconds)) {
+                    return null;
+                }
+
+                return {
+                    name: shelter.name,
+                    address: shelter.address,
+                    capacity: shelter[animal],
+                    distanceMeters,
+                    durationSeconds,
+                    openingHours: shelter.openingHours,
+                    phone: shelter.phone,
+                    routeUrl: `https://mapy.com/fnc/v1/route?start=${town.longitude},${town.latitude}&end=${shelter.longitude},${shelter.latitude}&routeType=car_fast`,
+                    website: shelter.website
+                };
+            })
+            .filter(Boolean)
+            .sort((first, second) => first.durationSeconds - second.durationSeconds
+                || first.distanceMeters - second.distanceMeters)
+            .slice(0, 3)
+            .map(({ distanceMeters, durationSeconds, ...shelter }) => ({
+                ...shelter,
+                kilometers: Number((distanceMeters / 1000).toFixed(1)),
+                minutes: Math.round(durationSeconds / 60)
+            }));
+    }
+
+    async function fetchTownRecommendations(town, animal) {
+        const cacheKey = `${town.key}:${animal}`;
+
+        if (!state.shelterCache.has(cacheKey)) {
+            state.shelterCache.set(cacheKey, await fetchRecommendationsFromApi(town, animal));
+        }
+
+        return state.shelterCache.get(cacheKey);
     }
 
     function createCard(recommendation) {
         const isFavorite = state.favorites.has(recommendation.name);
         const capacityLabel = state.animal === "dog" ? "Kapacita pro psy" : "Kapacita pro kočky";
         const favoriteText = isFavorite ? "Odebrat z oblíbených" : "Přidat do oblíbených";
+        const openingHours = recommendation.openingHours || "Návštěvní doba není uvedena";
         const phone = recommendation.phone
             ? `<a href="${createPhoneUrl(recommendation.phone)}">${escapeHtml(recommendation.phone)}</a>`
             : "Telefon neuveden";
@@ -100,7 +350,7 @@
                     <div><strong>${recommendation.capacity}</strong><small>${capacityLabel}</small></div>
                 </div>
                 <p class="card-contact">${phone}</p>
-                <p class="card-hours">${escapeHtml(recommendation.openingHours || "Návštěvní doba není uvedena")}</p>
+                <p class="card-hours">${escapeHtml(openingHours)}</p>
                 <div class="card-actions">
                     ${recommendation.website ? `<a href="${escapeHtml(recommendation.website)}" target="_blank" rel="noopener">Web útulku</a>` : ""}
                     <a class="primary-link" href="${escapeHtml(recommendation.routeUrl)}" target="_blank" rel="noopener">Trasa</a>
@@ -109,75 +359,42 @@
     }
 
     function renderResults() {
-        const recommendations = state.recommendations[state.animal];
+        const recommendations = state.recommendations[state.animal]
+            .map((recommendation, index) => ({ ...recommendation, rank: index + 1 }));
+
         elements.status.hidden = true;
         elements.results.innerHTML = recommendations.map(createCard).join("");
         elements.emptyState.hidden = recommendations.length > 0;
     }
 
-    function showLoading(message) {
-        elements.status.hidden = false;
-        elements.status.className = "status";
-        elements.status.innerHTML = `<span class="spinner" aria-hidden="true"></span>${message}`;
-        elements.results.innerHTML = "";
-        elements.emptyState.hidden = true;
-    }
-
-    function showError(message, retryTarget) {
-        elements.status.hidden = false;
-        elements.status.className = "status is-error";
-        elements.status.innerHTML = `${message} <button type="button" data-retry="${retryTarget}">Zkusit znovu</button>`;
-        elements.results.innerHTML = "";
-        elements.emptyState.hidden = true;
-    }
-
-    function setFormDisabled(isDisabled) {
-        elements.townSelect.disabled = isDisabled;
-        elements.submitButton.disabled = isDisabled;
-        elements.locationButton.disabled = isDisabled;
-    }
-
-    function getTown(townId) {
-        return state.towns.find((town) => town.id === townId);
-    }
-
-    async function fetchJson(url) {
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        return response.json();
-    }
-
-    async function fetchTownRecommendations(townId) {
-        const { shard } = getTown(townId);
-
-        if (!state.shardCache.has(shard)) {
-            state.shardCache.set(shard, await fetchJson(`data/recommendations/${shard}.json`));
-        }
-
-        return state.shardCache.get(shard)[townId];
-    }
-
     async function loadRecommendations() {
-        const requestedTownId = state.townId;
+        const requestedTown = state.selectedTown;
 
-        if (!state.shardCache.has(getTown(requestedTownId).shard)) {
-            showLoading("Načítám útulky pro vybranou obec...");
+        if (!requestedTown) {
+            renderStatus("Vyberte obec a spusťte vyhledávání útulků.");
+            return;
+        }
+
+        const requestedAnimal = state.animal;
+        const cacheKey = `${requestedTown.key}:${requestedAnimal}`;
+
+        if (!state.shelterCache.has(cacheKey)) {
+            renderStatus("Načítám útulky pro vybranou obec...", { showSpinner: true });
         }
 
         try {
-            const recommendations = await fetchTownRecommendations(requestedTownId);
+            const recommendations = await fetchTownRecommendations(requestedTown, requestedAnimal);
 
-            if (requestedTownId === state.townId) {
-                state.recommendations = recommendations;
+            if (requestedTown.key === state.selectedTown?.key && requestedAnimal === state.animal) {
+                state.recommendations[requestedAnimal] = recommendations;
                 renderResults();
             }
         } catch (error) {
-            if (requestedTownId === state.townId) {
-                showError("Útulky se nepodařilo načíst.", "results");
+            if (requestedTown.key === state.selectedTown?.key && requestedAnimal === state.animal) {
+                renderStatus("Útulky se nepodařilo načíst z externího API.", {
+                    isError: true,
+                    retryTarget: "results"
+                });
             }
         }
     }
@@ -185,21 +402,40 @@
     function updateUrl(pushEntry) {
         const url = new URL(location.href);
         url.search = "";
-        url.searchParams.set("town", state.townId);
+
+        if (state.selectedTown) {
+            url.searchParams.set("town", state.selectedTown.label);
+            url.searchParams.set("lat", String(state.selectedTown.latitude));
+            url.searchParams.set("lon", String(state.selectedTown.longitude));
+        }
+
         url.searchParams.set("animal", state.animal);
         history[pushEntry ? "pushState" : "replaceState"]({}, "", url);
-        writeStorage(LAST_SEARCH_KEY, { townId: state.townId, animal: state.animal });
     }
 
     function readInitialState() {
         const parameters = new URLSearchParams(location.search);
-        const lastSearch = readStorage(LAST_SEARCH_KEY, {});
-        const townId = parameters.get("town") ?? lastSearch.townId;
-        const animal = parameters.get("animal") ?? lastSearch.animal;
-        state.townId = state.towns.some((town) => town.id === townId) ? townId : DEFAULT_TOWN_ID;
-        state.animal = ANIMALS.includes(animal) ? animal : "dog";
-        elements.townSelect.value = state.townId;
+        const animal = parameters.get("animal");
+        const townLabel = parameters.get("town");
+        const townLatitude = parseCoordinate(parameters.get("lat"));
+        const townLongitude = parseCoordinate(parameters.get("lon"));
+
+        const townFromUrl = townLabel && townLatitude !== null && townLongitude !== null
+            ? createTown({
+                name: townLabel,
+                label: townLabel,
+                latitude: townLatitude,
+                longitude: townLongitude
+            })
+            : null;
+
+        state.selectedTown = townFromUrl;
+        state.animal = animal === "cat" ? "cat" : "dog";
         elements.form.elements.animal.value = state.animal;
+
+        if (state.selectedTown) {
+            elements.townSelect.value = state.selectedTown.label;
+        }
     }
 
     function toggleFavorite(shelterName) {
@@ -211,21 +447,10 @@
 
         writeStorage(FAVORITES_KEY, [...state.favorites]);
         renderResults();
+
         const button = [...elements.results.querySelectorAll(".favorite-button")]
             .find((item) => decodeURIComponent(item.dataset.id) === shelterName);
         button?.focus();
-    }
-
-    function validateForm() {
-        const townIsSelected = state.towns.some((town) => town.id === elements.townSelect.value);
-        elements.townSelect.setAttribute("aria-invalid", String(!townIsSelected));
-        elements.townError.textContent = townIsSelected ? "" : "Vyberte obec ze seznamu.";
-
-        if (!townIsSelected) {
-            elements.townSelect.focus();
-        }
-
-        return townIsSelected;
     }
 
     function getBrowserPosition() {
@@ -273,14 +498,23 @@
                 locationName = "Neznámé místo";
             }
 
-            const coordinates = { latitude, longitude };
-            const nearestTown = state.towns.reduce((nearest, town) =>
-                distanceBetween(coordinates, town) < distanceBetween(coordinates, nearest) ? town : nearest
-            );
-            state.townId = nearestTown.id;
+            const selectedTown = createTown({
+                name: locationName,
+                label: locationName,
+                latitude,
+                longitude
+            });
+
+            if (!selectedTown) {
+                throw new Error("Neplatná poloha");
+            }
+
+            state.selectedTown = selectedTown;
             state.animal = elements.form.elements.animal.value;
-            elements.townSelect.value = nearestTown.id;
-            elements.townError.textContent = `${locationName}: použita obec ${nearestTown.name}.`;
+            state.townSuggestions = [];
+            renderTownOptions();
+            elements.townSelect.value = selectedTown.label;
+            elements.townError.textContent = `${locationName}: použita aktuální poloha.`;
             updateUrl(true);
             await loadRecommendations();
         } catch (error) {
@@ -291,49 +525,55 @@
         }
     }
 
-    function populateTownSelect() {
-        const options = state.towns
-            .map((town) => `<option value="${escapeHtml(town.id)}">${escapeHtml(town.name)}</option>`)
-            .join("");
-        elements.townSelect.innerHTML = `<option value="">Vyberte obec...</option>${options}`;
-    }
-
-    async function loadTowns() {
-        showLoading("Načítám seznam obcí...");
-        setFormDisabled(true);
-
-        try {
-            state.towns = await fetchJson("data/towns.json");
-            populateTownSelect();
-            readInitialState();
-            setFormDisabled(false);
-            updateUrl(false);
-            await loadRecommendations();
-        } catch (error) {
-            showError("Seznam obcí se nepodařilo načíst.", "towns");
-        }
-    }
-
     function bindEvents() {
-        elements.form.addEventListener("submit", (event) => {
+        elements.form.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            if (!validateForm()) {
+            const previousTownKey = state.selectedTown?.key;
+            let selectedTown;
+
+            try {
+                selectedTown = await ensureTownSelection();
+            } catch (error) {
+                state.selectedTown = null;
+                elements.townSelect.setAttribute("aria-invalid", "true");
+                elements.townError.textContent = "Obec se nepodařilo ověřit. Zkontrolujte připojení a zkuste to znovu.";
+                elements.townSelect.focus();
                 return;
             }
 
-            const townId = elements.townSelect.value;
-            const animal = elements.form.elements.animal.value;
-            const isChanged = townId !== state.townId || animal !== state.animal;
-            state.townId = townId;
-            state.animal = animal;
-            updateUrl(isChanged);
-            loadRecommendations();
-        });
+            state.selectedTown = selectedTown;
 
-        elements.townSelect.addEventListener("change", () => {
+            if (!selectedTown) {
+                elements.townSelect.setAttribute("aria-invalid", "true");
+                elements.townError.textContent = "Vyberte obec z našeptávače.";
+                elements.townSelect.focus();
+                return;
+            }
+
+            const animal = elements.form.elements.animal.value;
+            const isChanged = previousTownKey !== selectedTown.key || animal !== state.animal;
+            state.animal = animal;
+            elements.townSelect.value = selectedTown.label;
             elements.townError.textContent = "";
             elements.townSelect.removeAttribute("aria-invalid");
+            updateUrl(isChanged);
+            await loadRecommendations();
+        });
+
+        elements.townSelect.addEventListener("input", () => {
+            elements.townError.textContent = "";
+            elements.townSelect.removeAttribute("aria-invalid");
+            const query = elements.townSelect.value.trim();
+            state.selectedTown = getTownQueryMatch(query);
+
+            if (query.length < 2) {
+                state.townSuggestions = [];
+                renderTownOptions();
+                return;
+            }
+
+            queueTownLookup(query);
         });
 
         elements.locationButton.addEventListener("click", useCurrentLocation);
@@ -347,21 +587,30 @@
         });
 
         elements.status.addEventListener("click", (event) => {
-            const retryTarget = event.target.dataset.retry;
-
-            if (retryTarget === "towns") {
-                loadTowns();
-            } else if (retryTarget === "results") {
+            if (event.target.dataset.retry === "results") {
                 loadRecommendations();
             }
         });
 
         window.addEventListener("popstate", () => {
             readInitialState();
-            loadRecommendations();
+
+            if (state.selectedTown) {
+                loadRecommendations();
+            } else {
+                renderStatus("Vyberte obec a spusťte vyhledávání útulků.");
+            }
         });
     }
 
     bindEvents();
-    loadTowns();
+    setFormDisabled(false);
+    readInitialState();
+
+    if (state.selectedTown) {
+        updateUrl(false);
+        loadRecommendations();
+    } else {
+        renderStatus("Vyberte obec a spusťte vyhledávání útulků.");
+    }
 })();
