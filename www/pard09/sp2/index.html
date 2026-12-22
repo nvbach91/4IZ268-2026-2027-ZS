@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kdy ven?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Kdy ven?</h1>
+    <p class="hint">Plánovač venkovních aktivit podle počasí</p>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <section class="box">
+        <h2>Hledat město</h2>
+        <form id="search-form" novalidate>
+          <div class="row">
+            <input id="city-input" name="city" type="text" placeholder="např. Brno" required minlength="2" maxlength="50" autocomplete="off">
+            <button type="submit">Hledat</button>
+          </div>
+          <p class="error" id="search-error"></p>
+        </form>
+        <div class="row">
+          <button type="button" id="location-button">Moje poloha</button>
+        </div>
+        <ul class="list" id="search-results"></ul>
+      </section>
+
+      <section class="box">
+        <h2>Oblíbená města</h2>
+        <ul class="list" id="favorites"></ul>
+      </section>
+
+      <section class="box">
+        <h2>Aktivita</h2>
+        <form id="activity-form">
+          <fieldset>
+            <legend>Vyber aktivitu</legend>
+            <div id="activity-options"></div>
+          </fieldset>
+        </form>
+        <p class="hint" id="activity-limits"></p>
+      </section>
+    </aside>
+
+    <main>
+      <section class="box">
+        <h2 id="place-title">Vyber město</h2>
+        <p class="status" id="status"></p>
+      </section>
+
+      <section class="box">
+        <h2>Předpověď na 7 dní</h2>
+        <div class="days" id="days"></div>
+      </section>
+
+      <section class="box">
+        <h2>Moje plány</h2>
+        <ul class="list" id="plan-list"></ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
