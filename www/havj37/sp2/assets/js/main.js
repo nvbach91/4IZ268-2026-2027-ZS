@@ -1,0 +1,1 @@
+// Kód aplikace (zatím prázdné)
