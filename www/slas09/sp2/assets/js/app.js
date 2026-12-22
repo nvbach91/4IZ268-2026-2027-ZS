@@ -33,6 +33,7 @@
     const state = {
         animal: "dog",
         favorites: new Set(readStorage(FAVORITES_KEY, [])),
+        latestRequestId: 0,
         recommendations: { dog: [], cat: [] },
         selectedTown: null,
         shelterCache: new Map(),
@@ -380,8 +381,10 @@
             return;
         }
 
+        const requestId = ++state.latestRequestId;
         const requestedAnimal = state.animal;
         const cacheKey = `${requestedTown.key}:${requestedAnimal}`;
+        setFormDisabled(true);
 
         if (!state.shelterCache.has(cacheKey)) {
             renderStatus("Načítám útulky pro vybranou obec...", { showSpinner: true });
@@ -390,16 +393,28 @@
         try {
             const recommendations = await fetchTownRecommendations(requestedTown, requestedAnimal);
 
+            if (requestId !== state.latestRequestId) {
+                return;
+            }
+
             if (requestedTown.key === state.selectedTown?.key && requestedAnimal === state.animal) {
                 state.recommendations[requestedAnimal] = recommendations;
                 renderResults();
             }
         } catch (error) {
+            if (requestId !== state.latestRequestId) {
+                return;
+            }
+
             if (requestedTown.key === state.selectedTown?.key && requestedAnimal === state.animal) {
                 renderStatus("Útulky se nepodařilo načíst z externího API.", {
                     isError: true,
                     retryTarget: "results"
                 });
+            }
+        } finally {
+            if (requestId === state.latestRequestId) {
+                setFormDisabled(false);
             }
         }
     }
