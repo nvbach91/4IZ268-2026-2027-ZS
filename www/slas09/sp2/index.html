@@ -29,9 +29,8 @@
             <form class="search-form" id="search-form" novalidate>
                 <div class="field-group">
                     <label for="town-select">Obec nálezu</label>
-                    <select id="town-select" name="town" required disabled>
-                        <option value="">Načítám obce...</option>
-                    </select>
+                    <input id="town-select" name="town" list="town-options" autocomplete="off" placeholder="Začněte psát obec..." required disabled>
+                    <datalist id="town-options"></datalist>
                     <button class="location-button" id="location-button" type="button" disabled>Použít mou polohu</button>
                     <p class="field-error" id="town-error" aria-live="polite"></p>
                 </div>
@@ -76,6 +75,11 @@
         <div class="shell footer-layout">
             <p>Seminární práce z webových technologií</p>
             <p>Data převzatá z původního návrhu aplikace pro Kraj Vysočina.</p>
+            <p>
+                Geokódování: <a href="https://github.com/komoot/photon" target="_blank" rel="noopener noreferrer">Photon</a>.
+                Doby jízdy: <a href="https://project-osrm.org/" target="_blank" rel="noopener noreferrer">OSRM</a>.
+                Mapová data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.
+            </p>
         </div>
     </footer>
 
