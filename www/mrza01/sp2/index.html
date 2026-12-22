@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Andrea Mrzenova (mrza01)" />
+    <meta name="description" content="SP2 4IZ268 - Visual novel dating sim" />
+    <title>Generic dating sim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="./img/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="wide-container header-wrapper">
+        <h1 class="app-title">Generic dating sim</h1>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button type="button" class="nav-btn active" data-view="menu-view">
+            Menu
+          </button>
+          <button type="button" class="nav-btn" data-view="game-view">
+            Game
+          </button>
+          <button type="button" class="nav-btn" data-view="endings-view">
+            Endings &amp; Stats
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wide-container main-content">
+      <div id="status-message" class="status-message hidden" role="alert"></div>
+
+      <div id="loader-overlay" class="loader-overlay hidden" aria-live="polite">
+        <div class="spinner"></div>
+        <p class="loader-text">Loading...</p>
+      </div>
+
+      <section id="menu-view" class="view-section centered-view">
+        <article class="panel">
+          <h2>New game</h2>
+          <p class="intro-text">
+            After all those years spent alone, you finally got yourself a date.
+            It's a cute girl you met on dating app and she seems really sweet.
+            Even tho you're nervous, you decided you're ready! Please enter your
+            name and you're ready to head out!
+          </p>
+
+          <form id="start-form" class="game-form" novalidate>
+            <div class="form-row">
+              <label for="player-name-input"
+                >Your name (2-20 characters):</label
+              >
+              <input
+                type="text"
+                id="player-name-input"
+                name="playerName"
+                required
+                minlength="2"
+                maxlength="20"
+                placeholder="your name"
+              />
+              <p id="name-error" class="field-error hidden"></p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">New date</button>
+              <button
+                type="button"
+                id="continue-game-btn"
+                class="btn btn-secondary hidden"
+              >
+                Continue existing game
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <section id="game-view" class="view-section game-layout hidden">
+        <aside class="side-panel left-sidebar" aria-label="Player inventory">
+          <h2 class="sidebar-heading">Pockets</h2>
+          <ul id="inventory-list" class="inventory-list"></ul>
+        </aside>
+
+        <div id="vn-stage" class="vn-stage">
+          <img
+            id="character-left"
+            class="character-sprite character-center hidden"
+            alt="Character left"
+          />
+          <img
+            id="character-right"
+            class="character-sprite character-right hidden"
+            alt="Character right"
+          />
+
+          <div class="dialogue-box">
+            <div class="dialogue-content">
+              <div id="speaker-name" class="speaker-name">System</div>
+              <p id="dialogue-text" class="dialogue-text">
+                Start a new date in the menu.
+              </p>
+            </div>
+
+            <div id="choices-container" class="choices-container"></div>
+          </div>
+        </div>
+
+        <aside class="side-panel right-sidebar" aria-label="Game stats">
+          <h2 class="sidebar-heading">Stats</h2>
+
+          <div class="status-card">
+            <span class="hud-label">Time</span>
+            <span id="hud-time" class="hud-value">morning</span>
+          </div>
+
+          <div class="status-card">
+            <span class="hud-label">Location</span>
+            <span id="hud-location" class="hud-value">train station</span>
+          </div>
+
+          <div class="status-card">
+            <div class="love-header">
+              <span class="hud-label">Love-meter</span>
+              <span id="hud-love-value" class="hud-value">0 %</span>
+            </div>
+            <div class="love-bar">
+              <div id="love-bar-fill" class="love-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="sidebar-actions">
+            <img
+              id="hint-btn"
+              class="hint-icon"
+              src="./img/hint.png"
+              alt="Hint"
+              title="Click for a hint"
+            />
+            <p id="hint-text" class="hint-text hidden"></p>
+            <button type="button" id="save-btn" class="btn btn-primary">
+              Save
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="endings-view" class="view-section centered-view hidden">
+        <article class="panel">
+          <h2>Unlocked endings</h2>
+          <ul id="unlocked-endings-list" class="stats-list"></ul>
+          <button type="button" id="clear-data-btn" class="btn btn-danger">
+            Clear saved progress
+          </button>
+        </article>
+
+        <article class="panel">
+          <h2>Other players' stats</h2>
+          <div id="global-stats-container">
+            <p>No data available.</p>
+          </div>
+          <button
+            type="button"
+            id="refresh-stats-btn"
+            class="btn btn-secondary"
+          >
+            Refresh stats
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="page-footer">
+        <p>mrza01 - sp2</p>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+    <script src="./js/story.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
