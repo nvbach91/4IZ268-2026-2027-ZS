@@ -46,12 +46,12 @@ input {
 }
 
 button,
-select {
+#town-select {
     cursor: pointer;
 }
 
 button:disabled,
-select:disabled {
+#town-select:disabled {
     cursor: wait;
     opacity: 0.65;
 }
@@ -223,7 +223,7 @@ h3 {
     font-weight: 700;
 }
 
-select {
+#town-select {
     width: 100%;
     min-height: 48px;
     padding: 0 40px 0 13px;
@@ -233,7 +233,7 @@ select {
     color: var(--ink);
 }
 
-select[aria-invalid="true"] {
+#town-select[aria-invalid="true"] {
     border-color: #ffb5a5;
     box-shadow: 0 0 0 2px rgba(220, 117, 95, 0.35);
 }
