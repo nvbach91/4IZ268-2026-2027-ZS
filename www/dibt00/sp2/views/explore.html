@@ -1,0 +1,51 @@
+<section aria-labelledby="explore-heading">
+  <h1 id="explore-heading">Galerie</h1>
+  <p class="text-secondary">Prozkoumejte fotografie NASA. Názvy a popisy jsou v původním jazyce; zkuste například Saturn.</p>
+  <div class="gallery-layout">
+    <div>
+      <form id="search-form" class="search-form" novalidate>
+        <div class="query-field">
+          <label for="search-query" class="form-label">Hledat fotografie NASA</label>
+          <input id="search-query" class="form-control" type="search" maxlength="150" required>
+        </div>
+        <div>
+          <label for="year-start" class="form-label">Od roku</label>
+          <input id="year-start" class="form-control" type="number" min="1900" step="1" inputmode="numeric">
+        </div>
+        <div>
+          <label for="year-end" class="form-label">Do roku</label>
+          <input id="year-end" class="form-control" type="number" min="1900" step="1" inputmode="numeric">
+        </div>
+        <button class="btn btn-primary" type="submit">Hledat</button>
+      </form>
+      <p id="search-message" class="my-3" role="status" aria-live="polite"></p>
+      <div id="search-loader" class="loading-message" role="status" hidden>
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Načítání fotografií NASA…
+      </div>
+      <div id="search-results" class="photo-grid" role="region" aria-label="Výsledky hledání"></div>
+      <nav class="pagination-bar" aria-label="Stránkování výsledků" hidden>
+        <button id="previous-page" class="btn btn-outline-primary" type="button">Předchozí</button>
+        <span id="page-label"></span>
+        <button id="next-page" class="btn btn-outline-primary" type="button">Další</button>
+      </nav>
+    </div>
+    <aside class="side-panel" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Detail fotografie</h2>
+      <p id="detail-empty" class="text-secondary">Vyberte fotografii tlačítkem Detail.</p>
+      <div id="detail-content" hidden>
+        <div id="detail-preview"></div>
+        <h3 id="detail-title"></h3>
+        <p id="detail-date"></p>
+        <p id="detail-source"></p>
+        <h3>Popis</h3>
+        <p id="detail-description" class="description"></p>
+        <form id="save-form" novalidate>
+          <label for="save-collection" class="form-label">Přidat do kolekce</label>
+          <select id="save-collection" class="form-select mb-2" required></select>
+          <button class="btn btn-primary" type="submit">Uložit do kolekce</button>
+        </form>
+        <p id="save-message" class="mt-2" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+</section>

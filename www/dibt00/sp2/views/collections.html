@@ -1,0 +1,24 @@
+<section aria-labelledby="collections-heading">
+  <h1 id="collections-heading">Kolekce</h1>
+  <p class="text-secondary">Vaše kolekce se ukládají pouze v tomto prohlížeči. Fotografie přidejte z detailu v galerii.</p>
+  <div class="collections-layout">
+    <aside aria-label="Výběr a vytvoření kolekce">
+      <form id="collection-form" novalidate>
+        <label for="collection-name" class="form-label">Název nové kolekce</label>
+        <input id="collection-name" class="form-control mb-2" required>
+        <button class="btn btn-primary w-100" type="submit">Vytvořit kolekci</button>
+      </form>
+      <p id="collection-message" class="mt-3" role="status" aria-live="polite"></p>
+      <div id="collection-list" class="list-group"></div>
+    </aside>
+    <section aria-labelledby="selected-collection-heading">
+      <h2 id="selected-collection-heading">Vyberte kolekci</h2>
+      <div id="collection-images" class="photo-grid"></div>
+    </section>
+    <aside class="side-panel" aria-labelledby="editor-heading">
+      <h2 id="editor-heading">Úprava fotografie</h2>
+      <p>V pilotu můžete fotografie přidávat a odebírat.</p>
+      <p class="text-secondary">Zatím není implementováno: vlastní názvy pro kvíz, poznámky, hledání fotografií v kolekci, přejmenování a smazání kolekcí.</p>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,647 @@
+<mxfile host="app.diagrams.net" compressed="false" pages="3">
+  <diagram id="spacegallery-simple-1" name="Galerie">
+    <mxGraphModel dx="1197" dy="2190" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="720" width="1160" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=26;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="SpaceGallery" vertex="1">
+          <mxGeometry height="34" width="350" x="40" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Galerie" vertex="1">
+          <mxGeometry height="34" width="100" x="800" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kolekce" vertex="1">
+          <mxGeometry height="34" width="130" x="910" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kvíz" vertex="1">
+          <mxGeometry height="34" width="100" x="1050" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#333333;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="85" as="sourcePoint" />
+            <mxPoint x="1180" y="85" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=26;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Galerie" vertex="1">
+          <mxGeometry height="34" width="700" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Hledat fotografie NASA…" vertex="1">
+          <mxGeometry height="36" width="310" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Od roku" vertex="1">
+          <mxGeometry height="20" width="100" x="370" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="2000" vertex="1">
+          <mxGeometry height="36" width="100" x="370" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Do roku" vertex="1">
+          <mxGeometry height="20" width="100" x="490" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="2026" vertex="1">
+          <mxGeometry height="36" width="100" x="490" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Hledat" vertex="1">
+          <mxGeometry height="36" width="140" x="610" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Výsledky 1–6 ze 120" vertex="1">
+          <mxGeometry height="26" width="520" x="40" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=right;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Načítání / chyba" vertex="1">
+          <mxGeometry height="26" width="180" x="570" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="130" width="220" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="240" as="sourcePoint" />
+            <mxPoint x="260" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="240" as="sourcePoint" />
+            <mxPoint x="40" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 1" vertex="1">
+          <mxGeometry height="24" width="220" x="40" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Detail" vertex="1">
+          <mxGeometry height="27" width="75" x="40" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="130" width="220" x="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="240" as="sourcePoint" />
+            <mxPoint x="500" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="240" as="sourcePoint" />
+            <mxPoint x="280" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 2" vertex="1">
+          <mxGeometry height="24" width="220" x="280" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Detail" vertex="1">
+          <mxGeometry height="27" width="75" x="280" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="130" width="220" x="520" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="240" as="sourcePoint" />
+            <mxPoint x="740" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="240" as="sourcePoint" />
+            <mxPoint x="520" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 3" vertex="1">
+          <mxGeometry height="24" width="220" x="520" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Detail" vertex="1">
+          <mxGeometry height="27" width="75" x="520" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="130" width="220" x="40" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="33" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="440" as="sourcePoint" />
+            <mxPoint x="260" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="440" as="sourcePoint" />
+            <mxPoint x="40" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 4" vertex="1">
+          <mxGeometry height="24" width="220" x="40" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Detail" vertex="1">
+          <mxGeometry height="27" width="75" x="40" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="130" width="220" x="280" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="38" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="440" as="sourcePoint" />
+            <mxPoint x="500" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="39" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="440" as="sourcePoint" />
+            <mxPoint x="280" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="40" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 5" vertex="1">
+          <mxGeometry height="24" width="220" x="280" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Detail" vertex="1">
+          <mxGeometry height="27" width="75" x="280" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="130" width="220" x="520" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="43" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="440" as="sourcePoint" />
+            <mxPoint x="740" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="44" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="440" as="sourcePoint" />
+            <mxPoint x="520" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 6" vertex="1">
+          <mxGeometry height="24" width="220" x="520" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Detail" vertex="1">
+          <mxGeometry height="27" width="75" x="520" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Předchozí" vertex="1">
+          <mxGeometry height="34" width="105" x="200" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Strana 1 z 20" vertex="1">
+          <mxGeometry height="34" width="130" x="325" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Další" vertex="1">
+          <mxGeometry height="34" width="100" x="475" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="50" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="145" as="sourcePoint" />
+            <mxPoint x="775" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="51" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=21;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Detail fotografie" vertex="1">
+          <mxGeometry height="30" width="350" x="800" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="210" width="350" x="800" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="53" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="190" as="sourcePoint" />
+            <mxPoint x="1150" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="54" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="190" as="sourcePoint" />
+            <mxPoint x="800" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="55" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=20;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Název fotografie 1" vertex="1">
+          <mxGeometry height="30" width="350" x="800" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Datum: DD. MM. RRRR" vertex="1">
+          <mxGeometry height="26" width="350" x="800" y="447" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Zdroj: NASA  |  ID: …" vertex="1">
+          <mxGeometry height="24" width="350" x="800" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Popis" vertex="1">
+          <mxGeometry height="25" width="350" x="800" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Krátký popis od NASA.&#xa;Další dostupné informace o fotografii." vertex="1">
+          <mxGeometry height="48" width="350" x="800" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Přidat do kolekce" vertex="1">
+          <mxGeometry height="22" width="350" x="800" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Vyberte kolekci  ▾" vertex="1">
+          <mxGeometry height="38" width="220" x="800" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Uložit" vertex="1">
+          <mxGeometry height="38" width="120" x="1030" y="632" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="spacegallery-simple-2" name="Kolekce">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="20" width="1160" height="720" />
+        </mxCell>
+        <mxCell id="3" value="SpaceGallery" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=26;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="35" width="350" height="34" />
+        </mxCell>
+        <mxCell id="4" value="Galerie" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="35" width="100" height="34" />
+        </mxCell>
+        <mxCell id="5" value="Kolekce" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="910" y="35" width="130" height="34" />
+        </mxCell>
+        <mxCell id="6" value="Kvíz" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1050" y="35" width="100" height="34" />
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#333333;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="85" as="sourcePoint" />
+            <mxPoint x="1180" y="85" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="Kolekce" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=26;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="100" width="700" height="34" />
+        </mxCell>
+        <mxCell id="9" value="+ Nová kolekce" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="150" width="190" height="36" />
+        </mxCell>
+        <mxCell id="10" value="Planety" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="205" width="190" height="36" />
+        </mxCell>
+        <mxCell id="11" value="Apollo" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="248" width="190" height="36" />
+        </mxCell>
+        <mxCell id="12" value="Galaxie" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="291" width="190" height="36" />
+        </mxCell>
+        <mxCell id="13" value="Mise na Mars" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="334" width="190" height="36" />
+        </mxCell>
+        <mxCell id="14" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="150" as="sourcePoint" />
+            <mxPoint x="250" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="Planety (6 fotografií)" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=21;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="150" width="340" height="36" />
+        </mxCell>
+        <mxCell id="16" value="Přejmenovat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="650" y="150" width="90" height="34" />
+        </mxCell>
+        <mxCell id="17" value="Smazat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="150" width="90" height="34" />
+        </mxCell>
+        <mxCell id="18" value="Hledat fotografie v kolekci…" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="200" width="570" height="36" />
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="255" width="180" height="115" />
+        </mxCell>
+        <mxCell id="20" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="255" as="sourcePoint" />
+            <mxPoint x="450" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="255" as="sourcePoint" />
+            <mxPoint x="270" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="Jupiter" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="373" width="180" height="26" />
+        </mxCell>
+        <mxCell id="23" value="Vlastní poznámka…" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="401" width="180" height="22" />
+        </mxCell>
+        <mxCell id="24" value="Upravit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="427" width="75" height="28" />
+        </mxCell>
+        <mxCell id="25" value="Odebrat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="355" y="427" width="95" height="28" />
+        </mxCell>
+        <mxCell id="26" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="255" width="180" height="115" />
+        </mxCell>
+        <mxCell id="27" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="465" y="255" as="sourcePoint" />
+            <mxPoint x="645" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="645" y="255" as="sourcePoint" />
+            <mxPoint x="465" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="Saturn" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="373" width="180" height="26" />
+        </mxCell>
+        <mxCell id="30" value="Vlastní poznámka…" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="401" width="180" height="22" />
+        </mxCell>
+        <mxCell id="31" value="Upravit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="427" width="75" height="28" />
+        </mxCell>
+        <mxCell id="32" value="Odebrat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="427" width="95" height="28" />
+        </mxCell>
+        <mxCell id="33" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="255" width="180" height="115" />
+        </mxCell>
+        <mxCell id="34" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="255" as="sourcePoint" />
+            <mxPoint x="840" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="255" as="sourcePoint" />
+            <mxPoint x="660" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="Mars" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="373" width="180" height="26" />
+        </mxCell>
+        <mxCell id="37" value="Vlastní poznámka…" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="401" width="180" height="22" />
+        </mxCell>
+        <mxCell id="38" value="Upravit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="427" width="75" height="28" />
+        </mxCell>
+        <mxCell id="39" value="Odebrat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="745" y="427" width="95" height="28" />
+        </mxCell>
+        <mxCell id="40" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="465" width="180" height="115" />
+        </mxCell>
+        <mxCell id="41" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="465" as="sourcePoint" />
+            <mxPoint x="450" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="42" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="465" as="sourcePoint" />
+            <mxPoint x="270" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="43" value="Venuše" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="583" width="180" height="26" />
+        </mxCell>
+        <mxCell id="44" value="Vlastní poznámka…" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="611" width="180" height="22" />
+        </mxCell>
+        <mxCell id="45" value="Upravit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="637" width="75" height="28" />
+        </mxCell>
+        <mxCell id="46" value="Odebrat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="355" y="637" width="95" height="28" />
+        </mxCell>
+        <mxCell id="47" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="465" width="180" height="115" />
+        </mxCell>
+        <mxCell id="48" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="465" y="465" as="sourcePoint" />
+            <mxPoint x="645" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="49" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="645" y="465" as="sourcePoint" />
+            <mxPoint x="465" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="50" value="Země" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="583" width="180" height="26" />
+        </mxCell>
+        <mxCell id="51" value="Vlastní poznámka…" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="611" width="180" height="22" />
+        </mxCell>
+        <mxCell id="52" value="Upravit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="465" y="637" width="75" height="28" />
+        </mxCell>
+        <mxCell id="53" value="Odebrat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="637" width="95" height="28" />
+        </mxCell>
+        <mxCell id="54" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="465" width="180" height="115" />
+        </mxCell>
+        <mxCell id="55" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="465" as="sourcePoint" />
+            <mxPoint x="840" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="56" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="465" as="sourcePoint" />
+            <mxPoint x="660" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="57" value="Merkur" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="583" width="180" height="26" />
+        </mxCell>
+        <mxCell id="58" value="Vlastní poznámka…" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="611" width="180" height="22" />
+        </mxCell>
+        <mxCell id="59" value="Upravit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=3;spacingRight=3;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="660" y="637" width="75" height="28" />
+        </mxCell>
+        <mxCell id="60" value="Odebrat" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="745" y="637" width="95" height="28" />
+        </mxCell>
+        <mxCell id="61" value="Kliknutím na Upravit změníte název nebo poznámku." style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="270" y="690" width="570" height="20" />
+        </mxCell>
+        <mxCell id="62" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="865" y="150" as="sourcePoint" />
+            <mxPoint x="865" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="63" value="Úprava fotografie" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=21;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="150" width="260" height="32" />
+        </mxCell>
+        <mxCell id="64" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="195" width="260" height="165" />
+        </mxCell>
+        <mxCell id="65" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="195" as="sourcePoint" />
+            <mxPoint x="1150" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="66" value="" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="195" as="sourcePoint" />
+            <mxPoint x="890" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="67" value="Název (odpověď v kvízu)" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="376" width="260" height="22" />
+        </mxCell>
+        <mxCell id="68" value="Jupiter" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="402" width="260" height="36" />
+        </mxCell>
+        <mxCell id="69" value="Poznámka" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="453" width="260" height="25" />
+        </mxCell>
+        <mxCell id="70" value="Největší planeta&#xa;sluneční soustavy." style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="486" width="260" height="115" />
+        </mxCell>
+        <mxCell id="71" value="Uložit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="890" y="620" width="120" height="36" />
+        </mxCell>
+        <mxCell id="72" value="Zrušit" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020" y="620" width="130" height="36" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="spacegallery-simple-3" name="Kvíz">
+    <mxGraphModel dx="836" dy="1530" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="720" width="1160" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=26;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="SpaceGallery" vertex="1">
+          <mxGeometry height="34" width="350" x="40" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Galerie" vertex="1">
+          <mxGeometry height="34" width="100" x="800" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kolekce" vertex="1">
+          <mxGeometry height="34" width="130" x="910" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Kvíz" vertex="1">
+          <mxGeometry height="34" width="100" x="1050" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#333333;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="85" as="sourcePoint" />
+            <mxPoint x="1180" y="85" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=26;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kvíz" vertex="1">
+          <mxGeometry height="34" width="700" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kolekce:" vertex="1">
+          <mxGeometry height="35" width="100" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Planety  ▾" vertex="1">
+          <mxGeometry height="35" width="240" x="145" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Spustit kvíz" vertex="1">
+          <mxGeometry height="35" width="130" x="400" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kolekce musí obsahovat alespoň 4 různé názvy." vertex="1">
+          <mxGeometry height="50" width="590" x="550" y="143" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="205" as="sourcePoint" />
+            <mxPoint x="1150" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=20;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Otázka 3 z 6" vertex="1">
+          <mxGeometry height="32" width="370" x="40" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=18;fontColor=#333333;fontStyle=1;align=right;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Skóre: 3 / 3" vertex="1">
+          <mxGeometry height="32" width="260" x="490" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f6f6f6;strokeColor=#777777;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="" vertex="1">
+          <mxGeometry height="250" width="330" x="40" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="17" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="275" as="sourcePoint" />
+            <mxPoint x="370" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="275" as="sourcePoint" />
+            <mxPoint x="40" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=18;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Který název odpovídá fotografii?" vertex="1">
+          <mxGeometry height="36" width="355" x="395" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Jupiter" vertex="1">
+          <mxGeometry height="42" width="355" x="395" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Saturn (správně)" vertex="1">
+          <mxGeometry height="42" width="355" x="395" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Mars" vertex="1">
+          <mxGeometry height="42" width="355" x="395" y="429" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=16;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Venuše" vertex="1">
+          <mxGeometry height="42" width="355" x="395" y="481" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Správně! Odpověď je Saturn." vertex="1">
+          <mxGeometry height="38" width="710" x="40" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Další otázka &gt;" vertex="1">
+          <mxGeometry height="40" width="185" x="565" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" style="endArrow=none;startArrow=none;html=0;strokeColor=#888888;strokeWidth=1;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="220" as="sourcePoint" />
+            <mxPoint x="780" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=21;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Výsledky kvízu" vertex="1">
+          <mxGeometry height="32" width="340" x="810" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Zobrazí se po poslední otázce" vertex="1">
+          <mxGeometry height="26" width="340" x="810" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=25;fontColor=#333333;fontStyle=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Kvíz dokončen!" vertex="1">
+          <mxGeometry height="40" width="340" x="810" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Poslední skóre" vertex="1">
+          <mxGeometry height="30" width="230" x="810" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=right;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="4 / 6" vertex="1">
+          <mxGeometry height="30" width="120" x="1030" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Poslední úspěšnost" vertex="1">
+          <mxGeometry height="30" width="230" x="810" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=right;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="66,7 %" vertex="1">
+          <mxGeometry height="30" width="120" x="1030" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Nejlepší úspěšnost" vertex="1">
+          <mxGeometry height="30" width="230" x="810" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=17;fontColor=#333333;fontStyle=1;align=right;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="83,3 %" vertex="1">
+          <mxGeometry height="30" width="120" x="1030" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#dddddd;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Zopakovat chybné odpovědi" vertex="1">
+          <mxGeometry height="40" width="340" x="810" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#eeeeee;strokeColor=#333333;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=15;fontColor=#333333;fontStyle=0;align=center;verticalAlign=middle;spacing=0;spacingLeft=8;spacingRight=8;" value="Spustit nový kvíz" vertex="1">
+          <mxGeometry height="40" width="340" x="810" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="text;rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=1;shadow=0;fontFamily=Arial;fontSize=14;fontColor=#666666;fontStyle=0;align=left;verticalAlign=middle;spacing=0;spacingLeft=0;spacingRight=0;" value="Výsledky jsou uloženy pro tuto kolekci." vertex="1">
+          <mxGeometry height="30" width="340" x="810" y="666" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
