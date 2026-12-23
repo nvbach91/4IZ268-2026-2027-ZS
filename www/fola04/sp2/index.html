@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Webová aplikace, která učí rozeznat romantismus, impresionismus, klasicismus a realismus v malířství. Výukové sekce a kvíz.">
+    <meta name="keywords" content="umělecké směry, romantismus, realismus, impresionismus, klasicismus, malířství, kvíz">
+    <meta name="author" content="Anastázie Folvarská">
+
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+
+    <title>Umělecké směry – jak je od sebe rozeznat</title>
+</head>
+
+<body>
+
+    <header>
+
+        <p class="site-title">Umělecké směry</p>
+
+        <nav>
+            <ul id="menu">
+                <li><a href="#/" data-route="">Domů</a></li>
+                <li><a href="#/romantismus" data-route="romantismus">Romantismus</a></li>
+                <li><a href="#/impresionismus" data-route="impresionismus">Impresionismus</a></li>
+                <li><a href="#/klasicismus" data-route="klasicismus">Klasicismus</a></li>
+                <li><a href="#/realismus" data-route="realismus">Realismus</a></li>
+                <li><a href="#/kviz" data-route="kviz">Kvíz</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- sem JavaScript vykresluje aktuální zobrazení (Domů, sekce směru, kvíz) -->
+    <div id="view">
+        <main>
+            <p>Načítám…</p>
+            <noscript>Tato aplikace potřebuje zapnutý JavaScript.</noscript>
+        </main>
+    </div>
+
+    <footer>
+        <ul class="footer-links">
+            <li><a href="#/">Domů</a></li>
+            <li><a href="#/romantismus">Romantismus</a></li>
+            <li><a href="#/impresionismus">Impresionismus</a></li>
+            <li><a href="#/klasicismus">Klasicismus</a></li>
+            <li><a href="#/realismus">Realismus</a></li>
+            <li><a href="#/kviz">Kvíz</a></li>
+        </ul>
+        <p>Umělecké směry a jak je od sebe rozeznat</p>
+        <p>&copy; 2026 Anastázie Folvarská</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script src="js/util.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/views/home.js"></script>
+    <script src="js/views/smer.js"></script>
+    <script src="js/views/kviz.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
