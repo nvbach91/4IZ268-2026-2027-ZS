@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivia Quiz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#setup">Trivia Quiz</a>
+    <nav>
+      <a id="nav-setup" href="#setup">Play</a>
+      <a id="nav-history" href="#history">History</a>
+      <a id="nav-stats" href="#stats">Statistics</a>
+    </nav>
+  </header>
+
+  <main id="view" class="box"></main>
+
+  <footer>
+    <p>Questions provided by Open Trivia DB (opentdb.com) | semester project 4IZ268</p>
+  </footer>
+
+  <template id="view-setup">
+    <section>
+      <h2>New quiz</h2>
+
+      <form id="setup-form">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="any">Any category</option>
+        </select>
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" name="difficulty" required>
+          <option value="any">Any</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <label for="amount">Number of questions (5–20)</label>
+        <input id="amount" name="amount" type="number" min="5" max="20" step="1" value="10" required>
+
+        <div class="form-row">
+          <button id="start-button" class="btn" type="submit">Start</button>
+          <p id="setup-error" class="error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <div id="spinner" class="loading" role="status" hidden>
+        <span class="spinner"></span>
+        <span id="spinner-text">Loading...</span>
+      </div>
+    </section>
+  </template>
+
+  <template id="view-quiz">
+    <section>
+      <div class="quiz-top">
+        <h2 id="progress"></h2>
+        <p id="score" class="score"></p>
+      </div>
+
+      <div class="question-box">
+        <p id="question" class="question"></p>
+        <p id="meta" class="meta"></p>
+      </div>
+
+      <fieldset id="answers" class="answers">
+        <legend class="visually-hidden">Choose an answer</legend>
+        <div id="answers-list" class="answers-grid"></div>
+      </fieldset>
+
+      <p id="feedback" class="feedback" role="status"></p>
+
+      <div class="right">
+        <button id="next-button" class="btn" type="button" hidden>Next</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="view-results">
+    <section>
+      <h2>Result</h2>
+
+      <p id="results-empty" hidden>You haven't finished any game yet. <a href="#setup">Play one</a>.</p>
+
+      <div id="results-content" hidden>
+        <p id="final-score" class="big-score"></p>
+        <p id="final-info"></p>
+        <p id="best-score"></p>
+        <p id="retry-note" class="note" hidden>This was a retry of wrong questions, it is not saved to the history.</p>
+
+        <div class="buttons">
+          <a class="btn" href="#setup">Play again</a>
+          <button id="retry-button" class="btn" type="button" hidden>Retry wrong ones</button>
+          <a class="btn btn-light" href="#history">History</a>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="view-history">
+    <section>
+      <h2>Game history</h2>
+
+      <p id="history-error" class="error" role="alert" hidden></p>
+      <p id="history-empty" hidden>The history is empty. <a href="#setup">Play your first game</a>.</p>
+
+      <div id="history-content" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Category</th>
+              <th scope="col">Difficulty</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+
+        <div class="buttons">
+          <button id="history-clear-button" class="btn btn-danger" type="button">Clear history</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="view-stats">
+    <section>
+      <h2>Success rate by category</h2>
+
+      <p id="stats-error" class="error" role="alert" hidden></p>
+      <p id="stats-empty" hidden>No data yet. Play at least one game.</p>
+
+      <div id="stats-content" class="stats" hidden>
+        <div class="chart-box">
+          <canvas id="stats-chart" role="img" aria-label="Chart of success rate by category"></canvas>
+        </div>
+
+        <div class="stats-side">
+          <p>Games played: <strong id="stat-count"></strong></p>
+          <p>Average: <strong id="stat-average"></strong></p>
+          <p>Best: <strong id="stat-best"></strong></p>
+          <button id="stats-clear-button" class="btn btn-danger" type="button">Clear history</button>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
