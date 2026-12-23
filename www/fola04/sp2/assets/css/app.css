@@ -1,0 +1,654 @@
+/* app.css – styly obsahu aplikace: úvod, výukové sekce, kvíz */
+/* společné prvky jsou v base.css */
+
+[hidden] {
+    display: none !important;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* tlačítka */
+
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #7a3b2e;
+    border: 2px solid #7a3b2e;
+    border-radius: 8px;
+    padding: 10px 22px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn:hover,
+.btn:focus {
+    background: #5e2c22;
+    border-color: #5e2c22;
+}
+
+.btn-light {
+    background: #fff;
+    color: #7a3b2e;
+}
+
+.btn-light:hover,
+.btn-light:focus {
+    background: #f5f7fa;
+    color: #5e2c22;
+}
+
+/* ===== ÚVOD ===== */
+
+.page-title {
+    background: #fff;
+    text-align: center;
+    padding: 50px 20px 20px;
+}
+
+.page-title h1 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: #666;
+    font-size: 18px;
+    margin: 0;
+}
+
+.welcome {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.movements-section {
+    margin-bottom: 60px;
+}
+
+.movements {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.movement-card {
+    position: relative;
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.movement-card:hover,
+.movement-card:focus-within {
+    transform: translateY(-5px);
+}
+
+.movement-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.movement-card:hover img {
+    transform: scale(1.08);
+}
+
+.card-text {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 40px 15px 15px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+}
+
+.card-text h3 {
+    font-size: 21px;
+    line-height: 1.2;
+    margin-bottom: 0;
+}
+
+.card-text a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* odkaz v nadpisu pokryje celou dlaždici */
+.card-text a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.card-text p {
+    color: #fff;
+    font-size: 14px;
+    margin: 0;
+}
+
+.tips {
+    background: #f5f7fa;
+    border-left: 4px solid #7a3b2e;
+    border-radius: 0 10px 10px 0;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+}
+
+.tips ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.tips li {
+    margin-bottom: 8px;
+}
+
+/* ===== VÝUKOVÁ SEKCE SMĚRU ===== */
+
+/* image a title */
+
+.header-image {
+    position: relative;
+}
+
+.header-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 80px; /* záloha pro starší prohlížeče */
+    left: max(80px, calc((100% - 1400px) / 2)); /* stejný okraj jako main */
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px 8px 0 0;
+    padding: 25px 200px 15px 50px;
+    text-align: left;
+}
+
+.overlay h1 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.overlay p {
+    color: #666;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* úvod: intro a aside */
+
+.intro {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.introduction {
+    flex: 2;
+}
+
+.introduction p {
+    max-width: 80ch; /* kratší řádky se lépe čtou */
+}
+
+.facts {
+    flex: 1;
+    background: #f5f7fa;
+    border-left: 4px solid #7a3b2e;
+    padding: 10px 20px;
+    align-self: flex-start;
+    border-radius: 0 10px 10px 0;
+}
+
+.facts h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.facts ul {
+    list-style: none;
+}
+
+.facts li {
+    margin-bottom: 10px;
+}
+
+.facts strong {
+    display: block; /* popisek nad hodnotou */
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* citát */
+
+.quote {
+    position: relative;
+    max-width: 680px;
+    margin: 40px auto 20px;
+    padding: 55px 40px 15px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.quote::before {
+    content: "\201C";
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 15px;
+    background: #fff; /* přeruší linku pod uvozovkami */
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 100px;
+    line-height: 1;
+    color: #7a3b2e;
+}
+
+.quote p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.35;
+    color: #222;
+    max-width: none;
+    margin-bottom: 15px;
+}
+
+.quote .quote-author {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7a3b2e;
+}
+
+/* characteristics */
+
+.characteristics {
+    margin-bottom: 40px;
+}
+
+.characteristics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.characteristic-item {
+    background: #f5f7fa;
+    padding: 20px 25px;
+    border-radius: 10px;
+}
+
+.characteristic-item ul {
+    padding-left: 20px;
+}
+
+.characteristic-item li {
+    margin-bottom: 5px;
+}
+
+/* galerie */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+/* odkaz drží přiblížený obrázek uvnitř rámečku */
+.gallery-item a {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-item figcaption {
+    padding-top: 12px;
+}
+
+.gallery-item figcaption p {
+    margin-bottom: 2px;
+}
+
+.work-title {
+    font-weight: 600;
+}
+
+.work-author {
+    color: #666;
+    font-size: 14px;
+}
+
+.work-note {
+    font-size: 14px;
+}
+
+/* ===== KVÍZ ===== */
+
+.quiz {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.quiz h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.quiz-box {
+    background: #f5f7fa;
+    border-left: 4px solid #7a3b2e;
+    border-radius: 0 10px 10px 0;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+}
+
+.quiz-box fieldset {
+    border: 0;
+    margin-bottom: 15px;
+}
+
+.quiz-box legend {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.quiz-box label {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+.quiz-count {
+    color: #666;
+    font-weight: 600;
+}
+
+.quiz-image {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    background: #f5f7fa;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.answer {
+    font: inherit;
+    font-weight: 500;
+    color: #333;
+    background: #fff;
+    border: 2px solid #cfd6e0;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.answer:hover:not(:disabled),
+.answer:focus:not(:disabled) {
+    border-color: #7a3b2e;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+/* správná a špatná odpověď: barva a znak, ne jen barva */
+.answer.correct {
+    background: #e3f1e5;
+    border-color: #2e7d32;
+}
+
+.answer.correct::after {
+    content: " ✔";
+}
+
+.answer.wrong {
+    background: #fbe5e3;
+    border-color: #b3261e;
+}
+
+.answer.wrong::after {
+    content: " ✖";
+}
+
+.feedback-title {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.chart-wrap {
+    position: relative;
+    height: 280px;
+    margin-bottom: 20px;
+}
+
+/* ===== MENŠÍ OBRAZOVKY ===== */
+
+@media (max-width: 1000px) {
+    .page-title h1 {
+        font-size: 34px;
+    }
+
+    .movements {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-image img {
+        height: 300px;
+    }
+
+    .overlay {
+        left: 20px;
+        padding: 15px 60px 10px 30px;
+    }
+
+    .overlay h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 700px) {
+    .intro {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .facts {
+        align-self: stretch; /* box přes celou šířku */
+    }
+
+    .characteristics-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 500px) {
+    .page-title h1 {
+        font-size: 28px;
+    }
+
+    .page-title p {
+        font-size: 16px;
+    }
+
+    .welcome {
+        font-size: 16px;
+    }
+
+    .movements {
+        grid-template-columns: 1fr;
+    }
+
+    .tips {
+        padding: 15px 18px;
+    }
+
+    .header-image img {
+        height: 180px;
+    }
+
+    .overlay {
+        left: 0;
+        right: 0; /* overlay přes celou šířku obrázku */
+        border-radius: 0;
+        padding: 10px 16px;
+    }
+
+    .overlay h1 {
+        font-size: 28px;
+    }
+
+    .overlay p {
+        font-size: 16px;
+    }
+
+    .quote {
+        padding: 55px 10px 10px;
+    }
+
+    .quote p {
+        font-size: 22px;
+    }
+
+    .characteristic-item {
+        padding: 15px 20px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== TISK ===== */
+
+@media print {
+    .header-image img,
+    .movement-card img {
+        display: none;
+    }
+
+    .overlay {
+        position: static;
+        margin: 0;
+        padding: 20px 0 0;
+        background: none;
+    }
+
+    .movements,
+    .characteristics-grid,
+    .intro,
+    .tips {
+        display: block;
+    }
+
+    .movement-card {
+        height: auto;
+        box-shadow: none;
+        border-radius: 0;
+        margin-bottom: 8px;
+    }
+
+    .card-text {
+        position: static;
+        padding: 0;
+        background: none;
+    }
+
+    .card-text h3,
+    .card-text p,
+    .card-text a {
+        color: #000;
+    }
+
+    .card-text a::after {
+        display: none;
+    }
+
+    .tips .btn {
+        display: none;
+    }
+
+    .characteristics,
+    .intro {
+        margin-bottom: 20px;
+    }
+
+    .characteristic-item {
+        break-inside: avoid;
+        padding-left: 0;
+    }
+
+    .gallery {
+        break-before: page; /* začne na nové stránce */
+    }
+
+    .gallery-item {
+        break-inside: avoid;
+    }
+
+    .gallery-item a {
+        box-shadow: none;
+    }
+
+    .gallery-item img {
+        height: 6cm;
+    }
+
+    .quote::before {
+        background: none;
+    }
+}
