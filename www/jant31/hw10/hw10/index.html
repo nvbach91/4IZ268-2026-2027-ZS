@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Git The Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="css/main.css" />
+  </head>
+
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <div class="container">
+          <h1>Git The Hub</h1>
+          <p class="subtitle">Zadej username</p>
+
+          <form id="search-form" novalidate>
+            <label for="username-input" class="visually-hidden">GitHub username</label>
+            <input
+              id="username-input"
+              type="text"
+              name="username"
+              
+              autocomplete="off"
+            />
+            <button id="search-button" type="submit">Vyhledat</button>
+          </form>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="status-message" role="status" aria-live="polite"></div>
+
+        <section id="user-profile" aria-label="User profile"></section>
+
+        <section id="repositories-section" class="is-hidden" aria-label="Repositories">
+          <div class="section-heading">
+            <h2>Repositories</h2>
+            <span id="repo-count" class="repo-count"></span>
+          </div>
+          <div id="repositories-loader"></div>
+          <ul id="repositories"></ul>
+        </section>
+      </main>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
