@@ -1,192 +1,244 @@
-$(document).ready(function () {
-    const STORAGE_KEY = 'gastro_zachrana_favorites';
+$(document).ready(() => {
+    // 1. NÁZEV KLÍČE V PAMĚTI PROHLÍŽEČE (localStorage)
+    const STORAGE_KEY = 'fridge_rescue_favorites';
     let lastView = 'search';
 
-    function getFavorites() {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-    }
+    // 2. VÝBĚR ELEMENTŮ PŘEDEM DO PROMĚNNÝCH
+    const $navSearch = $('#nav-search');
+    const $navFavorites = $('#nav-favorites');
+    const $favCount = $('#fav-count');
 
-    function saveFavorites(favs) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
-        updateFavCount();
-    }
+    const $allViews = $('.view');
+    const $allNavBtns = $('.nav-btn');
 
-    function updateFavCount() {
-        $('#fav-count').text(getFavorites().length);
-    }
+    const $viewSearch = $('#view-search');
+    const $viewDetail = $('#view-detail');
+    const $viewFavorites = $('#view-favorites');
 
-    function isFavorite(id) {
-        return getFavorites().some(item => item.id === id);
-    }
+    const $searchForm = $('#search-form');
+    const $ingredientsInput = $('#ingredients-input');
+    const $statusMessage = $('#status-message');
+    const $resultsGrid = $('#results-grid');
+    const $favoritesGrid = $('#favorites-grid');
 
-    function showView(viewName) {
-        $('.view').addClass('hidden').removeClass('active');
-        $('.nav-btn').removeClass('active');
+    const $backBtn = $('#back-btn');
+    const $recipeDetailContent = $('#recipe-detail-content');
+
+    // 3. PRÁCE S OBLÍBENÝMI (localStorage)
+    const getFavorites = () => {
+        const text = localStorage.getItem(STORAGE_KEY);
+        return text ? JSON.parse(text) : [];
+    };
+
+    const saveFavorites = (favoritesArray) => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(favoritesArray));
+        $favCount.text(favoritesArray.length);
+    };
+
+    const isFavorite = (id) => {
+        const favorites = getFavorites();
+        for (let i = 0; i < favorites.length; i++) {
+            if (favorites[i].id === id) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    // 4. PŘEPÍNÁNÍ OBRAZOVEK (SPA)
+    const showView = (viewName) => {
+        $allViews.addClass('hidden').removeClass('active');
+        $allNavBtns.removeClass('active');
 
         if (viewName === 'search') {
-            $('#view-search').removeClass('hidden').addClass('active');
-            $('#nav-search').addClass('active');
+            $viewSearch.removeClass('hidden').addClass('active');
+            $navSearch.addClass('active');
         } else if (viewName === 'favorites') {
-            $('#view-favorites').removeClass('hidden').addClass('active');
-            $('#nav-favorites').addClass('active');
+            $viewFavorites.removeClass('hidden').addClass('active');
+            $navFavorites.addClass('active');
             renderFavorites();
         } else if (viewName === 'detail') {
-            $('#view-detail').removeClass('hidden').addClass('active');
+            $viewDetail.removeClass('hidden').addClass('active');
         }
-    }
+    };
 
-    function showMessage(text, isError = false) {
-        const $msg = $('#status-message');
-        $msg.text(text).removeClass('hidden error');
+    // 5. ZPRÁVY A LOADER
+    const showMessage = (text, isError = false) => {
+        $statusMessage.text(text).removeClass('hidden error');
         if (isError) {
-            $msg.addClass('error');
+            $statusMessage.addClass('error');
         }
-    }
+    };
 
-    function renderRecipeCards(recipes, $container) {
-        $container.empty();
+    const showLoader = ($container) => {
+        $container.html('<div class="loader"></div>');
+    };
 
-        if (!recipes.length) {
-            $container.html('<p>Nebyly nalezeny žádné recepty.</p>');
+    // 6. VYKRESLENÍ KARET RECEPTŮ (mimo cyklus!)
+    const renderRecipeCards = (recipes, $container) => {
+        if (recipes.length === 0) {
+            $container.html('<p>No recipes found.</p>');
             return;
         }
 
-        recipes.forEach(recipe => {
-            const favLabel = isFavorite(recipe.id) ? 'Odebrat z oblíbených' : '★ Oblíbené';
-            const usedText = recipe.usedIngredientCount !== undefined
-                ? `<p class="recipe-meta">Použité suroviny: ${recipe.usedIngredientCount} | Chybějící: ${recipe.missedIngredientCount}</p>`
-                : '';
+        let allCardsHtml = '';
 
-            const card = `
+        for (let i = 0; i < recipes.length; i++) {
+            const recipe = recipes[i];
+            const favText = isFavorite(recipe.id) ? 'Remove from favorites' : '★ Favorite';
+
+            let metaHtml = '';
+            if (recipe.usedIngredientCount !== undefined) {
+                metaHtml = `<p class="recipe-meta">Used ingredients: ${recipe.usedIngredientCount} | Other ingredients: ${recipe.missedIngredientCount}</p>`;
+            }
+
+            allCardsHtml += `
                 <article class="recipe-card">
                     <img src="${recipe.image}" alt="${recipe.title}">
                     <div class="recipe-card-body">
                         <h3>${recipe.title}</h3>
-                        ${usedText}
+                        ${metaHtml}
                         <div class="card-actions">
                             <button class="btn-detail" data-id="${recipe.id}">Detail</button>
-                            <button class="btn-fav" data-id="${recipe.id}" data-title="${recipe.title.replace(/"/g, '&quot;')}" data-image="${recipe.image}">${favLabel}</button>
+                            <button class="btn-fav"
+                                data-id="${recipe.id}"
+                                data-title="${recipe.title}"
+                                data-image="${recipe.image}">
+                                ${favText}
+                            </button>
                         </div>
                     </div>
                 </article>
             `;
-            $container.append(card);
-        });
-    }
+        }
 
-    function renderFavorites() {
-        renderRecipeCards(getFavorites(), $('#favorites-grid'));
-    }
+        $container.html(allCardsHtml);
+    };
 
-    function searchRecipes(ingredients) {
+    const renderFavorites = () => {
+        renderRecipeCards(getFavorites(), $favoritesGrid);
+    };
+
+    // 7. VOLÁNÍ API – VYHLEDÁNÍ RECEPTŮ (async / await)
+    const searchRecipes = async (ingredients) => {
         if (typeof CONFIG === 'undefined' || !CONFIG.API_KEY || CONFIG.API_KEY.includes('SEM_VLOZ')) {
-            showMessage('Chybí platný API klíč v souboru assets/js/config.js.', true);
+            showMessage('Missing valid API key in assets/js/config.js.', true);
             return;
         }
 
-        showMessage(`Vyhledávám recepty pro: ${ingredients}...`);
-        $('#results-grid').empty();
+        showMessage(`Searching recipes for: ${ingredients}...`);
+        showLoader($resultsGrid);
 
         const url = `${CONFIG.BASE_URL}/findByIngredients?ingredients=${encodeURIComponent(ingredients)}&number=9&apiKey=${CONFIG.API_KEY}`;
 
-        $.ajax({
-            url: url,
-            method: 'GET',
-            success: function (data) {
-                $('#status-message').addClass('hidden');
-                renderRecipeCards(data, $('#results-grid'));
-            },
-            error: function () {
-                showMessage('Nepodařilo se načíst recepty ze Spoonacular API. Zkontroluj API klíč nebo denní limit.', true);
-            }
-        });
-    }
+        try {
+            const data = await $.ajax({
+                url: url,
+                method: 'GET'
+            });
+            $statusMessage.addClass('hidden');
+            renderRecipeCards(data, $resultsGrid);
+        } catch (error) {
+            $resultsGrid.empty();
+            showMessage('Failed to load recipes. Please check your API key or daily limit.', true);
+        }
+    };
 
-    function loadRecipeDetail(id) {
-        $('#recipe-detail-content').html('<p>Načítám detail receptu...</p>');
+    // 8. VOLÁNÍ API – DETAIL RECEPTU (async / await)
+    const loadRecipeDetail = async (id) => {
         showView('detail');
+        showLoader($recipeDetailContent);
 
         const url = `${CONFIG.BASE_URL}/${id}/information?apiKey=${CONFIG.API_KEY}`;
 
-        $.ajax({
-            url: url,
-            method: 'GET',
-            success: function (recipe) {
-                const ingredientsHtml = recipe.extendedIngredients
-                    .map(ing => `<li>${ing.original}</li>`)
-                    .join('');
+        try {
+            const recipe = await $.ajax({
+                url: url,
+                method: 'GET'
+            });
 
-                const instructions = recipe.instructions
-                    ? recipe.instructions
-                    : 'Postup přípravy není u tohoto receptu k dispozici.';
-
-                const html = `
-                    <h2>${recipe.title}</h2>
-                    <img src="${recipe.image}" alt="${recipe.title}">
-                    <p><strong>Doba přípravy:</strong> ${recipe.readyInMinutes} minut | <strong>Počet porcí:</strong> ${recipe.servings}</p>
-                    <h3>Ingredience</h3>
-                    <ul>${ingredientsHtml}</ul>
-                    <h3>Postup</h3>
-                    <div>${instructions}</div>
-                `;
-                $('#recipe-detail-content').html(html);
-            },
-            error: function () {
-                $('#recipe-detail-content').html('<p>Nepodařilo se načíst detail receptu.</p>');
+            let ingredientsHtml = '';
+            for (let i = 0; i < recipe.extendedIngredients.length; i++) {
+                ingredientsHtml += `<li>${recipe.extendedIngredients[i].original}</li>`;
             }
-        });
-    }
 
-    // Události
-    $('#nav-search').on('click', function () {
+            const instructions = recipe.instructions
+                ? recipe.instructions
+                : 'Instructions are not available for this recipe.';
+
+            const detailHtml = `
+                <h2>${recipe.title}</h2>
+                <img src="${recipe.image}" alt="${recipe.title}">
+                <p><strong>Ready in:</strong> ${recipe.readyInMinutes} minutes | <strong>Servings:</strong> ${recipe.servings}</p>
+                <h3>Ingredients</h3>
+                <ul>${ingredientsHtml}</ul>
+                <h3>Instructions</h3>
+                <div>${instructions}</div>
+            `;
+
+            $recipeDetailContent.html(detailHtml);
+        } catch (error) {
+            $recipeDetailContent.html('<p>Failed to load recipe details.</p>');
+        }
+    };
+
+    // 9. KLIKACÍ UDÁLOSTI
+    $navSearch.on('click', () => {
         lastView = 'search';
         showView('search');
     });
 
-    $('#nav-favorites').on('click', function () {
+    $navFavorites.on('click', () => {
         lastView = 'favorites';
         showView('favorites');
     });
 
-    $('#back-btn').on('click', function () {
+    $backBtn.on('click', () => {
         showView(lastView);
     });
 
-    $('#search-form').on('submit', function (e) {
-        e.preventDefault();
-        const ingredients = $('#ingredients-input').val().trim();
-        if (ingredients) {
+    $searchForm.on('submit', (event) => {
+        event.preventDefault();
+        const ingredients = $ingredientsInput.val().trim();
+        if (ingredients !== '') {
             searchRecipes(ingredients);
         }
     });
 
-    $(document).on('click', '.btn-detail', function () {
+    $resultsGrid.add($favoritesGrid).on('click', '.btn-detail', function () {
         const id = Number($(this).data('id'));
         loadRecipeDetail(id);
     });
 
-    $(document).on('click', '.btn-fav', function () {
-        const id = Number($(this).data('id'));
-        const title = $(this).data('title');
-        const image = $(this).data('image');
-        let favs = getFavorites();
+    $resultsGrid.add($favoritesGrid).on('click', '.btn-fav', function () {
+        const $button = $(this);
+        const id = Number($button.data('id'));
+        const title = $button.data('title');
+        const image = $button.data('image');
+
+        let favorites = getFavorites();
 
         if (isFavorite(id)) {
-            favs = favs.filter(item => item.id !== id);
-            $(this).text('★ Oblíbené');
+            const newFavorites = [];
+            for (let i = 0; i < favorites.length; i++) {
+                if (favorites[i].id !== id) {
+                    newFavorites.push(favorites[i]);
+                }
+            }
+            favorites = newFavorites;
+            $button.text('★ Favorite');
         } else {
-            favs.push({ id, title, image });
-            $(this).text('Odebrat z oblíbených');
+            favorites.push({ id, title, image });
+            $button.text('Remove from favorites');
         }
 
-        saveFavorites(favs);
+        saveFavorites(favorites);
 
-        if ($('#view-favorites').hasClass('active')) {
+        if ($viewFavorites.hasClass('active')) {
             renderFavorites();
         }
     });
 
-    // Inicializace při načtení stránky
-    updateFavCount();
+    // 10. PRVNÍ SPUŠTĚNÍ
+    $favCount.text(getFavorites().length);
 });

@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gastro Záchrana – Najdi recept podle surovin</title>
+    <title>Fridge Rescue – Find recipes by ingredients</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <header class="header">
         <div class="container header-content">
-            <h1 class="logo">Gastro Záchrana</h1>
+            <h1 class="logo">Fridge Rescue</h1>
             <nav class="nav">
-                <button id="nav-search" class="nav-btn active">Vyhledávání</button>
-                <button id="nav-favorites" class="nav-btn">Oblíbené (<span id="fav-count">0</span>)</button>
+                <button id="nav-search" class="nav-btn active">Search</button>
+                <button id="nav-favorites" class="nav-btn">Favorites (<span id="fav-count">0</span>)</button>
             </nav>
         </div>
     </header>
 
     <main class="container">
-        <!-- Pohled: Vyhledávání a výsledky -->
+        <!-- View: Search and results -->
         <section id="view-search" class="view active">
             <div class="search-box">
-                <h2>Co máš zrovna v lednici?</h2>
-                <p>Zadej suroviny anglicky, oddělené čárkou (např. <em>chicken, rice, tomato</em>).</p>
+                <h2>What's in your fridge?</h2>
+                <p>Enter ingredients separated by commas (e.g., <em>chicken, rice, tomato</em>).</p>
                 <form id="search-form">
                     <input
                         type="text"
                         id="ingredients-input"
-                        placeholder="Např. chicken, cheese, pasta..."
+                        placeholder="e.g. chicken, cheese, pasta..."
                         required
                     >
-                    <button type="submit" id="search-btn">Vyhledat recepty</button>
+                    <button type="submit" id="search-btn">Find recipes</button>
                 </form>
             </div>
 
@@ -38,20 +38,20 @@
             <div id="results-grid" class="recipes-grid"></div>
         </section>
 
-        <!-- Pohled: Detail receptu -->
+        <!-- View: Recipe detail -->
         <section id="view-detail" class="view hidden">
-            <button id="back-btn" class="secondary-btn">← Zpět</button>
+            <button id="back-btn" class="secondary-btn">← Back</button>
             <div id="recipe-detail-content" class="detail-card"></div>
         </section>
 
-        <!-- Pohled: Oblíbené recepty -->
+        <!-- View: Favorite recipes -->
         <section id="view-favorites" class="view hidden">
-            <h2>Oblíbené recepty</h2>
+            <h2>Favorite recipes</h2>
             <div id="favorites-grid" class="recipes-grid"></div>
         </section>
     </main>
 
-    <!-- Pořadí skriptů je důležité: jQuery -> config -> main -->
+    <!-- Important script order: jQuery -> config -> main -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/main.js"></script>
