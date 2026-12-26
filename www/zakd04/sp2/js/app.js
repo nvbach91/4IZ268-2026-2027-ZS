@@ -147,12 +147,18 @@ $(() => {
     }
     try {
       const { coords } = await getPosition();
-      showCity({
-        name: 'Moje poloha',
-        country: '',
-        lat: Number(coords.latitude.toFixed(2)),
-        lon: Number(coords.longitude.toFixed(2)),
-      }, true);
+      const lat = Number(coords.latitude.toFixed(2));
+      const lon = Number(coords.longitude.toFixed(2));
+      let place = { name: 'Moje poloha', country: '' };
+      try {
+        const found = await Api.getCityName(lat, lon);
+        if (found.name) {
+          place = found;
+        }
+      } catch (error) {
+        // Ostavlyajem mojep poloha
+      }
+      showCity({ ...place, lat, lon }, true);
     } catch (error) {
       Ui.showError('Přístup k poloze byl zamítnut.');
     }

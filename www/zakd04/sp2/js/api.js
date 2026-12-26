@@ -1,7 +1,8 @@
-/* Open-Meteo REST API: city search (geocoding) and weather forecast. No API key needed. */
+/* Open-Meteo REST API: city search (geocoding) and weather forecast */
 App.Api = (() => {
   const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
   const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+  const REVERSE_GEOCODING_URL = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
   const MAX_SEARCH_RESULTS = 5;
 
   const searchCity = async (name) => {
@@ -23,5 +24,11 @@ App.Api = (() => {
     timezone: 'auto',
   });
 
-  return { searchCity, getWeather };
+  // stavim koordinaty.
+  const getCityName = async (lat, lon) => {
+    const data = await $.getJSON(REVERSE_GEOCODING_URL, { latitude: lat, longitude: lon, localityLanguage: 'cs' });
+    return { name: data.city || data.locality || '', country: data.countryName || '' };
+  };
+
+  return { searchCity, getWeather, getCityName };
 })();
