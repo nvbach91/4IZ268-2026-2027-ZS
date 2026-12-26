@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 30px 15px;
+}
+hr {
+    border-style: solid;
+    border-color: #eee;
+}
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+form {
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+input {
+    width: 650px;
+    padding: 12px;
+    font-size: 16px;
+}
+button {
+    padding: 15px 20px;
+    border: none;
+    background-color: #24292f;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #444c56;
+}
+#message {
+    margin: 15px 0;
+}
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 40px;
+}
+.profile a:hover {
+    text-decoration: underline 2px;
+}
+td {
+    padding: 5px 15px 5px 0;
+}
+td:first-child {
+    font-weight: bold;
+}
+.avatar {
+    width: 220px;
+    height: auto;
+    border-radius: 50%;
+}
+#repositories {
+    padding: 0px;
+}
+.repo {
+    padding: 8px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.repo a {
+    color: #0969da;
+    text-decoration: none;
+}
+
+.repo a:hover {
+    text-decoration: underline;
+}
+.repo-details {
+    color: #73758b;
+}
+.repo-details, .repo-description {
+    padding-left: 25px;
+}
+#message {
+    font-style: italic;
+    color: #0969da;
+}
