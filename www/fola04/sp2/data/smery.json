@@ -1,0 +1,332 @@
+{
+  "romantismus": {
+    "nazev": "Romantismus",
+    "obdobi": "konec 18. století – polovina 19. století",
+    "uvod": [
+      "Romantismus je umělecký směr, který vznikl na konci 18. století a trval až do poloviny 19. století. Tento směr se vyznačuje důrazem na emoce, individualitu a přírodu. Romantismus se projevoval v literatuře, malířství, hudbě a dalších uměleckých oblastech. Umělci romantismu často hledali inspiraci v minulosti, exotických kulturách a přírodních krajinách.",
+      "Romantismus vznikl jako reakce na klasicismus a osvícenství, které stavěly na rozumu, řádu a pravidlech. Romantici naopak věřili, že pravdu o světě lze zachytit hlavně citem a fantazií. Svou roli sehrála i doba – Velká francouzská revoluce, napoleonské války a nástup průmyslu v lidech vyvolávaly nejistotu i touhu po svobodě."
+    ],
+    "citat": {
+      "text": "Malíř by neměl malovat jen to, co vidí před sebou, ale také to, co vidí v sobě.",
+      "autor": "Caspar David Friedrich"
+    },
+    "fakta": [
+      {
+        "popisek": "Hlavní centra",
+        "text": "Německo, Francie, Anglie, Španělsko"
+      },
+      {
+        "popisek": "Významní malíři",
+        "text": "C. D. Friedrich, E. Delacroix, T. Géricault, J. M. W. Turner, F. Goya"
+      },
+      {
+        "popisek": "Předchází mu",
+        "text": "klasicismus",
+        "route": "klasicismus"
+      },
+      {
+        "popisek": "Navazuje na něj",
+        "text": "realismus",
+        "route": "realismus"
+      }
+    ],
+    "znaky_nadpis": "Hlavní znaky romantismu",
+    "znaky": [
+      {
+        "nadpis": "Důraz na emoce a náladu",
+        "body": [
+          "obrazy mají vyvolat pocity úžasu, strachu, melancholie nebo obdivu",
+          "často působí tajemně nebo snově",
+          "výrazné střídání světlých a tmavých ploch"
+        ]
+      },
+      {
+        "nadpis": "Dramatická příroda",
+        "body": [
+          "příroda bývá mocná, divoká a nespoutaná",
+          "časté jsou bouře, moře, hory, propasti, lesy nebo mlha",
+          "člověk se vedle přírody jeví malý a bezmocný"
+        ]
+      },
+      {
+        "nadpis": "Pohyb a dynamika",
+        "body": [
+          "kompozice není klidná a vyvážená",
+          "postavy jsou často zachyceny v akci",
+          "využívají se diagonály a prudké pohyby"
+        ]
+      },
+      {
+        "nadpis": "Tajemství a fantazie",
+        "body": [
+          "objevují se sny, legendy a nadpřirozené bytosti",
+          "časté jsou gotické zříceniny, hřbitovy a noční krajiny",
+          "silný zájem o středověk a lidové pověsti"
+        ]
+      },
+      {
+        "nadpis": "Hrdina a individualita",
+        "body": [
+          "důraz na výjimečného jedince",
+          "často zobrazení osamělí poutníci nebo rebelové",
+          "zdůraznění osobních prožitků a vnitřního světa člověka"
+        ]
+      },
+      {
+        "nadpis": "Historie a národní minulost",
+        "body": [
+          "malíři zobrazují slavné bitvy, panovníky a hrdiny vlastního národa",
+          "oblíbené jsou i aktuální události, například revoluce a války",
+          "umění pomáhá probouzet národní hrdost"
+        ]
+      }
+    ]
+  },
+  "impresionismus": {
+    "nazev": "Impresionismus",
+    "obdobi": "druhá polovina 19. století",
+    "uvod": [
+      "Impresionismus je umělecký směr, který vznikl ve Francii v 60. a 70. letech 19. století. Jeho název vznikl z obrazu Clauda Moneta Impression, východ slunce, který byl vystaven roku 1874. Kritici ho tehdy použili posměšně, malíři si ale jméno nakonec ponechali. Impresionisté se nesnažili namalovat věci přesně do detailu, ale zachytit dojem, který v nich okamžik vyvolal.",
+      "Malíři opustili ateliéry a začali pracovat venku v přírodě. Pomohly jim k tomu barvy ve skládacích tubách a také nové město, tedy Paříž s kavárnami, nádražími a bulváry. Nezajímala je historie ani mýty, ale to, jak vypadá obyčejný den ve světle."
+    ],
+    "citat": {
+      "text": "Krajina sama o sobě neexistuje, protože její vzhled se každou chvíli mění.",
+      "autor": "Claude Monet"
+    },
+    "fakta": [
+      {
+        "popisek": "Hlavní centra",
+        "text": "Francie (Paříž a okolí)"
+      },
+      {
+        "popisek": "Významní malíři",
+        "text": "C. Monet, A. Renoir, E. Degas, C. Pissarro, B. Morisotová"
+      },
+      {
+        "popisek": "Předchází mu",
+        "text": "realismus",
+        "route": "realismus"
+      },
+      {
+        "popisek": "Navazuje na něj",
+        "text": "postimpresionismus"
+      }
+    ],
+    "znaky_nadpis": "Hlavní znaky impresionismu",
+    "znaky": [
+      {
+        "nadpis": "Světlo a barva",
+        "body": [
+          "hlavním tématem je světlo a to, jak mění barvy věcí",
+          "stíny nejsou černé, ale barevné (modré, fialové)",
+          "čisté barvy se kladou vedle sebe a oko je splývá až při pohledu zpovzdálí"
+        ]
+      },
+      {
+        "nadpis": "Okamžik a proměna",
+        "body": [
+          "obraz zachycuje jediný okamžik, třeba ranní mlhu nebo odpolední slunce",
+          "malíři často malovali stejný motiv několikrát v různém světle",
+          "na detailech nezáleží, důležitý je celkový dojem"
+        ]
+      },
+      {
+        "nadpis": "Volný rukopis",
+        "body": [
+          "tahy štětce jsou krátké, rychlé a na obraze dobře vidět",
+          "obrysy jsou rozpité, předměty splývají s okolím",
+          "zblízka vypadá obraz jako skvrny, zdálky jako celek"
+        ]
+      },
+      {
+        "nadpis": "Malba v plenéru",
+        "body": [
+          "malíři pracovali venku přímo před motivem",
+          "oblíbené jsou řeky, louky, přístavy, zahrady a mlha",
+          "využívali nově vynalezené barvy v kovových tubách"
+        ]
+      },
+      {
+        "nadpis": "Moderní život",
+        "body": [
+          "náměty jsou ze současného města: kavárny, tanečníci, divadlo, nádraží",
+          "lidé jsou zachyceni při odpočinku a zábavě",
+          "výjevy působí jako náhodný pohled, často bývají oříznuté"
+        ]
+      },
+      {
+        "nadpis": "Nové vidění",
+        "body": [
+          "skladba obrazu je uvolněná a často nesymetrická",
+          "vliv měla fotografie a japonské dřevoryty",
+          "malba už nemusí nic vyprávět, stačí, že je pěkná na pohled"
+        ]
+      }
+    ]
+  },
+  "klasicismus": {
+    "nazev": "Klasicismus",
+    "obdobi": "polovina 18. století – počátek 19. století",
+    "uvod": [
+      "Klasicismus je umělecký směr, který se rozšířil v Evropě v druhé polovině 18. století a trval až do počátku 19. století. Vzorem mu bylo umění starověkého Řecka a Říma. K zájmu o antiku přispěly i objevy ve zničených městech Pompejích a Herculaneu.",
+      "Klasicismus vznikl jako reakce na bohaté a hravé baroko a rokoko. Ve století osvícenství, tedy doby rozumu, měl umělec ukazovat řád, střídmost a mravní příklady. Obrazy mají učit a povznášet, ne jen působit na city. Po Velké francouzské revoluci se klasicismus stal oblíbeným také u Napoleona."
+    ],
+    "citat": {
+      "text": "Ušlechtilá jednoduchost a tichá velikost.",
+      "autor": "Johann Joachim Winckelmann"
+    },
+    "fakta": [
+      {
+        "popisek": "Hlavní centra",
+        "text": "Francie, Itálie, Německo, Anglie"
+      },
+      {
+        "popisek": "Významní malíři",
+        "text": "J.-L. David, J. A. D. Ingres, A. R. Mengs, A. Kauffmannová"
+      },
+      {
+        "popisek": "Předchází mu",
+        "text": "baroko a rokoko"
+      },
+      {
+        "popisek": "Navazuje na něj",
+        "text": "romantismus",
+        "route": "romantismus"
+      }
+    ],
+    "znaky_nadpis": "Hlavní znaky klasicismu",
+    "znaky": [
+      {
+        "nadpis": "Řád a rovnováha",
+        "body": [
+          "kompozice je klidná, přehledná a vyvážená",
+          "postavy jsou často rozloženy symetricky",
+          "obraz je jasně rozdělen na popředí a pozadí"
+        ]
+      },
+      {
+        "nadpis": "Antika jako vzor",
+        "body": [
+          "náměty pocházejí z řeckých a římských dějin a mýtů",
+          "na obrazech jsou antické stavby, sloupy a oděv",
+          "malíři studovali antické sochy"
+        ]
+      },
+      {
+        "nadpis": "Kresba a obrys",
+        "body": [
+          "důraz je na přesné čáry a jasné tvary",
+          "povrch je hladký, tahy štětce téměř nejsou vidět",
+          "postavy často připomínají sochy"
+        ]
+      },
+      {
+        "nadpis": "Rozum a mravní příklad",
+        "body": [
+          "obrazy ukazují statečnost, obětavost a občanskou povinnost",
+          "hrdina dává vlastní zájmy za zájmy státu",
+          "divák má obraz hlavně pochopit, ne jen prožít"
+        ]
+      },
+      {
+        "nadpis": "Idealizace",
+        "body": [
+          "lidé jsou krásní, vyrovnaní a bez zbytečných detailů",
+          "emoce jsou zadržené a vyjádřené spíš gestem",
+          "skutečný svět se na obraze zjednodušuje a zkrášluje"
+        ]
+      },
+      {
+        "nadpis": "Střídmé barvy a světlo",
+        "body": [
+          "barvy jsou jasné, ale klidné",
+          "světlo je rovnoměrné a zdůrazňuje tvary postav",
+          "stíny slouží k vymodelování objemu, ne k dramatu"
+        ]
+      }
+    ]
+  },
+  "realismus": {
+    "nazev": "Realismus",
+    "obdobi": "polovina 19. století",
+    "uvod": [
+      "Realismus je umělecký směr, který vznikl ve Francii kolem roku 1840 a rozšířil se do celé Evropy. Malíři chtěli zobrazovat svět tak, jak skutečně vypadá, bez zkrášlování a bez vymyšlených příběhů. Za zakladatele směru se považuje Gustave Courbet, který v roce 1855 uspořádal vlastní výstavu nazvanou Pavilon realismu.",
+      "Realismus vznikl jako reakce na romantismus s jeho fantazií a minulostí. Doba přinesla průmysl, města a dělnickou třídu a umělci začali psát a malovat o lidech, kteří žili kolem nich. Na obrazech se proto objevili rolníci, dělníci a chudí lidé, a to ve stejně velkých formátech jako dřív králové a hrdinové."
+    ],
+    "citat": {
+      "text": "Malba je umění v podstatě konkrétní a může spočívat jen v zobrazení věcí skutečných a existujících.",
+      "autor": "Gustave Courbet"
+    },
+    "fakta": [
+      {
+        "popisek": "Hlavní centra",
+        "text": "Francie, Německo, Rusko"
+      },
+      {
+        "popisek": "Významní malíři",
+        "text": "G. Courbet, J.-F. Millet, H. Daumier, I. J. Repin, A. Menzel"
+      },
+      {
+        "popisek": "Předchází mu",
+        "text": "romantismus",
+        "route": "romantismus"
+      },
+      {
+        "popisek": "Navazuje na něj",
+        "text": "impresionismus",
+        "route": "impresionismus"
+      }
+    ],
+    "znaky_nadpis": "Hlavní znaky realismu",
+    "znaky": [
+      {
+        "nadpis": "Obyčejný člověk",
+        "body": [
+          "hlavními hrdiny jsou rolníci, dělníci a měšťané",
+          "lidé jsou zachyceni při práci a běžném dni",
+          "postavy mají tváře skutečných lidí, ne ideální krásu"
+        ]
+      },
+      {
+        "nadpis": "Pravdivost",
+        "body": [
+          "malíř zobrazuje věci tak, jak je vidí",
+          "nic se nezkrášluje ani nedramatizuje",
+          "na obraze zůstávají i méně hezké detaily"
+        ]
+      },
+      {
+        "nadpis": "Společenský rozměr",
+        "body": [
+          "obrazy upozorňují na chudobu a těžkou práci",
+          "některé kritizují nespravedlnost doby",
+          "umění už nemá jen těšit, ale i otevřít oči"
+        ]
+      },
+      {
+        "nadpis": "Současnost",
+        "body": [
+          "náměty jsou ze života autora, ne z minulosti či legend",
+          "nejsou tu žádní bohové ani nadpřirozené bytosti",
+          "na obrazech je venkov i rostoucí město"
+        ]
+      },
+      {
+        "nadpis": "Barvy a světlo",
+        "body": [
+          "barvy jsou střízlivé, často zemité a tlumené",
+          "světlo je přirozené, jaké bývá ve dne",
+          "kontrasty jsou slabší než v romantismu"
+        ]
+      },
+      {
+        "nadpis": "Velký formát pro všední život",
+        "body": [
+          "Courbet použil velká plátna, která dřív patřila historickým výjevům",
+          "obyčejní lidé tak dostali stejné důstojné místo jako hrdinové",
+          "kritici to tehdy vnímali jako provokaci"
+        ]
+      }
+    ]
+  }
+}
