@@ -1,0 +1,346 @@
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: #333;
+  background: #eee;
+}
+
+a {
+  color: steelblue;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 25px;
+  background: #ddd;
+  border-bottom: 1px solid #aaa;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+
+nav a {
+  margin-left: 25px;
+  color: #333;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.box {
+  max-width: 750px;
+  min-height: 400px;
+  margin: 20px auto;
+  padding: 20px 35px 35px;
+  background: white;
+  border: 1px solid #bbb;
+}
+
+h2 {
+  margin-top: 5px;
+}
+
+footer {
+  margin-bottom: 15px;
+  font-size: 12px;
+  color: gray;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+select,
+input {
+  width: 100%;
+  max-width: 450px;
+  padding: 7px;
+  font-size: 15px;
+  border: 1px solid #999;
+}
+
+#amount {
+  max-width: 200px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 9px 25px;
+  font-size: 15px;
+  color: white;
+  text-decoration: none;
+  background: steelblue;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #36648b;
+}
+
+.btn:disabled {
+  background: #999;
+  cursor: wait;
+}
+
+.btn-light {
+  color: #333;
+  background: #e5e5e5;
+  border: 1px solid #aaa;
+}
+
+.btn-light:hover {
+  background: #d5d5d5;
+}
+
+.btn-danger {
+  background: #c0392b;
+}
+
+.btn-danger:hover {
+  background: #a93226;
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: red;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  font-size: 14px;
+  color: gray;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ccc;
+  border-top-color: steelblue;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.quiz-top h2 {
+  font-size: 20px;
+}
+
+.score {
+  margin: 0;
+  font-weight: bold;
+}
+
+.question-box {
+  margin: 10px 0 20px;
+  padding: 12px 15px;
+  background: #f2f2f2;
+  border: 1px solid #ccc;
+}
+
+.question {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: gray;
+}
+
+.answers {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.answer {
+  padding: 12px;
+  font-size: 15px;
+  text-align: left;
+  background: white;
+  border: 1px solid #999;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.answer:hover {
+  background: #f0f0f0;
+}
+
+.answers:disabled .answer {
+  color: #333;
+  cursor: default;
+}
+
+.answer.correct {
+  background: lightgreen;
+  border-color: green;
+}
+
+.answer.wrong {
+  background: #f5b7b1;
+  border-color: red;
+}
+
+.feedback {
+  min-height: 20px;
+  margin: 15px 0;
+}
+
+.feedback.ok {
+  color: green;
+  font-weight: bold;
+}
+
+.feedback.bad {
+  color: red;
+}
+
+.right {
+  text-align: right;
+}
+
+.big-score {
+  margin: 10px 0;
+  font-size: 60px;
+  font-weight: bold;
+}
+
+.note {
+  font-size: 14px;
+  color: gray;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid #bbb;
+}
+
+th {
+  background: #e5e5e5;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.chart-box {
+  position: relative;
+  flex: 1 1 400px;
+  height: 260px;
+  border: 1px solid #ccc;
+}
+
+.stats-side {
+  flex: 0 0 170px;
+}
+
+.stats-side p {
+  margin: 0 0 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  nav a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+
+  .box {
+    margin: 0;
+    padding: 15px;
+    border: none;
+  }
+
+  .answers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .big-score {
+    font-size: 45px;
+  }
+}
