@@ -1,0 +1,235 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #0b192c 0%, #020617 100%);
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    background-color: #09111e;
+    border: 2px solid #1e3a8a;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 0 35px rgba(37, 99, 235, 0.35);
+    width: 100%;
+    max-width: 432px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+    gap: 8px;
+}
+
+.game-title {
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #60a5fa;
+    text-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+}
+
+.era-badge {
+    background: #172554;
+    border: 1px solid #3b82f6;
+    color: #93c5fd;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.icon-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.icon-btn:hover {
+    background: #334155;
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid #1d4ed8;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #0b192c;
+}
+
+.live-score {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 10px #3b82f6, 2px 2px 0 #000;
+    pointer-events: none;
+    user-select: none;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: #0f172a;
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    width: 100%;
+    max-width: 330px;
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.4);
+}
+
+.card h1 {
+    color: #60a5fa;
+    margin-bottom: 6px;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+.game-over-title {
+    color: #f87171;
+    font-size: 1.7rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.stats-box {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.new-record {
+    color: #facc15;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: #ffffff;
+    width: 100%;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.save-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.save-form input {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #3b82f6;
+    background: #020617;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.save-btn {
+    background: #0ea5e9;
+    color: #082f49;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.leaderboard {
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid #1e3a8a;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.leaderboard h3 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: #93c5fd;
+}
+
+.leaderboard ol {
+    list-style-position: inside;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+}
+
+.leaderboard li {
+    padding: 4px 6px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+}
+
+.leaderboard li:last-child {
+    border-bottom: none;
+}
