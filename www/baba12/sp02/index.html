@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomb Sweeper</title>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+    <header class='top'>
+        <h1> Tomb Sweeper</h1>
+        <div class='games'>
+            <button id='btn-daily-run'>Daily run</button>
+            <button id='btn-new-game' class="primary">New game </button>
+        </div>
+    </header>
+    <section class="parameters" aria-live="polite">
+        <span class="chip">Lives: <b id="st-hp">0</b></span>
+        <span class="chip">Score: <b id="st-score">0</b></span>
+        <span class="chip">Best: <b id="st-best">0</b></span>
+        <label class="diff">Difficulty
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </label>
+    </section>
+    <main>
+        <div id="board" class="board" role="grid"></div>
+        <p id="message" class="message">Loading monsters…</p>
+        <p class="legend">Left click opens a tile, right click places a flag. A number is the sum of the power of
+            neighbouring monsters.</p>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/monster-service.js"></script>
+    <script src="./assets/js/game.js"></script>
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>
