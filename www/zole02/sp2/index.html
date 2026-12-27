@@ -1,0 +1,198 @@
+<!doctype html>
+<!--
+  Jediná stránka webu Kontrola složení kosmetiky.
+  Ukazuje: hledání produktů v Open Beauty Facts, karty s výsledky, detail se složením,
+  nežádoucí složky a Moje produkty (oba seznamy jsou v localStorage).
+  Stavba: jeden h1, sémantické značky (header, main, section, footer), formuláře s label,
+  spinner při načítání, aria-live u zpráv a chyb, stejný vzhled jako SP1.
+  Prvky s id hledá js/main.js: čte z nich text, nebo do nich doplňuje obsah.
+  Jen main-content a search-hint JS nepoužívá (jsou pro odkaz a pro čtečku).
+-->
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontrola složení kosmetiky</title>
+    <meta
+      name="description"
+      content="Vyhledejte kosmetický produkt podle názvu nebo čárového kódu a zvýrazněte složky, kterým se chcete vyhnout."
+    />
+    <meta name="author" content="Egor Zolotko" />
+    <!-- Barva lišty prohlížeče na telefonu (černá jako hlavička webu) -->
+    <meta name="theme-color" content="#000000" />
+    <!-- ?v=2 = prohlížeč stáhne novou ikonu a nepoužije starou z mezipaměti -->
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+    <!-- Písmo Jost z Google Fonts, když se nenačte, použije se Arial -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap"
+    />
+    <!-- Všechny styly -->
+    <link rel="stylesheet" href="css/main.css" />
+    <!-- defer = skript se spustí až po načtení celého HTML, takže najde všechny prvky -->
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- Odkaz pro přeskočení hlavičky: pomáhá lidem s klávesnicí nebo čtečkou -->
+    <a class="skip-link" href="#main-content">Přeskočit na obsah</a>
+
+    <!-- header: hlavička s názvem webu (menu není potřeba, web má jednu stránku) -->
+    <header class="header">
+      <div class="container">
+        <a class="logo" href="./">Kontrola složení kosmetiky</a>
+      </div>
+    </header>
+
+    <!-- main: hlavní obsah stránky -->
+    <!-- id="main-content" = sem skočí odkaz „Přeskočit na obsah“ -->
+    <main id="main-content">
+      <!-- section: černý blok nahoře s jediným nadpisem h1 -->
+      <section class="hero">
+        <div class="container">
+          <h1>Kontrola složení kosmetiky</h1>
+          <p>
+            Najděte produkt podle názvu, značky nebo čárového kódu a podívejte
+            se, jestli neobsahuje složky, kterým se chcete vyhnout.
+          </p>
+        </div>
+      </section>
+
+      <!-- Hledání: formulář, spinner, zpráva a karty výsledků -->
+      <section class="section-white">
+        <div class="container">
+          <h2>Vyhledat produkt</h2>
+          <!-- Formulář hledání, odeslání obsluhuje onSearch() v main.js -->
+          <!-- novalidate = kontrolu dělá JavaScript a píše vlastní české hlášky -->
+          <form id="search-form" novalidate>
+            <!-- label for = popisek patří k poli s id="search-input" -->
+            <label for="search-input">Název, značka nebo čárový kód</label>
+            <!-- Pole a tlačítko Hledat vedle sebe -->
+            <!-- aria-describedby = čtečka k poli přečte i nápovědu a chybu pod ním -->
+            <div class="form-row">
+              <!-- search-input: onSearch() přečte text a při stahování pole vypne -->
+              <input
+                type="text"
+                id="search-input"
+                placeholder="např. nivea nebo 42164104"
+                autocomplete="off"
+                aria-describedby="search-hint search-error"
+              />
+              <!-- search-button: odešle formulář, JS ho při stahování vypne -->
+              <button type="submit" id="search-button" class="button">Hledat</button>
+            </div>
+            <!-- Nápověda: většina názvů v databázi je psaná latinkou -->
+            <p id="search-hint" class="hint">
+              Zadávejte název nebo značku latinkou (např. nivea) nebo čárový
+              kód jen jako číslice (8–14 číslic).
+            </p>
+            <!-- Sem JS píše chybu kontroly (validateSearch), aria-live = čtečka změnu sama přečte -->
+            <p id="search-error" class="error" aria-live="polite"></p>
+          </form>
+          <!-- Spinner „Načítám data…“, hidden = schovaný, JS ho ukáže při stahování -->
+          <div id="loading" class="loading" hidden>
+            <span class="spinner"></span>
+            <span>Načítám data…</span>
+          </div>
+          <!-- Sem JS píše zprávu: nic nenalezeno, chyba databáze nebo sítě (u chyby přidá třídu error) -->
+          <p id="search-message" class="message" aria-live="polite"></p>
+          <!-- Sem JS vkládá karty výsledků (createCard), před novým hledáním je smaže -->
+          <div id="results" class="card-list"></div>
+        </div>
+      </section>
+
+      <!-- Detail produktu: hidden = na začátku schovaný, ukáže ho showDetail() -->
+      <!-- Otevře se po kliknutí na kartu, na uložený produkt nebo po nalezení čárového kódu -->
+      <section id="detail" class="section-grey" hidden>
+        <div class="container">
+          <h2>Detail produktu</h2>
+          <!-- Fotka vlevo, informace vpravo (na úzké obrazovce pod fotkou) -->
+          <div class="detail">
+            <!-- Sem JS vloží fotku, nebo šedý blok „Bez obrázku“ (createImage) -->
+            <div id="detail-image" class="detail-image"></div>
+            <!-- Texty vpravo doplní JS po otevření detailu -->
+            <div class="detail-info">
+              <!-- detail-name: JS přepíše slovo Produkt názvem produktu -->
+              <h3 id="detail-name">Produkt</h3>
+              <!-- detail-meta: značka a čárový kód -->
+              <p id="detail-meta"></p>
+              <!-- detail-summary: věta „Nalezeno X z Y…“ (createSummary) -->
+              <p id="detail-summary"></p>
+              <!-- detail-save: uloží produkt (saveProduct), u uloženého ho JS vypne -->
+              <!-- detail-close: schová detail (closeDetail) -->
+              <!-- detail-buttons = mezera mezi tlačítky, i když jsou na mobilu pod sebou -->
+              <p class="detail-buttons">
+                <button type="button" id="detail-save" class="button">
+                  Uložit do Moje produkty
+                </button>
+                <button type="button" id="detail-close" class="button">
+                  Zavřít detail
+                </button>
+              </p>
+            </div>
+          </div>
+          <h3>Složení</h3>
+          <!-- Sem JS vypíše složky, nežádoucí mají třídu unwanted (renderIngredients) -->
+          <ul id="detail-ingredients" class="ingredients"></ul>
+        </div>
+      </section>
+
+      <!-- Nežádoucí složky: formulář pro přidání a seznam -->
+      <section class="section-white">
+        <div class="container">
+          <h2>Nežádoucí složky</h2>
+          <p>
+            Přidejte složky, kterým se chcete vyhnout (např.
+            <em>paraffinum</em>, <em>parfum</em>, <em>alcohol denat</em>). V
+            detailu produktu se zvýrazní.
+          </p>
+          <!-- Formulář pro přidání složky, odeslání obsluhuje onAddUnwanted() -->
+          <form id="unwanted-form" novalidate>
+            <label for="unwanted-input">Název složky</label>
+            <div class="form-row">
+              <!-- unwanted-input: JS přečte text a po přidání složky pole vymaže -->
+              <input
+                type="text"
+                id="unwanted-input"
+                placeholder="např. parfum"
+                autocomplete="off"
+                aria-describedby="unwanted-error"
+              />
+              <button type="submit" class="button">Přidat</button>
+            </div>
+            <!-- Sem JS píše chybu: krátký název nebo složka už v seznamu je (validateUnwanted) -->
+            <p id="unwanted-error" class="error" aria-live="polite"></p>
+          </form>
+          <!-- Seznam složek s tlačítkem Odebrat, plní ho renderUnwanted() -->
+          <ul id="unwanted-list" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- Moje produkty: uložené produkty z localStorage -->
+      <section class="section-grey">
+        <div class="container">
+          <h2>Moje produkty</h2>
+          <!-- Věta pro prázdný seznam, JS ji schová, když je něco uložené (renderSavedProducts) -->
+          <p id="saved-empty">Zatím nemáte uložené žádné produkty.</p>
+          <!-- Seznam uložených produktů, plní ho renderSavedProducts() -->
+          <ul id="saved-list" class="list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer: patička se zdrojem dat, upozorněním a autorem -->
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Data pochází z databáze
+          <a href="https://world.openbeautyfacts.org/">Open Beauty Facts</a> a
+          mohou být neúplná nebo nepřesná. Web pouze zvýrazňuje shodu se
+          složkami, které jste zadali, a nehodnotí bezpečnost produktů.
+        </p>
+        <p>
+          © 2026 Egor Zolotko (zole02) · Semestrální práce SP2, 4IZ268 Webové
+          technologie, VŠE v Praze
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
