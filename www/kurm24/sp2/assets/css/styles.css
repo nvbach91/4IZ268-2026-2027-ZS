@@ -28,6 +28,11 @@ nav{
     border-radius: 10px;
 }
 
+/*Pregame*/
+.selected{
+    background-color: aqua;
+}
+
 
 /*Kvíz*/
 .quiz-top{
@@ -38,6 +43,10 @@ nav{
     display: flex;
     flex-direction: column;
     width: 60%;
+}
+
+#loading{
+    display: none;
 }
 
 
@@ -54,6 +63,7 @@ nav{
     padding: 5px 15px;
     border: dashed 2px black;
     margin-bottom: 5px;
+    cursor: pointer;
 }
 
 /*Kvíz - odpověď*/
@@ -72,4 +82,12 @@ nav{
     flex-direction: column;
     width: 40%;
     padding-left: 10px;
+}
+
+#end-dialog{
+    display: none;
+}
+
+#button-next{
+    display: none;
 }

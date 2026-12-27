@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Movie Quiz</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/themes/base/jquery-ui.css" integrity="sha512-k0u6mixrDpfcaeu7sUpo4OcH8rfxzgXtiqauVEbd6CXNo6Sa0SuVkxbWvT7SiPKvNpfovncDTNvm3yX1I+xiNQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/themes/base/jquery-ui.css"
+        integrity="sha512-k0u6mixrDpfcaeu7sUpo4OcH8rfxzgXtiqauVEbd6CXNo6Sa0SuVkxbWvT7SiPKvNpfovncDTNvm3yX1I+xiNQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="./assets/css/styles.css">
 </head>
+
 <body>
     <header>
         <h1>Movie Quiz</h1>
@@ -16,7 +20,7 @@
             <a href="#/tutorial">How to play</a>
         </nav>
         <div class="game-stats">
-            <div>Round <span id="rounds">0</span> / <span id="rounds-total">10</span></div>
+            <div>Round <span id="rounds"></span> / <span id="rounds-total">10</span></div>
             <div>Score: <span id="score">0</span></div>
         </div>
     </header>
@@ -25,21 +29,48 @@
         <h2>Select a game set</h2>
         <a href="#/quiz?set=top">Top Movies</a>
         <a href="#/quiz?set=horror">Horror Movies</a>
+        <p>V jakém jazyce budou filmy?</p>
+        <button id="eng-button" class="selected">Anglicky</button>
+        <button id="cz-button">Česky</button>
+
+        <form id="filter-form">
+            <h3>Vlastní sada</h3>
+            <fieldset>
+                <legend>Žánry</legend>
+                <label><input type="checkbox" name="genre" value="28"> Akční</label>
+                <label><input type="checkbox" name="genre" value="12"> Dobrodružný</label>
+                <label><input type="checkbox" name="genre" value="16"> Animovaný</label>
+                <label><input type="checkbox" name="genre" value="35"> Komedie</label>
+                <label><input type="checkbox" name="genre" value="80"> Krimi</label>
+                <label><input type="checkbox" name="genre" value="18"> Drama</label>
+                <label><input type="checkbox" name="genre" value="14"> Fantasy</label>
+                <label><input type="checkbox" name="genre" value="27"> Horor</label>
+                <label><input type="checkbox" name="genre" value="878"> Sci-fi</label>
+                <label><input type="checkbox" name="genre" value="53"> Thriller</label>
+            </fieldset>
+            <label>Od roku <input type="number" name="from" min="1900" max="2026" placeholder="1980"></label>
+            <label>Do roku <input type="number" name="to" min="1900" max="2026" placeholder="2026"></label>
+            <button type="submit">Hrát vlastní sadu</button>
+        </form>
     </section>
 
     <section id="screen-quiz">
         <div class="quiz-container">
             <div class="quiz-top">
                 <div class="quiz-screenshots">
-                    <img id="screenshot" src="https://dramasportslifeandwriting.wordpress.com/wp-content/uploads/2018/07/800px-autopx-scale-to-width-down.jpg" alt="Screenshot z filmu">
+                    <p id="loading">Načítám…</p>
+                    <img id="screenshot"
+                        src=""
+                        alt="Screenshot z filmu">
                     <div class="quiz-screenshots-buttons">
                         <button id="prev-shot">‹</button>
                         <button id="next-shot">›</button>
                     </div>
                 </div>
                 <div class="quiz-hints">
-                    <p>Nápovědy</p>
-                    <p>Každá nápověda = méně bodů</p>
+                    <div id="answer-reveal">
+                        <p>?</p>
+                    </div>
                     <div id="hint-director" class="hint">
                         <img width="20" src="./assets/icons/lock.svg">
                         <p>Režisér</p>
@@ -65,12 +96,13 @@
             <div class="quiz-bottom">
                 <form id="answer-form">
                     <div class="answer-field">
-                        <label for="answer">Tvoje odpověď</label>
-                        <input id="answer" type="text" placeholder="Napiš název filmu…">
+                        <label for="answer-input">Tvoje odpověď</label>
+                        <input id="answer-input" type="text" placeholder="Napiš název filmu…">
                     </div>
                     <div class="answer-buttons">
                         <button type="submit">Odpovědět</button>
-                        <button type="button" id="skip">Přeskočit film</button>
+                        <button type="button" id="button-reveal">Ukázat odpověď</button>
+                        <button type="button" id="button-next">Další film</button>
                     </div>
                 </form>
             </div>
@@ -85,10 +117,21 @@
         <h2>Statistiky</h2>
     </section>
 
+    <div id="end-dialog" title="Konec hry">
+        <p id="end-score"></p>
+    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js" integrity="sha512-FoU2i0V8NLtWFqmpEj2+wM32AJJwKBc1PRdsVYsAI5Sk+j5I9++rKUoxCY4hKia7gYyi66qEliqzGZyTOTvKGA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/jquery-ui.min.js" integrity="sha512-tNGSWf0jBrMhc+g3/okGfweLw7TYGTxs3GcTK5O+gLptfqNqlkgTp8c7+mpJcJxJvAl/u8FUZtUDm3JcDJmPWQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.3/chart.umd.min.js"
+        integrity="sha512-FoU2i0V8NLtWFqmpEj2+wM32AJJwKBc1PRdsVYsAI5Sk+j5I9++rKUoxCY4hKia7gYyi66qEliqzGZyTOTvKGA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"
+        integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.2/jquery-ui.min.js"
+        integrity="sha512-tNGSWf0jBrMhc+g3/okGfweLw7TYGTxs3GcTK5O+gLptfqNqlkgTp8c7+mpJcJxJvAl/u8FUZtUDm3JcDJmPWQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script type="module" src="./assets/js/main.js"></script>
 </body>
+
 </html>
