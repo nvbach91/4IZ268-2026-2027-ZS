@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektromobilem do práce</title>
+  <meta name="description" content="Spočítejte si, jak často budete nabíjet elektromobil při dojíždění do práce a kolik ušetříte proti autu na benzin.">
+  <meta name="author" content="David Melčák">
+  <meta name="theme-color" content="#f6f8f7">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Leaflet (mapa) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1 class="skryte">Elektromobilem do práce</h1>
+
+  <main class="aplikace">
+    <!-- Mapa přes celou plochu aplikace, karty jsou nad ní -->
+    <div id="mapa" class="mapa" role="application" aria-label="Mapa s trasou z domova do práce"></div>
+
+    <!-- Dočasný popisek, dokud není hotový JavaScript s mapou -->
+    <div class="mapa-zastupce" id="mapa-zastupce">
+      <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <strong>Tady bude mapa</strong>
+      <span>Interaktivní mapa přes celou obrazovku. Zobrazí domov, práci, případné mezizastávky a trasu mezi nimi z OSRM. Kliknutím do mapy půjde vybrat místo.</span>
+    </div>
+
+    <div class="info-trasa" id="info-trasa" hidden>
+      Trasa: <strong id="trasa-km">–</strong> km · Doba jízdy: <strong id="trasa-cas">–</strong>
+    </div>
+
+    <!-- LEVÁ KARTA: zadání -->
+    <aside class="karta panel-zadani" aria-label="Zadání">
+      <form id="formular" class="formular" novalidate>
+
+        <!-- Pevná horní část: auto a místa (neposouvá se) -->
+        <div class="panel-pevne">
+          <div class="pole">
+            <label for="auto">Auto</label>
+            <select id="auto" name="auto" required>
+              <option value="">Načítám auta…</option>
+            </select>
+          </div>
+
+          <div class="karta-auta" id="karta-auta" hidden>
+            <img id="karta-foto" src="" alt="" width="320" height="200">
+            <div class="karta-text">
+              <strong id="karta-nazev"></strong>
+              <span class="karta-parametry">
+                <span id="karta-baterie"></span> · <span id="karta-spotreba"></span> · AC <span id="karta-ac"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="pole" id="pole-baterie" hidden>
+            <label for="baterie">Verze baterie</label>
+            <select id="baterie" name="baterie"></select>
+          </div>
+
+          <!-- Domov -->
+          <div class="pole hledani-adresy">
+            <label for="domov">Domov</label>
+            <div class="radek-hledani">
+              <div class="vstup-s-ikonou">
+                <input type="search" id="domov" name="domov" placeholder="Např. Vinohradská 12, Praha" autocomplete="off">
+                <button type="button" class="tlacitko-poloha js-moje-poloha" data-cil="domov" title="Použít moji polohu" aria-label="Použít moji polohu jako domov">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+              </div>
+              <button type="button" class="tlacitko js-hledat" data-cil="domov" aria-label="Hledat adresu domova">Hledat</button>
+            </div>
+            <ul class="vysledky-hledani" id="vysledky-domov" hidden></ul>
+          </div>
+
+          <!-- Přidání mezizastávky (např. škola); zastávky doplní JavaScript se stejnou strukturou pole jako Domov a Práce, včetně tlačítka Moje poloha -->
+          <div class="mezizastavky" id="mezizastavky"></div>
+          <div class="pridat-zastavku">
+            <button type="button" class="tlacitko-plus" id="pridat-zastavku" title="Přidat zastávku cestou (např. školu)" aria-label="Přidat zastávku mezi domovem a prací"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+
+          <!-- Práce -->
+          <div class="pole hledani-adresy">
+            <label for="prace">Práce</label>
+            <div class="radek-hledani">
+              <div class="vstup-s-ikonou">
+                <input type="search" id="prace" name="prace" placeholder="Např. Karlovo nám. 1, Brno" autocomplete="off">
+                <button type="button" class="tlacitko-poloha js-moje-poloha" data-cil="prace" title="Použít moji polohu" aria-label="Použít moji polohu jako práci">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+              </div>
+              <button type="button" class="tlacitko js-hledat" data-cil="prace" aria-label="Hledat adresu práce">Hledat</button>
+            </div>
+            <ul class="vysledky-hledani" id="vysledky-prace" hidden></ul>
+          </div>
+        </div>
+
+        <!-- Posuvná střední část: filtry, nebo uložené scénáře -->
+        <div class="panel-posuvne">
+          <div class="pohled" id="pohled-filtry">
+            <p class="napoveda">Adresu potvrďte Enterem nebo tlačítkem Hledat a vyberte ze seznamu. Místo můžete vybrat i kliknutím do mapy.</p>
+
+            <div class="dvojice">
+              <div class="pole">
+                <label for="dny">Dny v práci za týden</label>
+                <input type="number" id="dny" name="dny" min="1" max="7" step="1" value="5" required>
+              </div>
+              <div class="pole">
+                <label for="vikend">Km navíc o víkendu</label>
+                <input type="number" id="vikend" name="vikend" min="0" max="2000" step="1" value="60">
+              </div>
+            </div>
+
+            <fieldset class="pole prepinac">
+              <legend>Roční období</legend>
+              <label><input type="radio" name="obdobi" value="jaro" checked> Jaro</label>
+              <label><input type="radio" name="obdobi" value="leto"> Léto</label>
+              <label><input type="radio" name="obdobi" value="podzim"> Podzim</label>
+              <label><input type="radio" name="obdobi" value="zima"> Zima</label>
+            </fieldset>
+
+            <fieldset class="pole prepinac">
+              <legend>Kde nabíjím</legend>
+              <label><input type="radio" name="kde" value="doma" checked> Doma</label>
+              <label><input type="radio" name="kde" value="prace"> V práci</label>
+            </fieldset>
+
+            <fieldset class="pole prepinac">
+              <legend>Zdroj nabíjení</legend>
+              <label><input type="radio" name="zdroj" value="wallbox" checked> Wallbox 11 kW</label>
+              <label><input type="radio" name="zdroj" value="zasuvka"> Zásuvka 2,3 kW</label>
+            </fieldset>
+
+            <details class="ceny">
+              <summary>Ceny a srovnávací auto</summary>
+              <div class="dvojice">
+                <div class="pole">
+                  <label for="cena-doma">Elektřina doma (Kč/kWh)</label>
+                  <input type="number" id="cena-doma" name="cenaDoma" min="0" step="0.1" value="6">
+                </div>
+                <div class="pole">
+                  <label for="cena-prace">Elektřina v práci (Kč/kWh)</label>
+                  <input type="number" id="cena-prace" name="cenaPrace" min="0" step="0.1" value="0">
+                </div>
+                <div class="pole">
+                  <label for="cena-benzin">Benzin (Kč/l)</label>
+                  <input type="number" id="cena-benzin" name="cenaBenzin" min="0" step="0.1" value="36">
+                </div>
+                <div class="pole">
+                  <label for="spotreba-benzin">Benzinové auto (l/100 km)</label>
+                  <input type="number" id="spotreba-benzin" name="spotrebaBenzin" min="0" step="0.1" value="6.5">
+                </div>
+              </div>
+            </details>
+
+            <div class="radek-ulozeni">
+              <label class="skryte" for="nazev-scenare">Název scénáře</label>
+              <input type="text" id="nazev-scenare" name="nazevScenare" placeholder="Název scénáře" maxlength="60">
+              <button type="button" class="tlacitko" id="ulozit-scenar">Uložit</button>
+            </div>
+          </div>
+
+          <!-- Uložené scénáře (přepíná tlačítko Uloženo) -->
+          <section class="pohled" id="pohled-scenare" aria-labelledby="nadpis-scenare" hidden>
+            <h2 id="nadpis-scenare">Uložené scénáře</h2>
+            <p class="prazdne" id="scenare-prazdne">Zatím nemáte uložený žádný scénář.</p>
+            <ul class="seznam-scenaru" id="seznam-scenaru"></ul>
+            <div class="srovnani-scenaru" id="srovnani-scenaru" hidden>
+              <table>
+                <caption>Srovnání scénářů</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Scénář</th>
+                    <th scope="col">Km/týden</th>
+                    <th scope="col">Nabíjení/týden</th>
+                    <th scope="col">Kč/měsíc</th>
+                  </tr>
+                </thead>
+                <tbody id="srovnani-telo"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Pevná spodní lišta karty -->
+        <div class="panel-dole">
+          <button type="button" class="tlacitko-lista" id="tlacitko-ulozeno" aria-pressed="false" aria-controls="pohled-scenare">
+            Uloženo <span class="badge" id="pocet-scenaru">0</span>
+          </button>
+          <button type="button" class="tlacitko-lista" id="tlacitko-grafy" aria-pressed="true" aria-controls="karta-vysledky" disabled>
+            Grafy
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- SPODNÍ KARTA: výsledky (zobrazí se až po zadání údajů, skrývá se tlačítkem Grafy) -->
+    <section class="karta karta-vysledky" id="karta-vysledky" aria-labelledby="nadpis-vysledky" aria-live="polite" hidden>
+      <h2 id="nadpis-vysledky" class="skryte">Výsledky</h2>
+      <div class="dlazdice">
+        <div class="dlazdice-polozka">
+          <span class="hodnota" id="v-km">–</span>
+          <span class="popis">km za týden</span>
+        </div>
+        <div class="dlazdice-polozka">
+          <span class="hodnota" id="v-nabijeni">–</span>
+          <span class="popis">nabíjení za týden</span>
+        </div>
+        <div class="dlazdice-polozka">
+          <span class="hodnota" id="v-doba">–</span>
+          <span class="popis">jedno nabíjení</span>
+        </div>
+        <div class="dlazdice-polozka">
+          <span class="hodnota" id="v-mesic">–</span>
+          <span class="popis">za měsíc</span>
+        </div>
+        <div class="dlazdice-polozka">
+          <span class="hodnota" id="v-uspora">–</span>
+          <span class="popis">roční úspora proti benzinu</span>
+        </div>
+      </div>
+
+      <div class="grafy">
+        <figure class="graf">
+          <figcaption>Stav baterie během týdne</figcaption>
+          <div class="graf-plocha"><canvas id="graf-baterie" aria-label="Graf stavu baterie během týdne" role="img"></canvas></div>
+        </figure>
+        <figure class="graf">
+          <figcaption>Roční náklady: elektromobil vs. benzin</figcaption>
+          <div class="graf-plocha"><canvas id="graf-naklady" aria-label="Graf ročních nákladů" role="img"></canvas></div>
+        </figure>
+      </div>
+
+      <p class="poznamka">Výpočet je orientační: spodní hodnota spotřeby WLTP × koeficient reálného provozu × koeficient ročního období.</p>
+    </section>
+
+    <!-- Hlášky pro uživatele (chyby, načítání) -->
+    <div class="hlaska" id="hlaska" role="status" hidden></div>
+    <div class="nacitani" id="nacitani" hidden><span class="spinner" aria-hidden="true"></span> Načítám…</div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="logo" href="./">
+      <svg class="logo-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#15803d"/><path d="M13.5 3 6 13.5h5L9.5 21 18 10h-5.2z" fill="#ffffff"/></svg>
+      <span>Elektromobilem <strong>do práce</strong></span>
+    </a>
+    <p>Semestrální práce 4IZ268 · Data o autech z ceníků výrobců (prosinec 2026) · Mapa © přispěvatelé <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Trasy <a href="https://project-osrm.org/">OSRM</a></p>
+  </footer>
+
+  <!-- Knihovny -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+
+  <!-- Skripty -->
+  <script src="js/api.js"></script>
+  <script src="js/vypocet.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/grafy.js"></script>
+  <script src="js/stav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

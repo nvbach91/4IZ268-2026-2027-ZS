@@ -1,0 +1,899 @@
+/* Elektromobilem do práce – styly
+   Barevná paleta navazuje na první semestrální práci „Elektro poprvé“. */
+
+:root {
+  --pozadi: #f6f8f7;
+  --povrch: #ffffff;
+  --povrch-2: #eef3f0;
+  --okraj: #d5dfd9;
+  --text: #14201a;
+  --text-tlumeny: #4d5f55;
+  --zelena: #15803d;
+  --zelena-tmava: #0f5f2d;
+  --sekundarni: #e7f5ec;
+  --chyba: #b42318;
+  --chyba-pozadi: #fdecea;
+  --zaobleni: 0.75rem;
+  --stin: 0 1px 2px rgb(20 32 26 / 6%), 0 4px 16px rgb(20 32 26 / 6%);
+  --stin-karty: 0 2px 6px rgb(20 32 26 / 10%), 0 12px 32px rgb(20 32 26 / 12%);
+  --odsazeni: 1rem;
+  --sirka-panelu: clamp(19rem, 26vw, 24rem);
+}
+
+/* Základ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--zelena-tmava);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skryte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--zelena);
+  outline-offset: 2px;
+}
+
+/* Rozvržení: aplikace vždy přes celou obrazovku, posouvají se jen jednotlivé karty */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100dvh;
+}
+
+.aplikace {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mapa {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--povrch-2);
+}
+
+/* Dočasný popisek místo mapy (ve volné ploše vpravo od karty se zadáním) */
+
+.mapa-zastupce {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--odsazeni) * 2 + var(--sirka-panelu));
+  right: var(--odsazeni);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  border: 2px dashed var(--okraj);
+  border-radius: 1rem;
+  margin: var(--odsazeni) 0;
+  color: var(--text-tlumeny);
+  text-align: center;
+  pointer-events: none;
+}
+
+.mapa-zastupce strong {
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.mapa-zastupce span {
+  max-width: 28rem;
+}
+
+/* Plovoucí karty nad mapou (Leaflet používá z-index do 400, ovládací prvky 800) */
+
+.karta {
+  position: absolute;
+  z-index: 500;
+  background: var(--povrch);
+  border: 1px solid var(--okraj);
+  border-radius: 1rem;
+  box-shadow: var(--stin-karty);
+}
+
+/* Levá karta se zadáním: pevná horní část, posuvný střed, pevná spodní lišta */
+
+.panel-zadani {
+  top: var(--odsazeni);
+  left: var(--odsazeni);
+  bottom: var(--odsazeni);
+  width: var(--sirka-panelu);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.formular {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.panel-pevne {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--okraj);
+}
+
+.panel-posuvne {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+
+.pohled {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel-dole {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-top: 1px solid var(--okraj);
+}
+
+.tlacitko-lista {
+  flex: 1;
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tlacitko-lista:hover {
+  background: var(--povrch-2);
+}
+
+.tlacitko-lista[aria-pressed="true"] {
+  background: var(--sekundarni);
+  color: var(--zelena-tmava);
+}
+
+.tlacitko-lista:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 1.4rem;
+  margin-left: 0.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--zelena);
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Spodní karta s výsledky vpravo od zadání */
+
+.karta-vysledky {
+  left: calc(var(--odsazeni) * 2 + var(--sirka-panelu));
+  right: var(--odsazeni);
+  bottom: var(--odsazeni);
+  max-height: 45%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.25rem;
+}
+
+/* Informace o trase vpravo nahoře */
+
+.info-trasa {
+  position: absolute;
+  top: var(--odsazeni);
+  right: var(--odsazeni);
+  z-index: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--povrch);
+  box-shadow: var(--stin-karty);
+  font-size: 0.9rem;
+}
+
+/* Ovládání zoomu v Leafletu posunuté vedle levé karty */
+
+.leaflet-top.leaflet-left {
+  left: calc(var(--odsazeni) + var(--sirka-panelu));
+}
+
+/* Formulář */
+
+.formular {
+  display: grid;
+  gap: 1rem;
+}
+
+.pole {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  min-width: 0;
+}
+
+fieldset.pole {
+  border: 0;
+  padding: 0;
+}
+
+label,
+legend {
+  font-size: 0.9rem;
+  color: var(--text-tlumeny);
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--okraj);
+  border-radius: 0.5rem;
+  background: var(--povrch);
+  color: var(--text);
+  font: inherit;
+}
+
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%234d5f55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--zelena);
+}
+
+input:user-invalid {
+  border-color: var(--chyba);
+  background: var(--chyba-pozadi);
+}
+
+.dvojice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.napoveda {
+  margin: -0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-tlumeny);
+}
+
+/* Tlačítka */
+
+.tlacitko {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--zelena);
+  border-radius: 0.5rem;
+  background: var(--zelena);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tlacitko:hover {
+  background: var(--zelena-tmava);
+}
+
+.tlacitko:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.tlacitko-vedlejsi {
+  background: var(--povrch);
+  color: var(--zelena-tmava);
+}
+
+.tlacitko-vedlejsi:hover {
+  background: var(--sekundarni);
+}
+
+/* Tlačítko Moje poloha uvnitř pole pro adresu */
+
+.vstup-s-ikonou {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.vstup-s-ikonou input {
+  padding-right: 2.5rem;
+}
+
+.tlacitko-poloha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.3rem;
+  margin: auto 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--text-tlumeny);
+  cursor: pointer;
+}
+
+.tlacitko-poloha svg,
+.tlacitko-plus svg {
+  display: block;
+}
+
+.tlacitko-poloha:hover {
+  background: var(--sekundarni);
+  color: var(--zelena-tmava);
+}
+
+/* Skryje výchozí křížek prohlížeče v poli typu search, aby nekolidoval s ikonou */
+.vstup-s-ikonou input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Karta vybraného auta (kompaktní, je v pevné části) */
+
+.karta-auta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--povrch-2);
+}
+
+.karta-auta img {
+  width: 5.5rem;
+  border-radius: 0.4rem;
+}
+
+.karta-text {
+  display: grid;
+  min-width: 0;
+}
+
+.karta-parametry {
+  font-size: 0.8rem;
+  color: var(--text-tlumeny);
+}
+
+/* Malé tlačítko + mezi domovem a prací pro přidání mezizastávky */
+
+.pridat-zastavku {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 1.75rem;
+  margin: -0.25rem 0 -0.6rem; /* vyrovnává mezeru nad popiskem „Práce“, plus je opticky uprostřed */
+}
+
+.mezizastavky:empty {
+  display: none;
+}
+
+.tlacitko-plus {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--okraj);
+  border-radius: 50%;
+  background: var(--povrch);
+  color: var(--zelena-tmava);
+  cursor: pointer;
+}
+
+.tlacitko-plus:hover {
+  border-color: var(--zelena);
+  background: var(--sekundarni);
+}
+
+/* Hledání adresy; nalezené adresy se rozbalí jako seznam přes obsah pod polem */
+
+.hledani-adresy {
+  position: relative;
+}
+
+.radek-hledani {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.radek-hledani .tlacitko {
+  padding: 0.45rem 0.75rem;
+}
+
+.vysledky-hledani {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  max-height: 16rem;
+  overflow-y: auto;
+  border: 1px solid var(--okraj);
+  border-radius: 0.5rem;
+  background: var(--povrch);
+  box-shadow: var(--stin-karty);
+}
+
+.vysledky-hledani button {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vysledky-hledani button:hover,
+.vysledky-hledani button:focus-visible {
+  background: var(--sekundarni);
+}
+
+/* Přepínače (roční období, místo a zdroj nabíjení) jako segmentovaná tlačítka */
+
+.prepinac {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.prepinac legend {
+  width: 100%;
+}
+
+.prepinac label {
+  flex: 1;
+  position: relative;
+  padding: 0.5rem 0.4rem;
+  white-space: nowrap;
+  border: 1px solid var(--okraj);
+  border-radius: 0.5rem;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+}
+
+.prepinac input {
+  position: absolute;
+  opacity: 0;
+}
+
+.prepinac label:has(input:checked) {
+  border-color: var(--zelena);
+  background: var(--sekundarni);
+  color: var(--zelena-tmava);
+  font-weight: 600;
+}
+
+.prepinac label:has(input:focus-visible) {
+  outline: 3px solid var(--zelena);
+  outline-offset: 2px;
+}
+
+/* Ceny */
+
+.ceny {
+  border: 1px solid var(--okraj);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--povrch-2);
+}
+
+.ceny summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ceny[open] summary {
+  margin-bottom: 0.8rem;
+}
+
+/* Uložení a seznam scénářů */
+
+.radek-ulozeni {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#pohled-scenare h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.seznam-scenaru {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.seznam-scenaru li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--okraj);
+  border-radius: 0.5rem;
+}
+
+.seznam-scenaru .nazev {
+  flex: 1;
+}
+
+.srovnani-scenaru {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--okraj);
+  text-align: left;
+}
+
+/* Výsledky */
+
+.prazdne {
+  color: var(--text-tlumeny);
+}
+
+.dlazdice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.dlazdice-polozka {
+  display: grid;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  background: var(--povrch-2);
+}
+
+.dlazdice-polozka .hodnota {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--zelena-tmava);
+}
+
+.dlazdice-polozka .popis {
+  font-size: 0.8rem;
+  color: var(--text-tlumeny);
+}
+
+.grafy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.graf {
+  margin: 0;
+  min-width: 0;
+}
+
+.graf figcaption {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Chart.js potřebuje kontejner s pevnou výškou */
+.graf-plocha {
+  position: relative;
+  height: 11rem;
+}
+
+.poznamka {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-tlumeny);
+}
+
+/* Hlášky a indikátor načítání */
+
+.hlaska {
+  position: fixed;
+  left: 50%;
+  bottom: 4rem;
+  z-index: 1000;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--text);
+  color: #fff;
+  box-shadow: var(--stin);
+}
+
+.hlaska.chyba {
+  background: var(--chyba);
+}
+
+.nacitani {
+  position: fixed;
+  top: var(--odsazeni);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--povrch);
+  box-shadow: var(--stin);
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--okraj);
+  border-top-color: var(--zelena);
+  border-radius: 50%;
+  animation: tocit 0.8s linear infinite;
+}
+
+@keyframes tocit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Patička s logem */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.5rem var(--odsazeni);
+  border-top: 1px solid var(--okraj);
+  background: var(--povrch);
+  font-size: 0.8rem;
+  color: var(--text-tlumeny);
+}
+
+.site-footer p {
+  margin: 0;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.logo strong {
+  color: var(--zelena);
+}
+
+/* Nízké okno: celé zadání se posouvá najednou, aby se vešlo */
+
+@media (max-height: 42rem) and (min-width: 48.01rem) {
+  .formular {
+    overflow-y: auto;
+  }
+
+  .panel-posuvne {
+    flex: none;
+    overflow: visible;
+  }
+
+  .panel-dole {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    background: var(--povrch);
+  }
+}
+
+/* Užší obrazovka: grafy pod sebou */
+
+@media (max-width: 75rem) {
+  .grafy {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobil: zadání jako spodní karta, výsledky nahoře přes mapu */
+
+@media (max-width: 48rem) {
+  :root {
+    --odsazeni: 0.5rem;
+  }
+
+  .panel-zadani {
+    top: auto;
+    right: var(--odsazeni);
+    width: auto;
+    height: 58%;
+  }
+
+  /* na mobilu se posouvá celé zadání, spodní lišta zůstává přilepená */
+  .formular {
+    overflow-y: auto;
+  }
+
+  .panel-posuvne {
+    flex: none;
+    overflow: visible;
+  }
+
+  .panel-dole {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    background: var(--povrch);
+  }
+
+  .dlazdice {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+  }
+
+  .dlazdice-polozka {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .dlazdice-polozka .hodnota {
+    font-size: 1.05rem;
+  }
+
+  .karta-vysledky {
+    top: var(--odsazeni);
+    left: var(--odsazeni);
+    bottom: auto;
+    max-height: calc(42% - 3 * var(--odsazeni));
+    padding: 0.75rem;
+  }
+
+  .leaflet-top.leaflet-left {
+    left: 0;
+  }
+
+  .mapa-zastupce {
+    left: var(--odsazeni);
+    bottom: calc(58% + var(--odsazeni));
+    padding: 1rem;
+  }
+
+  .mapa-zastupce span {
+    font-size: 0.85rem;
+  }
+
+  .info-trasa {
+    top: auto;
+    bottom: calc(58% + 2 * var(--odsazeni));
+  }
+
+  .site-footer p {
+    display: none;
+  }
+
+  .hlaska {
+    bottom: calc(58% + 2rem);
+  }
+}
+
+@media (max-width: 30rem) {
+  .dvojice {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}
