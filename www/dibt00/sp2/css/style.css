@@ -1,0 +1,372 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #17243b;
+  background: #f3f6fb;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a, p, h2, h3 {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #dce2ec;
+  box-shadow: 0 1px 3px rgba(23, 36, 59, .06);
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: #17243b;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-pills .nav-link {
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+  font-weight: 500;
+}
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.collections-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr) minmax(0, 1.25fr);
+  gap: 1.5rem;
+}
+
+.panel, .side-panel {
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(23, 36, 59, .06);
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+.side-panel, .collection-sidebar {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+.collection-header, .question-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.collection-header h2, .question-header h2, .question-header p {
+  margin: 0;
+}
+
+.collection-actions, .inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.inline-form label {
+  width: 100%;
+  margin: 0;
+}
+
+.inline-form input {
+  flex: 1 1 12rem;
+}
+
+.search-form {
+  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(5rem, 1fr)) auto;
+  gap: .75rem;
+  align-items: end;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.photo-grid > p {
+  grid-column: 1 / -1;
+}
+
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #dce2ec;
+  border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(23, 36, 59, .06);
+  overflow: hidden;
+  min-width: 0;
+  transition: box-shadow .15s, transform .15s;
+}
+
+.photo-card:hover {
+  box-shadow: 0 .5rem 1.25rem rgba(23, 36, 59, .12);
+  transform: translateY(-2px);
+}
+
+.photo-card-body {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: .5rem;
+  padding: .9rem;
+}
+
+.photo-card-body h3, .photo-note {
+  width: 100%;
+  margin: 0;
+}
+
+.photo-card-body h3 {
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.photo-note {
+  color: #526078;
+  font-size: .875rem;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.photo-card img, .photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e7ecf4;
+}
+
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #4a5870;
+  text-align: center;
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 23rem;
+  object-fit: contain;
+  background: #e7ecf4;
+  border-radius: .5rem;
+  margin-bottom: 1rem;
+}
+
+.description {
+  white-space: pre-wrap;
+  max-height: 25rem;
+  overflow-y: auto;
+}
+
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.loading-message {
+  padding: 1rem 0;
+}
+
+.quiz-setup {
+  display: flex;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+
+.quiz-setup > div {
+  min-width: 15rem;
+}
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.question-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.quiz-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #e7ecf4;
+  border-radius: .5rem;
+}
+
+.answer-list {
+  display: grid;
+  gap: .5rem;
+}
+
+.answer-list .btn {
+  text-align: left;
+}
+
+.answer-list .btn-success:disabled, .answer-list .btn-danger:disabled {
+  opacity: 1;
+}
+
+.question-info {
+  border-top: 1px solid #dce2ec;
+  padding-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.question-info .description {
+  max-height: 12rem;
+}
+
+#question-note {
+  font-style: italic;
+}
+
+.result-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem 1rem;
+}
+
+.result-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  background: #fff;
+  border-top: 1px solid #dce2ec;
+  padding-block: 1.25rem;
+  font-size: .875rem;
+  color: #526078;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+}
+
+.footer-content p {
+  margin: 0;
+}
+
+.footer-content p:last-child {
+  max-width: 40rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1766d1;
+  outline-offset: 3px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+@media (max-width: 991px) {
+  .gallery-layout, .collections-layout, .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel, .collection-sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .query-field {
+    grid-column: 1 / -1;
+  }
+
+  .search-form button {
+    grid-column: 1 / -1;
+  }
+
+  .question-layout {
+    grid-template-columns: 1fr;
+  }
+}
