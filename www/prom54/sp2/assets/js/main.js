@@ -1,44 +1,51 @@
 $(document).ready(() => {
 
-    // Kliknutí na tlačítko "My favorites"
-    $('#my-favorites').on('click', () => {
-        $('#page-intro').addClass('hidden');
-        $('#recipe').addClass('hidden');
-        $('#favorite-recipes').removeClass('hidden');
+    // 1. Výběr a uložení DOM elementů do proměnných (Caching)
+    const $pageIntro = $('#page-intro');
+    const $favoriteRecipes = $('#favorite-recipes');
+    const $recipe = $('#recipe');
+
+    const $myFavoritesBtn = $('#my-favorites');
+    const $searchForm = $('#search-form');
+    const $searchInput = $('#search-input');
+    const $searchResults = $('#search-results');
+
+    // 2. Přepínání na oblíbené recepty
+    $myFavoritesBtn.on('click', () => {
+        $pageIntro.addClass('hidden');
+        $recipe.addClass('hidden');
+        $favoriteRecipes.removeClass('hidden');
     });
 
-    // Odeslání vyhledávacího formuláře
-    $('#search-form').on('submit', (event) => {
-        event.preventDefault(); // Zamezí znovunačtení celé stránky!
+    // 3. Odeslání formuláře
+    $searchForm.on('submit', (event) => {
+        event.preventDefault(); //zamezí znovunačítání stránky
 
-        const query = $('#search-input').val(); // Načte text z inputu
+        const query = $searchInput.val();
         const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`;
-        
-        // Zobrazení načítacího spinneru (požadavek ze zadání)
-        $('#search-results').html('<p>Loading recipes...</p>');
+
+        // Zobrazení spinneru
+        $searchResults.html('<p>Loading recipes...</p>');
 
         // Volání AJAX přes jQuery
         $.getJSON(url, (data) => {
-    // Vyprázdníme načítací zprávu
-    $('#search-results').empty();
+            $searchResults.empty();
 
-    // Pokud API nic nenašlo (meals je null)
-    if (!data.meals) {
-        $('#search-results').html('<p>No recipes found. Try another word!</p>');
-        return;
-    }
+            if (!data.meals) {
+                $searchResults.html('<p>No recipes found. Try another word!</p>');
+                return;
+            }
 
-    // Procházíme pole receptů a skládáme HTML pro každou kartu
-    data.meals.forEach((meal) => {
-        const cardHtml = `
-            <div class="recipe-card" data-id="${meal.idMeal}">
-                <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
-                <h3>${meal.strMeal}</h3>
-            </div>
-        `;
-        $('#search-results').append(cardHtml);
-    });
-});
+            data.meals.forEach((meal) => {
+                const cardHtml = `
+                    <div class="recipe-card" data-id="${meal.idMeal}">
+                        <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+                        <h3>${meal.strMeal}</h3>
+                    </div>
+                `;
+                $searchResults.append(cardHtml);
+            });
+        });
     });
 
 });
