@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+
+}
+
+#app {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 10px;
+}
+
+hr {
+    border-style: solid;
+    border-color: #eee;
+}
+
+#search-form {
+    background-color: gainsboro;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+}
+
+input {
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    width: 80%;
+    border-radius: 3px;
+
+}
+
+button {
+    background-color: rgb(207, 2, 2);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 10px;
+
+    font-weight: bold;
+    cursor: pointer;
+    width: 80%;
+
+}
+
+#error-message {
+    color: red;
+    font-weight: bold;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+/* --- Karta Profilu --- */
+.user-card {
+    border: 1px solid #ccc;
+    margin-bottom: 30px;
+}
+
+.user-card-header {
+    background-color: cadetblue;
+    color: white;
+    font-weight: bold;
+    text-align: left;
+    padding: 10px 15px;
+    text-transform: uppercase;
+}
+
+.user-card-body {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.user-avatar-container {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px;
+}
+
+.user-avatar-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.user-info-table {
+    flex: 1;
+    min-width: 250px;
+    border-collapse: collapse;
+    margin: 10px;
+}
+
+.user-info-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.user-info-table td:first-child {
+    background-color: #efefef;
+    font-weight: bold;
+    color: #555;
+    width: 30%;
+}
+
+.user-card-footer {
+    padding: 10px;
+}
+
+/* --- Repozitáře --- */
+#repositories {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#repositories li {
+    background-color: #efefef;
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#repositories li a {
+    color: #0066cc;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+#repositories li a:hover {
+    text-decoration: underline;
+}
+
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg)
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loader {
+    border: 5px solid cadetblue;
+    border-top: 5px solid #ccc;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    background-color: cadetblue;
+    padding: 20px 0;
+}
