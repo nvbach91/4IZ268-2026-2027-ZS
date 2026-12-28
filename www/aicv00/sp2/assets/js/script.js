@@ -4,6 +4,32 @@ const QuizApp = (() => {
   let questions = [];
   let currentIndex = 0;
 
+  // DOM proměnné
+  let $setupView;
+  let $quizView;
+  let $resultView;
+  let $quizForm;
+  let $amount;
+  let $stats;
+  let $loader;
+  let $questionBox;
+  let $nextBtn;
+  let $restartBtn;
+
+  // výběr elementů
+  function cacheElements() {
+    $setupView = $("#setup-view");
+    $quizView = $("#quiz-view");
+    $resultView = $("#result-view");
+    $quizForm = $("#quiz-form");
+    $amount = $("#amount");
+    $stats = $("#stats");
+    $loader = $("#loader");
+    $questionBox = $("#question-box");
+    $nextBtn = $("#next-btn");
+    $restartBtn = $("#restart-btn");
+  }
+
   // načtení dat
   function loadState() {
     const raw = localStorage.getItem(storageKey);
@@ -25,39 +51,39 @@ const QuizApp = (() => {
   // výpis statistik
   function renderStats() {
     const state = loadState();
-    $("#stats").text(`Saved games: ${state.history.length}`);
+    $stats.text(`Saved games: ${state.history.length}`);
   }
 
   // aktuální otázka
   function renderQuestion() {
     const item = questions[currentIndex];
     if (!item) {
-      $("#question-box").text("No questions");
+      $questionBox.text("No questions");
       return;
     }
-    $("#question-box").text(`${currentIndex + 1} / ${questions.length}: ${decodeHtml(item.question)}`);
+    $questionBox.text(`${currentIndex + 1} / ${questions.length}: ${decodeHtml(item.question)}`);
   }
 
   // AJAX dotaz + loader
   function fetchQuestions(amount) {
-    $("#loader").prop("hidden", false);
+    $loader.prop("hidden", false);
     return $.ajax({
       url: "https://opentdb.com/api.php",
       method: "GET",
       data: { amount, type: "multiple" },
       dataType: "json"
     }).always(() => {
-      $("#loader").prop("hidden", true);
+      $loader.prop("hidden", true);
     });
   }
 
   // události + navigace
   function bindEvents() {
-    $("#quiz-form").on("submit", (event) => {
+    $quizForm.on("submit", (event) => {
       event.preventDefault();
-      const amount = Number($("#amount").val());
-      $("#setup-view").prop("hidden", true);
-      $("#quiz-view").prop("hidden", false);
+      const amount = Number($amount.val());
+      $setupView.prop("hidden", true);
+      $quizView.prop("hidden", false);
       history.pushState({ view: "quiz" }, "", "#quiz");
       fetchQuestions(amount).done((data) => {
         questions = data.results || [];
@@ -66,36 +92,38 @@ const QuizApp = (() => {
       });
     });
 
-    $("#next-btn").on("click", () => {
+    $nextBtn.on("click", () => {
       currentIndex += 1;
       if (currentIndex < questions.length) {
         renderQuestion();
         return;
       }
-      $("#quiz-view").prop("hidden", true);
-      $("#result-view").prop("hidden", false);
+      $quizView.prop("hidden", true);
+      $resultView.prop("hidden", false);
       history.pushState({ view: "result" }, "", "#result");
       const state = loadState();
       state.history.push({ date: Date.now() });
       saveState(state);
     });
 
-    $("#restart-btn").on("click", () => {
-      $("#result-view").prop("hidden", true);
-      $("#setup-view").prop("hidden", false);
+    $restartBtn.on("click", () => {
+      $resultView.prop("hidden", true);
+      $setupView.prop("hidden", false);
       history.pushState({ view: "setup" }, "", "#setup");
       renderStats();
     });
 
     window.addEventListener("popstate", () => {
-      $("#result-view, #quiz-view").prop("hidden", true);
-      $("#setup-view").prop("hidden", false);
+      $resultView.prop("hidden", true);
+      $quizView.prop("hidden", true);
+      $setupView.prop("hidden", false);
       renderStats();
     });
   }
 
   // start
   function init() {
+    cacheElements();
     renderStats();
     bindEvents();
   }
