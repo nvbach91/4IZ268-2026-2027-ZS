@@ -7,10 +7,16 @@ const App = {
     quiz: "Kvíz",
   },
   viewRequest: null,
-  validation: {
-    NumOfItemsRequiredForAQuiz: 4,
-    CollectionNameMaxLen: 80,
-  }
+  config: {
+    baseApiUrl: "https://images-api.nasa.gov",
+    pageSize: 12,
+    maxSearchResults: 10000,
+    numOfItemsRequiredForAQuiz: 4,
+    numOfQuestionsInAQuiz: 10,
+    collectionNameMaxLen: 80,
+    imageTitleMaxLen: 150,
+    imageNoteMaxLen: 1000,
+  },
 };
 
 App.showMessage = (element, message, isError = false) => {
@@ -19,27 +25,25 @@ App.showMessage = (element, message, isError = false) => {
   element.toggleClass("text-secondary", !isError);
 };
 
-App.showStorageWarning = (message = "") => App.storageWarning.text(message).prop("hidden", !message);
+App.getImageTitle = (image) => image.customTitle || image.title;
 
-App.readCollections = () => {
-  const result = App.storage.read();
-  App.showStorageWarning(result.message);
+App.formatDate = (value) => {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Neuvedeno";
 
-  return result.collections;
+  return date.toLocaleDateString("cs-CZ", { timeZone: "UTC" });
 };
 
-App.createImagePlaceholder = () =>
-  $(`<div class="photo-placeholder" role="img">`)
-    .attr("aria-label", "Náhled fotografie není dostupný")
-    .text("Náhled není dostupný");
+App.formatSource = (image) => `Zdroj: NASA${image.credit ? ` / ${image.credit}` : ""} | ID: ${image.id}`;
+
+App.createImagePlaceholder = () => $(`<div class="photo-placeholder">`).text("Náhled není dostupný");
 
 App.createImage = (image, className = "") => {
-  const source = App.getImageUrl(image.thumbnail);
-  if (!source) return App.createImagePlaceholder();
+  if (!image.thumbnail) return App.createImagePlaceholder();
 
   const element = $("<img>").attr({
-    src: source,
-    alt: image.title || "Fotografie NASA bez názvu",
+    src: image.thumbnail,
+    alt: App.getImageTitle(image) || "Fotografie NASA bez názvu",
     loading: "lazy",
   });
   element.addClass(className);
@@ -52,7 +56,7 @@ App.createPhotoCard = (image, buttonLabel, onClick) => {
   const body = $(`<div class="photo-card-body">`);
   const button = $(`<button class="btn btn-sm btn-outline-primary" type="button">`);
   button.text(buttonLabel).on("click", onClick);
-  body.append($("<h3>").text(image.title || "Bez názvu"), button);
+  body.append($("<h3>").text(App.getImageTitle(image) || "Bez názvu"), button);
   return card.append(App.createImage(image), body);
 };
 
@@ -69,48 +73,26 @@ App.renderCollectionOptions = (select, collections) => {
 App.updateUrl = (params, replace = false) => {
   const search = new URLSearchParams(params);
   const url = `${location.pathname}?${search}`;
-  if (replace) {
-    history.replaceState(null, "", url);
-  } else {
-    history.pushState(null, "", url);
-  }
+  if (replace) history.replaceState(null, "", url);
+  else history.pushState(null, "", url);
 };
 
 App.updateNavigation = (viewName) => {
-  App.navigationLinks.each((index, element) => {
-    const link = $(element);
-    const active = link.attr("data-route") === viewName;
-    link.toggleClass("active", active);
-    if (active) {
-      link.attr("aria-current", "page");
-    } else {
-      link.removeAttr("aria-current");
-    }
-  });
+  App.navigationLinks.removeClass("active").removeAttr("aria-current");
+  App.navigationLinks.filter(`[data-route="${viewName}"]`).addClass("active").attr("aria-current", "page");
   document.title = `SpaceGallery | ${App.viewTitles[viewName]}`;
 };
 
-App.cancelRequests = () => {
-  const viewRequest = App.viewRequest;
-  const searchRequest = App.explore.request;
-  App.viewRequest = null;
-  App.explore.request = null;
-  App.explore.loading = false;
-  if (viewRequest) viewRequest.abort();
-  if (searchRequest) searchRequest.abort();
-};
-
 App.showViewError = () => {
-  const message = $(`<p class="alert alert-danger" role="alert">`);
-  message.text("Stránku se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
+  const message = $(`<p class="alert alert-danger" role="alert">`).text("Stránku se nepodařilo načíst.");
   const retryButton = $(`<button class="btn btn-outline-primary" type="button">`);
   retryButton.text("Zkusit znovu").on("click", App.loadView);
   App.view.empty().append(message, retryButton);
 };
 
 App.loadView = async () => {
-  App.cancelRequests();
   App.view.off(".view");
+  App.explore.request = null;
   const params = new URLSearchParams(location.search);
   let viewName = params.get("view") || "explore";
   if (!Object.hasOwn(App.viewTitles, viewName)) {
@@ -119,11 +101,10 @@ App.loadView = async () => {
     App.updateUrl(params, true);
   }
   App.updateNavigation(viewName);
-  const loader = $(`<p role="status">`);
-  loader.append($(`<span class="spinner-border spinner-border-sm" aria-hidden="true">`), " Načítání stránky…");
-  App.view.attr("aria-busy", "true").empty().append(loader);
+  const loader = $("<p>").append($(`<span class="spinner-border spinner-border-sm" aria-hidden="true">`), " Načítám…");
+  App.view.empty().append(loader);
 
-  const request = $.ajax({ url: `views/${viewName}.html`, dataType: "html", timeout: 10000 });
+  const request = $.ajax({ url: `views/${viewName}.html`, cache: false });
   App.viewRequest = request;
   try {
     const html = await request;
@@ -143,19 +124,13 @@ App.loadView = async () => {
     }
     App.mainContent.trigger("focus");
   } catch {
-    if (App.viewRequest !== request) return;
-    App.showViewError();
-  } finally {
-    if (App.viewRequest === request) {
-      App.viewRequest = null;
-      App.view.removeAttr("aria-busy");
-    }
+    if (App.viewRequest === request) App.showViewError();
   }
 };
 
 App.bindNavigationEvents = () => {
   $("header").on("click", "a[data-route]", (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
 
     event.preventDefault();
     const viewName = $(event.currentTarget).attr("data-route");
@@ -166,16 +141,11 @@ App.bindNavigationEvents = () => {
     App.loadView();
   });
   $(window).on("popstate", App.loadView);
-  $(window).on("storage", (event) => {
-    const key = event.originalEvent.key;
-    if (key === App.storage.key || key === null) App.loadView();
-  });
 };
 
 App.init = () => {
   App.view = $("#view");
   App.mainContent = $("#main-content");
-  App.storageWarning = $("#storage-warning");
   App.navigationLinks = $("[data-route]");
   App.bindNavigationEvents();
   App.loadView();

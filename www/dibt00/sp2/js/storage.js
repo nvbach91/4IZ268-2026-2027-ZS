@@ -5,17 +5,9 @@ App.storage.key = "spacegallery.collections.v1";
 
 App.storage.read = () => {
   try {
-    const raw = localStorage.getItem(App.storage.key);
-    const collections = raw === null ? [] : JSON.parse(raw);
-    if (!Array.isArray(collections)) throw new Error("Invalid collections");
-    return { ok: true, collections, message: "" };
+    return JSON.parse(localStorage.getItem(App.storage.key)) || [];
   } catch {
-    return {
-      ok: false,
-      storageError: true,
-      collections: [],
-      message: "Kolekce se nepodařilo načíst z úložiště.",
-    };
+    return [];
   }
 };
 
@@ -24,51 +16,72 @@ App.storage.write = (collections) => {
     localStorage.setItem(App.storage.key, JSON.stringify(collections));
     return { ok: true };
   } catch {
-    return {
-      ok: false,
-      storageError: true,
-      message: "Změna nebyla uložena. Zkontrolujte úložiště prohlížeče.",
-    };
+    return { ok: false, message: "Změnu se nepodařilo uložit." };
   }
+};
+
+App.storage.validateName = (name, collections, collectionId = "") => {
+  if (!name || name.length > App.config.collectionNameMaxLen) return `Název musí mít 1 až ${App.config.collectionNameMaxLen} znaků.`;
+
+  const duplicate = collections.some((collection) => collection.id !== collectionId && collection.name.toLocaleLowerCase("cs") === name.toLocaleLowerCase("cs"));
+  if (duplicate) return "Kolekce s tímto názvem už existuje.";
+
+  return "";
 };
 
 App.storage.create = (value) => {
   const name = value.trim();
-  if (!name || name.length > App.validation.CollectionNameMaxLen) return { ok: false, message: `Zadejte název kolekce o délce 1 až ${App.validation.CollectionNameMaxLen} znaků.` };
-
-  const stored = App.storage.read();
-  if (!stored.ok) return stored;
-
-  const collections = stored.collections;
-  const duplicate = collections.some((collection) => collection.name.toLocaleLowerCase("cs") === name.toLocaleLowerCase("cs"));
-  if (duplicate) return { ok: false, message: "Kolekce s tímto názvem již existuje." };
+  const collections = App.storage.read();
+  const error = App.storage.validateName(name, collections);
+  if (error) return { ok: false, message: error };
 
   const collection = { id: crypto.randomUUID(), name, images: [] };
   collections.push(collection);
-  const result = App.storage.write(collections);
-  return { ...result, id: collection.id };
+  return { ...App.storage.write(collections), id: collection.id };
 };
 
 App.storage.addImage = (collectionId, image) => {
-  const stored = App.storage.read();
-  if (!stored.ok) return stored;
+  const collections = App.storage.read();
+  const collection = collections.find((entry) => entry.id === collectionId);
 
-  const collection = stored.collections.find((entry) => entry.id === collectionId);
-  if (!collection) return { ok: false, message: "Nejprve vyberte existující kolekci." };
-
-  if (collection.images.some((entry) => entry.id === image.id)) return { ok: false, message: "Tato fotografie už v kolekci je." };
+  if (!collection) return { ok: false, message: "Vyberte kolekci." };
+  if (collection.images.some((entry) => entry.id === image.id)) return { ok: false, message: "Fotografie už v kolekci je." };
 
   collection.images.push(image);
-  return App.storage.write(stored.collections);
+  return App.storage.write(collections);
 };
 
 App.storage.removeImage = (collectionId, imageId) => {
-  const stored = App.storage.read();
-  if (!stored.ok) return stored;
-
-  const collection = stored.collections.find((entry) => entry.id === collectionId);
-  if (!collection) return { ok: false, message: "Kolekce již neexistuje." };
-
+  const collections = App.storage.read();
+  const collection = collections.find((entry) => entry.id === collectionId);
   collection.images = collection.images.filter((image) => image.id !== imageId);
-  return App.storage.write(stored.collections);
+  return App.storage.write(collections);
+};
+
+App.storage.rename = (collectionId, value) => {
+  const name = value.trim();
+  const collections = App.storage.read();
+  const error = App.storage.validateName(name, collections, collectionId);
+  if (error) return { ok: false, message: error };
+
+  collections.find((entry) => entry.id === collectionId).name = name;
+  return App.storage.write(collections);
+};
+
+App.storage.remove = (collectionId) => App.storage.write(App.storage.read().filter((collection) => collection.id !== collectionId));
+
+App.storage.updateImage = (collectionId, imageId, changes) => {
+  const collections = App.storage.read();
+  const collection = collections.find((entry) => entry.id === collectionId);
+  Object.assign(collection.images.find((entry) => entry.id === imageId), changes);
+  return App.storage.write(collections);
+};
+
+App.storage.saveQuizResult = (collectionId, result) => {
+  const collections = App.storage.read();
+  const collection = collections.find((entry) => entry.id === collectionId);
+  const best = collection.results?.best;
+  const isBest = !best || result.correct / result.total > best.correct / best.total;
+  collection.results = { latest: result, best: isBest ? result : best };
+  return App.storage.write(collections);
 };

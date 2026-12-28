@@ -1,23 +1,59 @@
 <section aria-labelledby="quiz-heading">
   <h1 id="quiz-heading">Kvíz</h1>
-  <p class="text-secondary">Tato první verze pouze ověřuje připravenost kolekce. Samotný kvíz bude součástí finální verze.</p>
-  <div class="quiz-setup">
+  <p class="text-secondary">Nejvýše <span id="quiz-question-count"></span> otázek, vždy čtyři možnosti.</p>
+  <div class="quiz-setup panel">
     <div>
       <label for="quiz-collection" class="form-label">Kolekce</label>
       <select id="quiz-collection" class="form-select"></select>
     </div>
-    <button class="btn btn-primary" type="button" disabled>Spustit kvíz – plánováno</button>
+    <button id="quiz-start" class="btn btn-primary" type="button" disabled>Spustit kvíz</button>
   </div>
-  <p id="quiz-eligibility" class="my-3" role="status" aria-live="polite"></p>
+  <p id="quiz-eligibility" class="my-3" role="status"></p>
   <div class="quiz-layout">
     <section class="panel" aria-labelledby="question-heading">
-      <h2 id="question-heading">Otázka</h2>
-      <p>Zde se zobrazí fotografie a čtyři různé možnosti odpovědi. Zatím není spuštěn žádný kvíz.</p>
+      <div class="question-header">
+        <h2 id="question-heading">Otázka</h2>
+        <p id="quiz-score" class="fw-bold" hidden></p>
+      </div>
+      <p id="question-empty">Vyberte kolekci a spusťte kvíz.</p>
+      <div id="question-content" class="question-layout" hidden>
+        <div id="question-image"></div>
+        <div>
+          <h3>Který název odpovídá fotografii?</h3>
+          <div id="question-answers" class="answer-list"></div>
+        </div>
+      </div>
+      <p id="question-feedback" class="fw-bold mt-3" role="status"></p>
+      <div id="question-info" class="question-info" hidden>
+        <p id="question-note"></p>
+        <h3>Informace od NASA</h3>
+        <p id="question-original"></p>
+        <p id="question-meta" class="text-secondary"></p>
+        <p id="question-description" class="description"></p>
+      </div>
+      <button id="question-next" class="btn btn-primary" type="button" hidden>Další otázka</button>
     </section>
     <section class="panel" aria-labelledby="results-heading">
       <h2 id="results-heading">Výsledky kvízu</h2>
-      <p>Zatím nejsou uložené žádné výsledky.</p>
-      <p class="text-secondary">Zatím neimplementováno: až 10 náhodných otázek, promíchané odpovědi, zpětná vazba, skóre, opakování chybných otázek a poslední i nejlepší výsledek pro každou kolekci.</p>
+      <div id="quiz-finished" hidden>
+        <h3>Kvíz dokončen!</h3>
+        <p id="quiz-final-score"></p>
+        <div id="quiz-missed-block">
+          <p class="mb-1">Chybné odpovědi:</p>
+          <ul id="quiz-missed"></ul>
+        </div>
+        <button id="quiz-retry" class="btn btn-primary w-100 mb-2" type="button">Zopakovat chybné odpovědi</button>
+        <button id="quiz-restart" class="btn btn-outline-primary w-100 mb-3" type="button">Spustit nový kvíz</button>
+      </div>
+      <dl class="result-list">
+        <dt>Poslední skóre</dt>
+        <dd id="result-latest-score">–</dd>
+        <dt>Poslední úspěšnost</dt>
+        <dd id="result-latest-percent">–</dd>
+        <dt>Nejlepší úspěšnost</dt>
+        <dd id="result-best-percent">–</dd>
+      </dl>
+      <p class="text-secondary">Výsledky se ukládají ke každé kolekci zvlášť.</p>
     </section>
   </div>
 </section>
