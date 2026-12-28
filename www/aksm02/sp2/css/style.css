@@ -1,0 +1,196 @@
+@font-face {
+    font-family: Jost;
+    src: url('../assets/fonts/jost-regular.woff') format('woff');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: Jost;
+    src: url('../assets/fonts/jost-bold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cormorant;
+    src: url('../assets/fonts/cormorant-regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cormorant;
+    src: url('../assets/fonts/cormorant-italic.woff') format('woff');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cormorant;
+    src: url('../assets/fonts/cormorant-bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+:root {
+    --ink: #171412;
+    --wine: #5b1124;
+    --cream: #f0ece4;
+    --paper: #fff;
+    --muted: #625952;
+    --line: #dfd9cf;
+    --dark: #000;
+    --serif: Cormorant, 'Times New Roman', Georgia, serif;
+    font-family: Jost, Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button, select, input { font: inherit; }
+button, a, select, input { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .4; }
+:focus-visible { outline: 2px solid #ae3e58; outline-offset: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.site-header { min-height: 79px; margin: 0 auto; width: min(94%, 1500px); padding: 16px 2%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 30px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.wordmark { font-family: var(--serif); font-size: 47px; font-weight: 700; line-height: 1; text-decoration: none; letter-spacing: .14em; justify-self: start; }
+.navigation, .languages { display: flex; align-items: center; gap: clamp(20px, 3.5vw, 58px); }
+.navigation a { text-decoration: none; font-size: 16px; padding: 10px 0; border-bottom: 1px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
+.navigation a:hover, .navigation a[aria-current="page"] { color: var(--wine); border-bottom-color: var(--wine); }
+.languages { gap: 4px; color: var(--muted); font-size: 14px; justify-self: end; }
+.language { border: 0; background: none; padding: 8px; color: inherit; }
+.language[aria-pressed="true"] { color: var(--wine); font-weight: bold; }
+.page { width: min(1220px, 91%); margin: 0 auto; padding: 28px 0 50px; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 17px; margin-bottom: 24px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+h1 { font-size: clamp(56px, 6vw, 82px); line-height: .96; letter-spacing: -.025em; }
+h2 { font-size: clamp(32px, 3vw, 42px); letter-spacing: -.015em; line-height: 1.08; }
+h3 { font-size: 30px; line-height: 1.1; }
+p { line-height: 1.55; }
+.date-line { font-family: Jost, Arial, sans-serif; font-size: 15px; color: var(--muted); margin: 9px 0 0; }
+.eyebrow { color: var(--wine); text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .13em; margin: 0 0 9px; }
+.ornament { font-family: var(--serif); font-size: 29px; font-weight: 400; color: var(--wine); padding: 0 4px; }
+.today-grid { display: grid; grid-template-columns: 1fr 1.04fr; gap: 42px; align-items: stretch; }
+.calendar-section { min-width: 0; padding: 6px 6px 4px 0; }
+.season-feature { border-left: 2px solid var(--wine); padding: 4px 0 2px 20px; margin: 20px 0 15px; }
+.date-controls { display: flex; gap: 14px; align-items: center; margin-bottom: 13px; flex-wrap: wrap; }
+.date-controls input, select { font-size: 15px; border: 1px solid var(--line); padding: 9px 13px; border-radius: 9px; color: var(--ink); background: var(--cream); min-width: 0; }
+.calendar-section #season-name { font-size: clamp(43px, 4.5vw, 70px); line-height: 1; color: var(--ink); overflow-wrap: anywhere; }
+#celebration { font-family: var(--serif); font-size: 27px; max-width: 460px; margin: 9px 0 7px; }
+.color-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 15px; margin: 9px 0 4px; }
+.color-dot { display: inline-block; flex: 0 0 12px; height: 12px; border: 1px solid #93857e; border-radius: 50%; }
+.calendar-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+.reading-section { min-width: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 21px; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; }
+.reading-section h2 { margin-bottom: 12px; }
+.reading-list { list-style: none; padding: 0; margin: 6px 0 16px; }
+.reading-list li { padding: 12px 0; font-size: 15px; border-bottom: 1px solid #d5cec3; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.reading-list strong { font-weight: 400; }
+.reading-list li span { font-family: var(--serif); font-size: 23px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.reading-section .text-link { margin-top: 12px; align-self: flex-start; }
+.source, .status { font-family: Jost, Arial, sans-serif; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.status:empty, .source:empty { display: none; }
+.text-link, .text-button { font-size: 15px; color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+.text-button { border: none; background: none; padding: 7px 0; }
+.button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--wine); border-radius: 12px; padding: 12px 19px; font-size: 15px; line-height: 1.3; text-decoration: none; text-align: center; transition: filter .2s, background-color .2s; }
+.primary { color: #fff; background: var(--wine); }
+.secondary { color: var(--ink); background: var(--cream); border-color: var(--line); }
+.black-button { background: var(--ink); border-color: var(--ink); }
+.light-button { color: var(--ink); background: var(--cream); border-color: var(--cream); }
+.button:hover:not(:disabled) { filter: brightness(.92); }
+.divider-ornament { display: flex; gap: 14px; align-items: center; justify-content: center; margin: 25px 0; color: var(--wine); }
+.divider-ornament span { height: 1px; flex: 1; background: var(--line); }
+.divider-ornament i { font-family: var(--serif); font-size: 24px; font-style: normal; }
+.today-bottom { display: grid; grid-template-columns: 1fr 1.04fr; gap: 42px; align-items: start; }
+.bible-card { min-width: 0; padding: 4px 0; }
+.bible-card select { display: block; width: 100%; margin: 7px 0 16px; max-width: 330px; }
+.bible-card label { display: block; margin-top: 17px; font-size: 15px; }
+.bible-card h3 { font-size: 25px; margin-top: 12px; }
+blockquote { margin: 10px 0; font-family: var(--serif); font-size: 26px; line-height: 1.33; white-space: pre-line; }
+.prayer-card { min-width: 0; display: grid; grid-template-columns: 50% 1fr; align-items: center; min-height: 300px; background: #000; color: var(--cream); border-radius: 22px; overflow: hidden; }
+.prayer-preview { position: relative; width: 100%; align-self: stretch; min-height: 300px; overflow: hidden; }
+.prayer-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.preview-copy { min-width: 0; padding: 26px 26px 26px 15px; }
+.preview-copy .eyebrow { color: #d3a4ab; }
+.preview-copy h2 { font-size: 42px; }
+.preview-copy p:not(.eyebrow) { font-family: var(--serif); font-size: 24px; color: #d8cfc5; line-height: 1.25; }
+.preview-copy .button { margin-top: 6px; }
+/* Dark prayer scene, including the header and footer. */
+body:has(#rosary:not([hidden])) { background: var(--dark); color: var(--cream); }
+body:has(#rosary:not([hidden])) .site-header { background: var(--dark); border-color: #292521; }
+body:has(#rosary:not([hidden])) .navigation a[aria-current="page"], body:has(#rosary:not([hidden])) .navigation a:hover { color: #d3a0ad; border-bottom-color: #d3a0ad; }
+body:has(#rosary:not([hidden])) .languages { color: #ded8ce; }
+body:has(#rosary:not([hidden])) .language[aria-pressed="true"] { color: #e3a8b8; }
+body:has(#rosary:not([hidden])) .site-footer { color: #b7aca2; border-color: #292521; }
+.rosary-view { background: #000; color: var(--cream); }
+.rosary-page { width: min(1170px, 94%); margin: 0 auto; padding: 15px 0 22px; display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(300px, .95fr); gap: clamp(20px, 3vw, 44px); align-items: center; min-height: min(calc(100dvh - 132px), 880px); }
+.rosary-stage { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.doily { position: relative; width: min(100%, 580px, calc(73dvh - 116px)); aspect-ratio: 3 / 4; isolation: isolate; background: #000; }
+.doily-photo { width: 100%; height: 100%; object-fit: fill; display: block; position: absolute; inset: 0; pointer-events: none; }
+.beads { position: absolute; inset: 0; }
+.bead { position: absolute; transform: translate(-50%, -50%); width: 3.03%; aspect-ratio: 1; padding: 0; border-radius: 50%; border: .5px solid #171313; background: radial-gradient(ellipse at 29% 21%, #ebdfd2 0%, #b6a49a 5%, #766862 12%, #403837 24%, #242020 47%, #141212 76%, #463d39 100%); box-shadow: 1.5px 4px 4px #25151186, inset -1px -1px 2px #000; z-index: 3; transition: box-shadow .15s, background .15s; }
+.bead.large { width: 3.83%; }
+.bead:hover { box-shadow: 0 0 0 2px #b88d96,1.5px 4px 4px #3020197a; z-index: 5; }
+.bead.active { background: radial-gradient(circle at 30% 23%, #f6a4b8 0%, #b93256 16%, #761d37 50%, #3b0718 88%); border-color: #f7e9dd; box-shadow: 0 0 0 1.5px #f4e3df, 0 0 0 3px #8e304e, 2px 4px 5px #0009; z-index: 6; }
+.bead.done:not(.active) { background: radial-gradient(circle at 30% 23%, #d2aeb0, #6d3846 27%, #3e212c 71%); }
+.chain-segment { position: absolute; height: 1.6px; background: linear-gradient(#a49483,#625148,#382e28); transform-origin: 0 50%; z-index: 1; pointer-events: none; }
+.pendant { position: absolute; top: 38%; left: 50%; height: 25%; width: 2px; background: linear-gradient(90deg, #574338, #9f8c7e, #58473a); transform: translateX(-50%); z-index: 2; pointer-events: none; }
+.pendant i { position: absolute; left: 50%; transform: translate(-50%,-50%); border-radius: 50%; width: clamp(12px,1.4vw,20px); aspect-ratio: 1; background: radial-gradient(circle at 30% 23%, #e7dacc, #82756e 14%, #312a29 52%, #100e0e 90%); box-shadow: 1px 3px 4px #3020197a; }
+.pendant i:nth-child(1) { top: 14%; }
+.pendant i:nth-child(2) { top: 31%; }
+.pendant i:nth-child(3) { top: 48%; }
+.metal-cross { position: absolute; top: 58%; left: 50%; transform: translateX(-50%); height: 42%; aspect-ratio: .68; filter: drop-shadow(2px 3px 2px #321e1773); }
+.metal-cross::before, .metal-cross::after { content: ''; position: absolute; border: 1px solid #736258; background: linear-gradient(100deg,#62564e 0%,#d1c5b6 25%,#9f9183 54%,#76665a 81%,#b1a393 100%); box-shadow: inset 1px 1px 1px #e6d9cd; }
+.metal-cross::before { width: 27%; height: 100%; top: 0; left: 36.5%; border-radius: 2px; }
+.metal-cross::after { width: 100%; height: 20%; top: 29%; left: 0; border-radius: 2px; }
+.stage-note { font-family: var(--serif); font-size: 19px; color: #bdafa4; font-style: italic; margin: 0; text-align: center; padding: 0 10px; }
+.rosary-sidebar { width: min(100%, 410px); justify-self: start; padding: 6px 0; }
+.rosary-sidebar h1 { font-size: clamp(52px, 5vw, 71px); margin-bottom: 12px; }
+.rosary-sidebar select { max-width: 100%; font-family: var(--serif); font-style: italic; font-size: 23px; color: #f2ebe1; background: #0e0b0b; border-color: #50413f; padding: 8px 13px; margin-bottom: 21px; }
+.rosary-sidebar select option { font: 16px Arial, Helvetica, sans-serif; color: var(--cream); background: #151010; }
+.prayer-panel { background: #eee9e0; color: var(--ink); border-radius: 22px; border: 1px solid #cbc2b6; padding: clamp(20px, 2.3vw, 29px); }
+.prayer-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.prayer-progress { display: inline-block; background: var(--wine); color: #fff; font-size: 13px; border-radius: 8px; padding: 7px 11px; margin: 0; }
+.decade-indicator { display: flex; gap: 4px; align-items: center; }
+.decade-indicator span { width: 13px; height: 3px; border-radius: 2px; background: #baaea3; }
+.decade-indicator .current, .decade-indicator .complete { background: var(--wine); }
+.decade-indicator .current { height: 5px; }
+.mystery-name { color: #66544b; font-family: var(--serif); font-size: 21px; font-style: italic; margin: 0 0 7px; line-height: 1.2; }
+.prayer-panel h2 { font-size: clamp(33px, 3.2vw, 43px); padding-bottom: 9px; border-bottom: 1px solid #d1c8b9; }
+#prayer-text { font-family: var(--serif); font-size: clamp(23px, 1.9vw, 26px); line-height: 1.27; margin: 13px 0 22px; overflow-wrap: anywhere; }
+.prayer-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.prayer-controls > button { flex: 1; }
+.prayer-panel .text-button { font-family: var(--serif); font-size: 21px; font-style: italic; text-decoration: none; margin-top: 8px; }
+.prayer-panel .text-button:hover { text-decoration: underline; }
+/* Standalone prayer library and services. */
+.prayers-layout { display: grid; grid-template-columns: minmax(200px, .9fr) minmax(0, 2.1fr); gap: 42px; align-items: start; }
+.prayers-menu { display: flex; flex-direction: column; gap: 23px; }
+.prayer-category { min-width: 0; }
+.prayer-category .eyebrow { margin-bottom: 8px; color: var(--muted); }
+.prayers-menu button { display: block; width: 100%; text-align: left; padding: 10px 12px 10px 8px; border: 0; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; background: transparent; color: var(--ink); font-family: var(--serif); font-size: 26px; line-height: 1.15; transition: background-color .15s; }
+.prayers-menu button:hover { background: #f9f6f2; }
+.prayers-menu button[aria-pressed="true"] { color: var(--wine); background: #f6f0eb; border-left-color: var(--wine); font-weight: 700; }
+.prayer-reading { background: var(--cream); padding: clamp(25px, 4vw, 52px); border-radius: 24px; border: 1px solid var(--line); }
+.prayer-mark { display: block; color: var(--wine); font-size: 32px; text-align: center; margin-bottom: 14px; }
+.prayer-reading h2 { font-size: clamp(40px, 4vw, 56px); text-align: center; }
+#selected-prayer-text { font-family: var(--serif); font-size: clamp(24px, 2.5vw, 30px); text-align: center; line-height: 1.32; white-space: pre-line; max-width: 640px; margin: 23px auto; }
+#selected-prayer-text.long-prayer { text-align: left; font-size: clamp(23px, 2.3vw, 28px); }
+.prayer-reading .source { text-align: center; }
+.prayer-reading-footer { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; text-align: center; }
+.services-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.church-artwork { margin: 0; min-width: 0; align-self: center; }
+.church-artwork img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.church-artwork figcaption { margin-top: 9px; font-size: 13px; color: var(--muted); text-align: center; }
+.services-content { min-width: 0; align-self: center; }
+.services-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 17px; }
+.service-card { min-width: 0; border-radius: 17px; background: var(--cream); border: 1px solid var(--line); padding: 22px 26px; display: flex; flex-direction: column; align-items: start; }
+.service-card h2 { overflow-wrap: anywhere; font-size: 38px; }
+.service-card p:not(.eyebrow) { font-size: 17px; margin: 8px 0 18px; }
+.service-card .button { margin-top: auto; }
+.service-card:nth-child(2) { background: #fff; }
+.intro { max-width: 650px; font-family: var(--serif); font-size: 28px; line-height: 1.2; margin: 0; }
+.services-grid + .source { margin: 16px 0 0; }
+.site-footer { padding: 15px max(5vw, 24px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

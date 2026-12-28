@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ORA – katolická aplikace pro každodenní modlitbu.">
+    <title>ORA – modlitba každý den</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script defer src="js/translations.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/rosary.js"></script>
+    <script defer src="js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="#today" aria-label="ORA">ORA</a>
+        <nav class="navigation" aria-label="Hlavní navigace" data-aria="navLabel">
+            <a href="#today" data-view="today" data-i18n="today">Dnes</a>
+            <a href="#rosary" data-view="rosary" data-i18n="rosary">Růženec</a>
+            <a href="#prayers" data-view="prayers" data-i18n="prayers">Modlitby</a>
+            <a href="#services" data-view="services" data-i18n="services">Bohoslužby</a>
+        </nav>
+        <div class="languages" role="group" aria-label="Jazyk" data-aria="languageLabel">
+            <button type="button" class="language" data-lang="cs" aria-pressed="true">CZ</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="language" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </header>
+    <main>
+        <section id="today" class="view page" aria-labelledby="today-title">
+            <div class="page-heading today-heading">
+                <div>
+                    <h1 id="today-title" data-i18n="today">Dnes</h1>
+                    <p class="date-line" id="today-date"></p>
+                </div>
+                <span class="ornament" aria-hidden="true">✦</span>
+            </div>
+            <div class="today-grid">
+                <article class="calendar-section">
+                    <p class="eyebrow" data-i18n="calendar">Liturgický kalendář</p>
+                    <div class="date-controls">
+                        <label for="calendar-date" class="visually-hidden" data-i18n="chooseDate">Vybrat datum</label>
+                        <input type="date" id="calendar-date">
+                        <button class="text-button" type="button" id="date-today" data-i18n="today">Dnes</button>
+                    </div>
+                    <div class="season-feature"><h2 id="season-name">Načítání…</h2>
+                    <p id="celebration"></p>
+                    <p id="liturgical-color" class="color-line"></p></div>
+                    <p id="calendar-status" class="status" role="status"></p>
+                    <p class="source" data-i18n="calendarSource">Zdroj: LiturCal · kalendář USA, nikoli oficiální český kalendář.</p>
+                    <div class="calendar-links">
+                        <a class="button secondary" href="https://www.liturgie.cz/" target="_blank" rel="noopener noreferrer" data-i18n="czechLiturgy">Česká liturgie ↗</a>
+                        <a class="button primary" href="#rosary" data-i18n="startPrayer">Začít modlitbu</a>
+                    </div>
+                </article>
+                <article class="reading-section">
+                    <p class="eyebrow" data-i18n="readings">Denní čtení</p>
+                    <h2 data-i18n="scripture">Písmo svaté</h2>
+                    <ul id="reading-list" class="reading-list"></ul>
+                    <p class="status" id="readings-status" role="status"></p>
+                    <p class="source" data-i18n="readingSource">Zdroj: Catholic Readings API (USA). Biblické odkazy v angličtině.</p>
+                    <a id="readings-link" class="text-link" href="https://bible.usccb.org/" target="_blank" rel="noopener noreferrer" hidden data-i18n="readingsLink">Čtení na USCCB ↗</a>
+                </article>
+            </div>
+            <div class="divider-ornament" aria-hidden="true"><span></span><i>◇</i><span></span></div>
+            <div class="today-bottom">
+                <article class="bible-card">
+                    <p class="eyebrow" data-i18n="bible">Bible</p>
+                    <h2 data-i18n="passage">Čtení pro chvíli modlitby</h2>
+                    <label for="passage-select" data-i18n="choosePassage">Vyberte úryvek</label>
+                    <select id="passage-select">
+                        <option value="john" data-i18n="john">Jan 3:16</option>
+                        <option value="matthew" data-i18n="matthew">Matouš 1:18–25</option>
+                    </select>
+                    <h3 id="bible-reference"></h3>
+                    <blockquote id="bible-text"></blockquote>
+                    <p id="bible-status" class="status" role="status"></p>
+                    <p class="source" id="bible-source"></p>
+                    <button class="button secondary" id="retry-bible" type="button" hidden data-i18n="retry">Zkusit znovu</button>
+                </article>
+                <article class="prayer-card">
+                    <div class="prayer-preview" aria-hidden="true">
+                        <img src="assets/rosary-still-life.webp" alt="" width="1400" height="1050" loading="lazy">
+                    </div>
+                    <div class="preview-copy">
+                        <p class="eyebrow" data-i18n="prayer">Modlitba</p>
+                        <h2 data-i18n="rosary">Růženec</h2>
+                        <p data-i18n="prayerIntro">Zastavte se na chvíli a pomodlete se růženec.</p>
+                        <a class="button light-button" href="#rosary" data-i18n="openRosary">Otevřít růženec</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="rosary" class="view rosary-view" hidden aria-labelledby="rosary-title">
+            <div class="rosary-page">
+                <div class="rosary-stage">
+                    <div class="doily">
+                        <img class="doily-photo" src="assets/lace-doily.webp" alt="" aria-hidden="true">
+                        <div class="beads" id="beads" role="group" data-aria="beadsLabel" aria-label="Kroky modlitby">
+                            <div class="pendant" aria-hidden="true">
+                                <i></i><i></i><i></i>
+                                <span class="metal-cross"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="stage-note" data-i18n="chooseBead">Vyberte korálek nebo pokračujte v modlitbě.</p>
+                </div>
+                <div class="rosary-sidebar">
+                    <h1 id="rosary-title" data-i18n="rosary">Růženec</h1>
+                    <label for="mystery-select" class="visually-hidden" data-i18n="mystery">Tajemství</label>
+                    <select id="mystery-select">
+                        <option value="joyful" data-i18n="joyful">Radostná tajemství</option>
+                        <option value="luminous" data-i18n="luminous">Tajemství světla</option>
+                        <option value="sorrowful" data-i18n="sorrowful">Bolestná tajemství</option>
+                        <option value="glorious" data-i18n="glorious">Slavná tajemství</option>
+                    </select>
+                    <article class="prayer-panel">
+                        <div class="prayer-progress-row">
+                            <p id="prayer-progress" class="prayer-progress" aria-live="polite"></p>
+                            <div class="decade-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                        </div>
+                        <p class="mystery-name" id="mystery-name"></p>
+                        <h2 id="prayer-name"></h2>
+                        <p id="prayer-text"></p>
+                        <div class="prayer-controls">
+                            <button type="button" id="prayer-prev" class="button secondary" data-i18n="previous">Zpět</button>
+                            <button type="button" id="prayer-next" class="button primary" data-i18n="next">Další</button>
+                        </div>
+                        <button type="button" id="prayer-reset" class="text-button" data-i18n="reset">Začít znovu</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="prayers" class="view page" hidden aria-labelledby="prayers-title">
+            <div class="page-heading">
+                <h1 id="prayers-title" data-i18n="prayers">Modlitby</h1>
+                <span class="ornament" aria-hidden="true">✦</span>
+            </div>
+            <div class="prayers-layout">
+                <div class="prayers-menu" role="group" data-aria="prayers" aria-label="Modlitby">
+                    <div class="prayer-category">
+                        <p class="eyebrow" data-i18n="prayerBasics">Základní modlitby</p>
+                        <button type="button" data-prayer="father" aria-pressed="true" data-i18n="father">Otče náš</button>
+                        <button type="button" data-prayer="hail" aria-pressed="false" data-i18n="hail">Zdrávas Maria</button>
+                        <button type="button" data-prayer="glory" aria-pressed="false" data-i18n="glory">Sláva Otci</button>
+                        <button type="button" data-prayer="creed" aria-pressed="false" data-i18n="creed">Věřím v Boha</button>
+                    </div>
+                    <div class="prayer-category">
+                        <p class="eyebrow" data-i18n="prayerMarian">Mariánské modlitby</p>
+                        <button type="button" data-prayer="queen" aria-pressed="false" data-i18n="queen">Zdrávas Královno</button>
+                        <button type="button" data-prayer="angelus" aria-pressed="false" data-i18n="angelus">Anděl Páně</button>
+                    </div>
+                    <div class="prayer-category">
+                        <p class="eyebrow" data-i18n="prayerDaily">Každodenní modlitby</p>
+                        <button type="button" data-prayer="michael" aria-pressed="false" data-i18n="michael">Ke svatému Michaelu</button>
+                        <button type="button" data-prayer="morning" aria-pressed="false" data-i18n="morning">Ranní modlitba</button>
+                        <button type="button" data-prayer="evening" aria-pressed="false" data-i18n="evening">Večerní modlitba</button>
+                    </div>
+                </div>
+                <article class="prayer-reading">
+                    <span class="prayer-mark" aria-hidden="true">✝</span>
+                    <h2 id="selected-prayer-name">Otče náš</h2>
+                    <p id="selected-prayer-text"></p>
+                    <p class="source" id="prayer-source"></p>
+                    <div class="prayer-reading-footer"><a href="#rosary" class="text-link" data-i18n="openRosary">Otevřít růženec</a></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="services" class="view page" hidden aria-labelledby="services-title">
+            <div class="page-heading">
+                <div>
+                    <h1 id="services-title" data-i18n="services">Bohoslužby</h1>
+                    <p class="date-line" data-i18n="czechia">Česká republika</p>
+                </div>
+                <span class="ornament" aria-hidden="true">✦</span>
+            </div>
+            <div class="services-layout">
+                <figure class="church-artwork">
+                    <img src="assets/church-painting.webp" width="736" height="527" loading="lazy" alt="" aria-hidden="true">
+                    <figcaption data-i18n="churchIllustration">Malba interiéru kostela</figcaption>
+                </figure>
+                <div class="services-content">
+                    <p class="intro" data-i18n="servicesIntro">Vyhledejte aktuální bohoslužby na webech, které pravidelně aktualizují časy.</p>
+                    <div class="services-grid">
+                        <article class="service-card">
+                            <p class="eyebrow" data-i18n="prague">Praha</p>
+                            <h2>Mše v Praze</h2>
+                            <p data-i18n="pragueDescription">Mše svaté, zpovědi a adorace v pražských kostelech.</p>
+                            <a class="button primary" href="https://www.msevpraze.cz/" target="_blank" rel="noopener noreferrer" data-i18n="openSchedule">Otevřít přehled ↗</a>
+                        </article>
+                        <article class="service-card">
+                            <p class="eyebrow" data-i18n="czechia">Česká republika</p>
+                            <h2>Bohoslužby.cirkev.cz</h2>
+                            <p data-i18n="czechDescription">Vyhledávání podle místa, času a jazyka bohoslužby.</p>
+                            <a class="button secondary" href="https://bohosluzby.cirkev.cz/" target="_blank" rel="noopener noreferrer" data-i18n="openSchedule">Otevřít přehled ↗</a>
+                        </article>
+                    </div>
+                    <p class="source" data-i18n="servicesNotice">Přímé načítání rozpisu zatím není k dispozici. Časy ověřujte u farnosti.</p>
+                </div>
+            </div>
+        </section>
+        <noscript>Pro fungování aplikace je potřeba povolit JavaScript. / Please enable JavaScript.</noscript>
+    </main>
+    <footer class="site-footer">
+        <span>ORA © 2026</span>
+        <span data-i18n="footer">Semestrální práce · 4IZ268</span>
+    </footer>
+</body>
+</html>
