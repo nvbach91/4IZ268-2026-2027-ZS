@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Git The Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="css/main.css" />
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Git The Hub</h1>
+            <p>Enter a username to search for an user on GitHub</p>
+        </header>
+        <main>
+            <form id="search-form">
+                <input name="username" placeholder="Search by name" />
+                <button>Find</button>
+            </form>
+
+            <!-- Zde se zobrazí chybová hláška pouze v případě, že uživatel neexistuje -->
+            <div id="error-message" class="error-msg hidden">User not found</div>
+
+
+            <div id="user-profile" class="hidden">
+                <div class="user-card">
+                    <div id="user-header" class="user-card-header"></div>
+                    <div class="user-card-body">
+                        <div class="user-avatar-container">
+                            <img id="user-avatar" src="" alt="Avatar">
+                        </div>
+                        <table class="user-info-table">
+                            <tr>
+                                <td>Login</td>
+                                <td id="user-login"></td>
+                            </tr>
+                            <tr>
+                                <td>Bio</td>
+                                <td id="user-bio"></td>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td id="user-location"></td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td id="user-email"></td>
+                            </tr>
+                            <tr>
+                                <td>Followers</td>
+                                <td id="user-followers"></td>
+                            </tr>
+                            <tr>
+                                <td>Registered</td>
+                                <td id="user-registered"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><a id="user-link" href="" target="_blank"></a></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="user-card-footer">
+                        <a id="user-btn-link" href="" target="_blank">
+                            <button type="button">View profile</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="user-repos" class="hidden">
+                <h2>Repositories</h2>
+                <ul id="repositories"></ul>
+            </div>
+
+        </main>
+        <footer>2018 &copy; Master Yoda</footer>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
