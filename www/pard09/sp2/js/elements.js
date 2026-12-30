@@ -1,3 +1,10 @@
 export const $searchForm = $('#search-form');
+export const $cityInput = $('#city-input');
+export const $searchButton = $('#search-button');
+export const $searchStatus = $('#search-status');
+export const $searchResults = $('#search-results');
 export const $activityOptions = $('#activity-options');
 export const $activityLimits = $('#activity-limits');
+export const $placeTitle = $('#place-title');
+export const $forecastStatus = $('#forecast-status');
+export const $days = $('#days');

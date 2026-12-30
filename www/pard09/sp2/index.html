@@ -21,9 +21,9 @@
         <form id="search-form" novalidate>
           <div class="row">
             <input id="city-input" name="city" type="text" placeholder="např. Brno" required minlength="2" maxlength="50" autocomplete="off">
-            <button type="submit">Hledat</button>
+            <button type="submit" id="search-button">Hledat</button>
           </div>
-          <p class="error" id="search-error"></p>
+          <p class="error" id="search-status" role="status"></p>
         </form>
         <div class="row">
           <button type="button" id="location-button">Moje poloha</button>
@@ -51,12 +51,17 @@
     <main>
       <section class="box">
         <h2 id="place-title">Vyber město</h2>
-        <p class="status" id="status"></p>
+        <p class="status" id="forecast-status" role="status"></p>
       </section>
 
       <section class="box">
         <h2>Předpověď na 7 dní</h2>
         <div class="days" id="days"></div>
+        <ul class="legend">
+          <li class="legend-good">vhodný</li>
+          <li class="legend-ok">ucházející</li>
+          <li class="legend-bad">nevhodný</li>
+        </ul>
       </section>
 
       <section class="box">
