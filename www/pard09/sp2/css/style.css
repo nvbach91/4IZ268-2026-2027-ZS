@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font: 15px/1.4 "Segoe UI", Arial, sans-serif;
+  color: #222;
+  background: #f6f7f9;
+}
+
+h1,
+h2 {
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.box {
+  background: #fff;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hint {
+  color: #666;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.error {
+  color: #b00020;
+  font-size: 13px;
+  margin: 6px 0 0;
+  min-height: 1em;
+}
+
+.status {
+  color: #555;
+  font-size: 14px;
+  min-height: 1.4em;
+  margin: 6px 0 0;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 7px 9px;
+  font: inherit;
+  border: 1px solid #99a;
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: 1px solid #889;
+  border-radius: 6px;
+  background: #eef;
+}
+
+button:hover {
+  background: #dde;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.list li {
+  border-top: 1px solid #eee;
+  padding: 5px 0;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 8px;
+}
+
+.place-button {
+  width: 100%;
+  padding: 2px 0;
+  text-align: left;
+  border: 0;
+  background: none;
+}
+
+.place-button:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.day {
+  border: 2px solid;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.day h3,
+.day p {
+  margin: 0;
+  font-size: inherit;
+}
+
+.day .day-icon {
+  font-size: 30px;
+}
+
+.day .day-detail {
+  font-size: 12px;
+  color: #444;
+}
+
+.day .day-badge {
+  margin-top: 4px;
+  font-size: 11px;
+  border-radius: 10px;
+  color: #fff;
+  background: #186218;
+}
+
+.day-good,
+.legend-good::before {
+  background: #d8f0d8;
+  border-color: #6a6;
+}
+
+.day-ok,
+.legend-ok::before {
+  background: #fbefc8;
+  border-color: #c9a640;
+}
+
+.day-bad,
+.legend-bad::before {
+  background: #f5d2d2;
+  border-color: #c66;
+}
+
+.day-best {
+  border-color: #186218;
+  box-shadow: 0 0 0 2px #186218;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border-width: 1px;
+  border-style: solid;
+  vertical-align: -1px;
+}
+
+.loader {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ccd;
+  border-top-color: #446;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
