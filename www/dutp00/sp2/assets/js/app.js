@@ -14,6 +14,9 @@ App.apiUrl = 'https://api.golemio.cz/v2/pid/departureboards';
 // muj pristupovy klic ke Golemio API (https://api.golemio.cz/api-keys/)
 App.apiKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDg0NywiaWF0IjoxNzcxODY2MjA4LCJleHAiOjExNzcxODY2MjA4LCJpc3MiOiJnb2xlbWlvIiwianRpIjoiYTRkNWNmOTItMDQzMC00MjZiLTlhNWMtMTk2YmNiYzlkZThkIn0.lIpLQpWR-AVVgjYTqN1jxuzCTQ8Mx_3Cg3Q03adTSOA';
 
+// jak casto (v sekundach) se maji znovu stahnout odjezdy z API
+App.refreshSeconds = 20;
+
 // seznam stanic doplni soubor stations.js
 App.stations = [];
 
@@ -25,7 +28,8 @@ App.stations = [];
 App.currentStation = null;
 
 // odjezdy metra nactene z API
-App.departures = [];
+// null = jeste nemame nic nacteno
+App.departures = null;
 
 // ---------------------------------------------------------------
 // ELEMENTY ZE STRANKY
@@ -38,6 +42,7 @@ App.$main = null;
 App.$title = null;
 App.$stationSelect = null;
 App.$message = null;
+App.$loader = null;
 App.$board = null;
 App.$departureList = null;
 
@@ -46,6 +51,7 @@ App.findElements = () => {
   App.$title = $('#page-title');
   App.$stationSelect = $('#station-select');
   App.$message = $('#message');
+  App.$loader = $('#loader');
   App.$board = $('#board');
   App.$departureList = $('#departure-list');
 };
@@ -135,10 +141,28 @@ App.hideMessage = () => {
 };
 
 // ---------------------------------------------------------------
+// SPINNER (tocici se kolecko pri nacitani)
+// ---------------------------------------------------------------
+
+App.showLoader = () => {
+  App.$loader.prop('hidden', false);
+};
+
+App.hideLoader = () => {
+  App.$loader.prop('hidden', true);
+};
+
+// ---------------------------------------------------------------
 // NACITANI ODJEZDU Z API (AJAX)
 // ---------------------------------------------------------------
 
 App.loadDepartures = async (station) => {
+  // spinner ukazeme jen pri prvnim nacteni stanice
+  // (pri pravidelne obnove by stranka kazdych 20 s poskakovala)
+  if (App.departures === null) {
+    App.showLoader();
+  }
+
   try {
     // posleme pozadavek na API pres jQuery AJAX
     // await = pockame, nez prijde odpoved
@@ -167,12 +191,37 @@ App.loadDepartures = async (station) => {
     App.hideMessage();
   } catch (error) {
     // sem se dostaneme, kdyz API vrati chybu nebo nejde internet
-    App.departures = [];
-    App.showMessage('Odjezdy se nepodařilo načíst. Zkontrolujte připojení k internetu.');
+
+    // odpoved na starou stanici nas nezajima
+    if (station !== App.currentStation) {
+      return;
+    }
+
+    // stara data nemazeme, at uzivatel vidi aspon posledni znamy stav
+    if (App.departures === null) {
+      App.showMessage('Odjezdy se nepodařilo načíst. Zkontrolujte připojení k internetu.');
+    } else {
+      App.showMessage('Nepodařilo se načíst aktuální data, zobrazuji poslední známé odjezdy.');
+    }
+  } finally {
+    // finally se provede vzdy, at uz se nacteni povedlo nebo ne
+    // spinner schovame, jen kdyz jde o aktualni stanici
+    // (jinak by zmizel, i kdyz se jeste nacita nove vybrana stanice)
+    if (station === App.currentStation) {
+      App.hideLoader();
+    }
   }
 
   // vykreslime, co mame
   App.showDepartures();
+};
+
+// znovu nacte odjezdy pro prave vybranou stanici
+// (vola se pravidelne kazdych App.refreshSeconds sekund)
+App.refreshDepartures = () => {
+  if (App.currentStation) {
+    App.loadDepartures(App.currentStation);
+  }
 };
 
 // ---------------------------------------------------------------
@@ -180,16 +229,11 @@ App.loadDepartures = async (station) => {
 // ---------------------------------------------------------------
 
 // spocita, kolik sekund zbyva do odjezdu
+// (kdyz uz vlak odjel, vyjde zaporne cislo)
 App.getSecondsLeft = (departure) => {
   // predicted = cas odjezdu vcetne zpozdeni
   const departureTime = new Date(departure.departure_timestamp.predicted);
-  const seconds = Math.round((departureTime - Date.now()) / 1000);
-
-  // kdyz uz vlak odjel, nechceme zaporna cisla
-  if (seconds < 0) {
-    return 0;
-  }
-  return seconds;
+  return Math.round((departureTime - Date.now()) / 1000);
 };
 
 // z poctu sekund udela text, napr. 125 -> "2:05"
@@ -202,13 +246,18 @@ App.formatTime = (totalSeconds) => {
 
 // vykresli seznam odjezdu (vola se kazdou sekundu kvuli odpoctu)
 App.showDepartures = () => {
-  // kdyz neni vybrana stanice, neni co kreslit
-  if (!App.currentStation) {
+  // kdyz neni vybrana stanice nebo jeste nemame data, neni co kreslit
+  if (!App.currentStation || App.departures === null) {
     return;
   }
 
+  // vlaky, ktere uz odjely, vyhodime
+  const upcomingDepartures = App.departures.filter((departure) => {
+    return App.getSecondsLeft(departure) >= 0;
+  });
+
   // nejdriv si vsechny <li> pripravime do pole...
-  const items = App.departures.map((departure) => {
+  const items = upcomingDepartures.map((departure) => {
     const line = departure.route.short_name; // napr. "C"
     const direction = departure.trip.headsign; // napr. "Haje"
     const time = App.formatTime(App.getSecondsLeft(departure));
@@ -231,7 +280,9 @@ App.showDepartures = () => {
 
 App.selectStation = (station) => {
   App.currentStation = station;
-  App.departures = [];
+  // odjezdy predchozi stanice zahodime
+  App.departures = null;
+  App.hideMessage();
 
   // zmenime nadpis stranky a titulek zalozky
   App.$title.text(`Stanice ${station.name}`);
@@ -278,7 +329,12 @@ App.init = () => {
   App.$stationSelect.on('select2:select', App.onStationSelected);
 
   // kazdou sekundu prekreslime odjezdy, aby bezel odpocet
+  // (jen prepocitava cas, nic nestahuje)
   setInterval(App.showDepartures, 1000);
+
+  // kazdych 20 sekund stahneme z API cerstva data
+  // (setInterval chce milisekundy, proto * 1000)
+  setInterval(App.refreshDepartures, App.refreshSeconds * 1000);
 };
 
 // App.init se spusti, az bude cela stranka nactena
