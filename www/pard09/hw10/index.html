@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Git The Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="css/main.css" />
+</head>
+
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1>Git The Hub</h1>
+        <p class="subtitle">Look up any GitHub developer profile and browse their latest public repositories.</p>
+
+        <form id="search-form">
+          <label class="sr-only" for="username-input">GitHub username</label>
+          <input id="username-input" name="username" placeholder="Enter GitHub username (e.g. octocat)"
+            autocomplete="off" />
+          <button type="submit">Find profile</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section id="user-profile" aria-live="polite"></section>
+
+      <section class="repos-section">
+        <div class="section-heading">
+          <h2>Repositories</h2>
+        </div>
+        <ul id="repositories"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>GitHub &middot; pard09</span>
+      </div>
+    </footer>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
