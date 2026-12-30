@@ -2,16 +2,51 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8">
-  <title>Odjezdy metra – PoC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Živý odpočet odjezdů pražského metra ze zvolené stanice.">
+  <title>Odjezdy metra</title>
+
+  <!-- pismo Inter z Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <!-- styly knihovny Select2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+  <!-- nase vlastni styly -->
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <h1>Odjezdy metra</h1>
+  <!-- trida app-main--start = uvodni obrazovka, vyhledavani je uprostred -->
+  <main id="app-main" class="app-main app-main--start">
 
-  <label>Stanice: <input id="stop" value="Hlavní nádraží"></label>
-  <button id="load">Načíst</button>
+    <!-- vyhledavani stanice -->
+    <section class="search" aria-labelledby="page-title">
+      <h1 id="page-title" class="search__title">Z jaké stanice jedete?</h1>
+      <div class="search__field">
+        <label for="station-select" class="visually-hidden">Stanice metra</label>
+        <!-- multiple = Select2 pak vyhledava primo v sedem poli -->
+        <select id="station-select" class="search__select" name="station" multiple></select>
+      </div>
+    </section>
 
-  <ul id="list"></ul>
+    <!-- sem se vypisuji chybove hlasky -->
+    <p id="message" class="message" role="alert" hidden></p>
 
+    <!-- odjezdy, zobrazi se az po vyberu stanice -->
+    <section id="board" class="board" aria-label="Odjezdy" hidden>
+      <ul id="departure-list" class="departure-list"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data: <a href="https://api.golemio.cz/pid/docs/openapi/" target="_blank" rel="noopener">PID Golemio API</a></p>
+  </footer>
+
+  <!-- knihovny: jQuery, Select2 a cesky preklad Select2 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/i18n/cs.js"></script>
+
+  <!-- nase skripty: app.js musi byt prvni, protoze vytvari objekt App -->
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/stations.js"></script>
 </body>
 </html>

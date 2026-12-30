@@ -1,0 +1,234 @@
+/* ---------------------------------------------------------------
+   ZAKLAD
+   --------------------------------------------------------------- */
+
+/* cela stranka je sloupec: obsah (main) a pod nim paticka */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+}
+
+/* skryje element na obrazovce, ale ctecka pro nevidome ho precte */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------
+   ROZLOZENI STRANKY
+   --------------------------------------------------------------- */
+
+/* hlavni obsah: vse pod sebou a na stred */
+.app-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  box-sizing: border-box;
+}
+
+/* uvodni obrazovka: vyhledavani je i svisle uprostred */
+.app-main--start {
+  justify-content: center;
+}
+
+/* paticka s odkazem na zdroj dat */
+.app-footer {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #616161;
+  text-align: center;
+}
+
+.app-footer a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------
+   VYHLEDAVANI STANICE
+   --------------------------------------------------------------- */
+
+.search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 35rem;
+}
+
+.search__title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.search__field {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------
+   UPRAVA VZHLEDU SELECT2
+   Select2 si vytvari vlastni HTML s vlastnimi tridami (select2-...),
+   tady je prepisujeme, aby pole vypadalo jako sede zaoblene s lupou
+   --------------------------------------------------------------- */
+
+/* sede zaoblene pole s lupou vpravo (i kdyz je pole aktivni nebo otevrene) */
+.search .select2-container--default .select2-selection--multiple,
+.search .select2-container--default.select2-container--focus .select2-selection--multiple,
+.search .select2-container--default.select2-container--open .select2-selection--multiple {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0 3.5rem 0 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background-color: #d9d9d9;
+  background-image: url("../img/search.svg");
+  background-position: right 1.25rem center;
+  background-size: 1.75rem;
+  background-repeat: no-repeat;
+  cursor: text;
+}
+
+/* seznam vybranych stanic nepouzivame (pole se po vyberu hned vyprazdni) */
+.search .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  display: none;
+}
+
+/* policko, do ktereho se pise, zabere celou sirku */
+.search .select2-container--default .select2-search--inline {
+  flex: 1;
+}
+
+/* text, ktery uzivatel pise */
+.search .select2-container--default .select2-search--inline .select2-search__field {
+  height: 1.5em;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #000000;
+}
+
+/* sedy napovedny text (placeholder) */
+.search .select2-container--default .select2-search--inline .select2-search__field::placeholder {
+  color: #616161;
+}
+
+/* rozbalena nabidka se stanicemi (Select2 ji vklada na konec <body>) */
+.select2-container--default .select2-dropdown {
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border: none;
+  border-radius: 1.25rem;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 15%);
+}
+
+/* maximalni vyska nabidky, pak se scrolluje */
+.select2-container--default .select2-results > .select2-results__options {
+  max-height: 18rem;
+}
+
+/* jedna polozka v nabidce */
+.select2-results__option {
+  padding: 0.5rem 1rem;
+}
+
+/* polozka, na ktere je mys nebo sipka z klavesnice */
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  color: #000000;
+  background-color: #ececec;
+}
+
+/* nazev stanice vlevo, linky vpravo */
+.station-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.station-option__lines {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* ---------------------------------------------------------------
+   KOLECKA S LINKAMI METRA (A zelena, B zluta, C cervena)
+   --------------------------------------------------------------- */
+
+.line-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.line-badge--a {
+  background-color: #00a562;
+}
+
+.line-badge--b {
+  color: #000000; /* na zlute je lepe videt cerny text */
+  background-color: #f8b322;
+}
+
+.line-badge--c {
+  background-color: #cf003d;
+}
+
+/* ---------------------------------------------------------------
+   CHYBOVA HLASKA
+   --------------------------------------------------------------- */
+
+.message {
+  width: 100%;
+  max-width: 35rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  box-sizing: border-box;
+  background-color: #fdecea;
+}
+
+/* ---------------------------------------------------------------
+   ODJEZDY
+   --------------------------------------------------------------- */
+
+.board {
+  width: 100%;
+}
+
+.departure-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.departure-list__item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #dddddd;
+}

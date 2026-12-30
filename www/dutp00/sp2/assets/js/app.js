@@ -1,88 +1,285 @@
-// API klic
-const API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDg0NywiaWF0IjoxNzcxODY2MjA4LCJleHAiOjExNzcxODY2MjA4LCJpc3MiOiJnb2xlbWlvIiwianRpIjoiYTRkNWNmOTItMDQzMC00MjZiLTlhNWMtMTk2YmNiYzlkZThkIn0.lIpLQpWR-AVVgjYTqN1jxuzCTQ8Mx_3Cg3Q03adTSOA';
+'use strict';
 
-// seznam v HTML kam vypisujeme odjezdy
-const list = document.getElementById('list');
+// Vsechno co aplikace potrebuje dame do jednoho objektu App,
+// abychom nezaplnovali globalni objekt window spoustou promennych
+const App = {};
 
-// nactene odjezdy metra
-let departures = [];
+// ---------------------------------------------------------------
+// NASTAVENI
+// ---------------------------------------------------------------
 
-// nacte odjezdy z API
-async function loadDepartures() {
-  // nazev stanice z textoveho pole
-  const stop = document.getElementById('stop').value;
+// adresa API, ze ktereho bereme odjezdy
+App.apiUrl = 'https://api.golemio.cz/v2/pid/departureboards';
 
-  // sestavime adresu pro API
-  // names = nazev stanice
-  // limit = max pocet odjezdu
-  // minutesAfter = jak daleko dopredu v minutach
-  const url = 'https://api.golemio.cz/v2/pid/departureboards'
-    + '?names=' + encodeURIComponent(stop)
-    + '&limit=20&minutesAfter=60';
+// muj pristupovy klic ke Golemio API (https://api.golemio.cz/api-keys/)
+App.apiKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDg0NywiaWF0IjoxNzcxODY2MjA4LCJleHAiOjExNzcxODY2MjA4LCJpc3MiOiJnb2xlbWlvIiwianRpIjoiYTRkNWNmOTItMDQzMC00MjZiLTlhNWMtMTk2YmNiYzlkZThkIn0.lIpLQpWR-AVVgjYTqN1jxuzCTQ8Mx_3Cg3Q03adTSOA';
 
-  // posleme pozadavek na API
-  // klic posilame v hlavicce
-  // await = pockame nez prijde odpoved
-  const response = await fetch(url, { headers: { 'X-Access-Token': API_KEY } });
+// seznam stanic doplni soubor stations.js
+App.stations = [];
 
-  // kdyz API vrati chybu tak ji vypiseme a skoncime
-  if (!response.ok) {
-    list.innerHTML = '<li>Chyba: ' + response.status + '</li>';
+// ---------------------------------------------------------------
+// STAV APLIKACE (co je prave ted vybrane a nactene)
+// ---------------------------------------------------------------
+
+// prave vybrana stanice (na zacatku zadna)
+App.currentStation = null;
+
+// odjezdy metra nactene z API
+App.departures = [];
+
+// ---------------------------------------------------------------
+// ELEMENTY ZE STRANKY
+// ---------------------------------------------------------------
+
+// elementy si najdeme jen jednou a ulozime si je,
+// abychom je pak nemuseli porad znovu hledat pres $('...')
+// (dolar na zacatku nazvu = je to jQuery objekt)
+App.$main = null;
+App.$title = null;
+App.$stationSelect = null;
+App.$message = null;
+App.$board = null;
+App.$departureList = null;
+
+App.findElements = () => {
+  App.$main = $('#app-main');
+  App.$title = $('#page-title');
+  App.$stationSelect = $('#station-select');
+  App.$message = $('#message');
+  App.$board = $('#board');
+  App.$departureList = $('#departure-list');
+};
+
+// ---------------------------------------------------------------
+// VYHLEDAVANI STANICE (knihovna Select2)
+// ---------------------------------------------------------------
+
+// najde stanici v seznamu podle jmena
+// kdyz takova stanice neexistuje, vrati undefined
+App.findStation = (name) => {
+  return App.stations.find((station) => station.name === name);
+};
+
+// vytvori barevna kolecka s pismeny linek, napr. A a C
+App.createLineBadges = (lines) => {
+  return lines.map((line) => {
+    // napr. trida line-badge--a pro linku A (kvuli barve v CSS)
+    return $('<span>')
+      .addClass(`line-badge line-badge--${line.toLowerCase()}`)
+      .text(line);
+  });
+};
+
+// urcuje jak vypada jedna polozka v nabidce Select2
+// (vlevo nazev stanice, vpravo kolecka s linkami)
+App.formatStationOption = (option) => {
+  const station = App.findStation(option.id);
+
+  // kdyz stanici nezname, ukazeme jen obycejny text
+  if (!station) {
+    return option.text;
+  }
+
+  const $name = $('<span>').text(station.name);
+  const $lines = $('<span>').addClass('station-option__lines').append(App.createLineBadges(station.lines));
+
+  return $('<span>').addClass('station-option').append($name, $lines);
+};
+
+// vlozi vsechny stanice do <select> jako <option>
+App.fillStationSelect = () => {
+  // nejdriv si pripravime vsechny <option> do pole...
+  const options = App.stations.map((station) => {
+    // new Option(text, hodnota)
+    return new Option(station.name, station.name);
+  });
+
+  // ...a pak je vlozime do stranky najednou (ne po jedne v cyklu)
+  App.$stationSelect.append(options);
+};
+
+// zapne knihovnu Select2 na nasem <select>
+// placeholder = sedy text v prazdnem poli
+App.startSelect2 = (placeholder) => {
+  // kdyz uz Select2 bezi, nejdriv ho vypneme (jinak nejde zmenit placeholder)
+  if (App.$stationSelect.hasClass('select2-hidden-accessible')) {
+    App.$stationSelect.select2('destroy');
+  }
+
+  App.$stationSelect.select2({
+    placeholder: placeholder,
+    language: 'cs',
+    width: '100%',
+    templateResult: App.formatStationOption,
+  });
+};
+
+// vyprazdni vyhledavaci pole, aby v nem zase byl jen placeholder
+App.clearSelect = () => {
+  App.$stationSelect.val([]);
+  App.startSelect2('vyhledejte jinou stanici');
+};
+
+// ---------------------------------------------------------------
+// HLASKY
+// ---------------------------------------------------------------
+
+App.showMessage = (text) => {
+  App.$message.text(text);
+  App.$message.prop('hidden', false);
+};
+
+App.hideMessage = () => {
+  App.$message.text('');
+  App.$message.prop('hidden', true);
+};
+
+// ---------------------------------------------------------------
+// NACITANI ODJEZDU Z API (AJAX)
+// ---------------------------------------------------------------
+
+App.loadDepartures = async (station) => {
+  try {
+    // posleme pozadavek na API pres jQuery AJAX
+    // await = pockame, nez prijde odpoved
+    const data = await $.ajax({
+      url: App.apiUrl,
+      method: 'GET',
+      dataType: 'json',
+      // klic posilame v hlavicce pozadavku
+      headers: { 'X-Access-Token': App.apiKey },
+      // parametry v adrese (?names=...&limit=...)
+      data: {
+        names: station.name, // nazev stanice
+        limit: 100, // max. pocet odjezdu (vcetne autobusu a tramvaji se stejnym nazvem zastavky)
+        minutesAfter: 60, // odjezdy v pristich 60 minutach
+      },
+    });
+
+    // nez prisla odpoved, mohl uzivatel vybrat jinou stanici
+    // v tom pripade tuhle starou odpoved zahodime
+    if (station !== App.currentStation) {
+      return;
+    }
+
+    // nechame jen metro (route.type 1 = metro)
+    App.departures = data.departures.filter((departure) => departure.route.type === 1);
+    App.hideMessage();
+  } catch (error) {
+    // sem se dostaneme, kdyz API vrati chybu nebo nejde internet
+    App.departures = [];
+    App.showMessage('Odjezdy se nepodařilo načíst. Zkontrolujte připojení k internetu.');
+  }
+
+  // vykreslime, co mame
+  App.showDepartures();
+};
+
+// ---------------------------------------------------------------
+// VYKRESLENI ODJEZDU
+// ---------------------------------------------------------------
+
+// spocita, kolik sekund zbyva do odjezdu
+App.getSecondsLeft = (departure) => {
+  // predicted = cas odjezdu vcetne zpozdeni
+  const departureTime = new Date(departure.departure_timestamp.predicted);
+  const seconds = Math.round((departureTime - Date.now()) / 1000);
+
+  // kdyz uz vlak odjel, nechceme zaporna cisla
+  if (seconds < 0) {
+    return 0;
+  }
+  return seconds;
+};
+
+// z poctu sekund udela text, napr. 125 -> "2:05"
+App.formatTime = (totalSeconds) => {
+  const minutes = Math.floor(totalSeconds / 60);
+  // padStart doplni nulu na zacatek, napr. "5" -> "05"
+  const seconds = String(totalSeconds % 60).padStart(2, '0');
+  return `${minutes}:${seconds}`;
+};
+
+// vykresli seznam odjezdu (vola se kazdou sekundu kvuli odpoctu)
+App.showDepartures = () => {
+  // kdyz neni vybrana stanice, neni co kreslit
+  if (!App.currentStation) {
     return;
   }
 
-  // prevedeme odpoved z textu na JS objekt
-  const data = await response.json();
+  // nejdriv si vsechny <li> pripravime do pole...
+  const items = App.departures.map((departure) => {
+    const line = departure.route.short_name; // napr. "C"
+    const direction = departure.trip.headsign; // napr. "Haje"
+    const time = App.formatTime(App.getSecondsLeft(departure));
 
-  // vypis cele odpovedi do konzole
-  console.log(data);
-
-  // nechame jen metro
-  // route.type 1 = metro
-  departures = data.departures.filter(d => d.route.type === 1);
-
-  // hned vykreslime seznam
-  render();
-}
-
-// vykresli seznam odjezdu s odpoctem
-function render() {
-  // vymazeme stary obsah seznamu
-  list.innerHTML = '';
-
-  // aktualni cas v milisekundach
-  const now = Date.now();
-
-  // projdeme kazdy odjezd
-  departures.forEach(d => {
-    // cas odjezdu vcetne zpozdeni v milisekundach
-    const time = new Date(d.departure_timestamp.predicted).getTime();
-
-    // kolik sekund zbyva do odjezdu
-    // Math.max hlida aby to neslo do minusu
-    const sec = Math.max(0, Math.round((time - now) / 1000));
-
-    // prevod na minuty a sekundy
-    const min = Math.floor(sec / 60);
-    // padStart doplni nulu napred napr 5 na 05
-    const s = String(sec % 60).padStart(2, '0');
-
-    // vytvorime novou polozku seznamu
-    const li = document.createElement('li');
-
-    // text polozky napr A → Nemocnice Motol: 2:05
-    li.textContent = d.route.short_name + ' → ' + d.trip.headsign + ': ' + min + ':' + s;
-
-    // pridame polozku do seznamu na strance
-    list.appendChild(li);
+    return $('<li>').addClass('departure-list__item').text(`${line} → ${direction}: ${time}`);
   });
 
-  // kdyz zadne metro nejede tak to napiseme
-  if (departures.length === 0) list.innerHTML = '<li>Žádné odjezdy metra</li>';
-}
+  // kdyz zadne metro nejede, ukazeme aspon informaci
+  if (items.length === 0) {
+    items.push($('<li>').addClass('departure-list__item').text('Žádné odjezdy metra'));
+  }
 
-// po kliknuti na tlacitko nacti odjezdy
-document.getElementById('load').addEventListener('click', loadDepartures);
+  // ...a pak stary obsah smazeme a vlozime novy najednou
+  App.$departureList.empty().append(items);
+};
 
-// kazdou sekundu prekresli seznam
-setInterval(render, 1000);
+// ---------------------------------------------------------------
+// VYBER STANICE
+// ---------------------------------------------------------------
+
+App.selectStation = (station) => {
+  App.currentStation = station;
+  App.departures = [];
+
+  // zmenime nadpis stranky a titulek zalozky
+  App.$title.text(`Stanice ${station.name}`);
+  document.title = `${station.name} – Odjezdy metra`;
+
+  // uz nejsme na uvodni obrazovce -> vyhledavani se posune nahoru
+  App.$main.removeClass('app-main--start');
+
+  // ukazeme prazdnou tabuli s odjezdy
+  App.$departureList.empty();
+  App.$board.prop('hidden', false);
+
+  // a nacteme odjezdy z API
+  App.loadDepartures(station);
+};
+
+// zavola se, kdyz uzivatel vybere stanici v nabidce Select2
+App.onStationSelected = (event) => {
+  const name = event.params.data.id;
+
+  // kontrola vstupu: prijmeme jen stanici, ktera je v nasem seznamu
+  const station = App.findStation(name);
+  if (!station) {
+    return;
+  }
+
+  App.selectStation(station);
+
+  // Select2 ted jeste zavira nabidku, proto pole vyprazdnime
+  // az o chvilku pozdeji (setTimeout s 0 = hned jak bude volno)
+  setTimeout(App.clearSelect, 0);
+};
+
+// ---------------------------------------------------------------
+// SPUSTENI APLIKACE
+// ---------------------------------------------------------------
+
+App.init = () => {
+  App.findElements();
+  App.fillStationSelect();
+  App.startSelect2('např. Chodov');
+
+  // co se ma stat, kdyz uzivatel vybere stanici
+  App.$stationSelect.on('select2:select', App.onStationSelected);
+
+  // kazdou sekundu prekreslime odjezdy, aby bezel odpocet
+  setInterval(App.showDepartures, 1000);
+};
+
+// App.init se spusti, az bude cela stranka nactena
+$(App.init);
