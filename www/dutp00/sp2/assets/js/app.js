@@ -198,6 +198,10 @@ App.loadDepartures = async (station) => {
         names: station.name, // nazev stanice
         limit: 100, // max. pocet odjezdu (vcetne autobusu a tramvaji se stejnym nazvem zastavky)
         minutesAfter: 60, // odjezdy v pristich 60 minutach
+        // i odjezdy z posledni 2 minut, jinak API vlak vyradi uz ve chvili,
+        // kdy do stanice prijede (a my bychom nikdy neukazali "Ve stanici");
+        // vlaky, ktere uz opravdu odjely, si pak vyhodime sami
+        minutesBefore: 2,
       },
     });
 
@@ -389,8 +393,10 @@ App.showDepartures = () => {
   }
 
   // 1) vlaky, ktere uz odjely, vyhodime
+  //    nechame jen ty, ktere jeste stoji ve stanici (i kdyz maji trochu zpozdeni)
+  //    nebo ktere teprve prijedou
   const upcomingDepartures = App.departures.filter((departure) => {
-    return App.getSecondsLeft(departure) >= 0;
+    return App.isAtStation(departure) || App.getSecondsLeft(departure) >= 0;
   });
 
   // 2) rozdelime odjezdy podle smeru
