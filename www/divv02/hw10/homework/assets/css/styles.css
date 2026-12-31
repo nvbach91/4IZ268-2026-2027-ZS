@@ -1,0 +1,50 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 720px;
+    margin: 32px auto;
+    padding: 0 16px;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+#search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+#username-input {
+    flex: 1;
+    padding: 8px 10px;
+}
+
+button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+#user-profile img {
+    float: left;
+    margin: 0 16px 12px 0;
+    border-radius: 50%;
+}
+
+#user-profile::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+#user-repos ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+#user-repos li {
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
