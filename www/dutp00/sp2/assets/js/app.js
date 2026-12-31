@@ -124,9 +124,15 @@ App.startSelect2 = (placeholder) => {
 };
 
 // vyprazdni vyhledavaci pole, aby v nem zase byl jen placeholder
-App.clearSelect = () => {
+// placeholder zalezi na tom, jestli uz je nejaka stanice vybrana
+App.resetSelect = () => {
   App.$stationSelect.val([]);
-  App.startSelect2('vyhledejte jinou stanici');
+
+  if (App.currentStation) {
+    App.startSelect2('vyhledejte jinou stanici');
+  } else {
+    App.startSelect2('např. Chodov');
+  }
 };
 
 // ---------------------------------------------------------------
@@ -415,21 +421,89 @@ App.selectStation = (station) => {
   App.loadDepartures(station);
 };
 
+// vrati aplikaci na uvodni obrazovku "Z jake stanice jedete?"
+App.showStartScreen = () => {
+  App.currentStation = null;
+  App.departures = null;
+  App.hideMessage();
+  App.hideLoader();
+
+  // puvodni nadpis a titulek zalozky
+  App.$title.text('Z jaké stanice jedete?');
+  document.title = 'Odjezdy metra';
+
+  // vyhledavani zase doprostred, tabuli s odjezdy schovame
+  App.$main.addClass('app-main--start');
+  App.$directionCards.empty();
+  App.$board.prop('hidden', true);
+};
+
 // zavola se, kdyz uzivatel vybere stanici v nabidce Select2
 App.onStationSelected = (event) => {
   const name = event.params.data.id;
 
   // kontrola vstupu: prijmeme jen stanici, ktera je v nasem seznamu
   const station = App.findStation(name);
-  if (!station) {
-    return;
-  }
 
-  App.selectStation(station);
+  // kdyz stanice neexistuje nebo uz je vybrana, nic nemenime
+  if (station && station !== App.currentStation) {
+    App.selectStation(station);
+    App.saveStationToUrl(station);
+  }
 
   // Select2 ted jeste zavira nabidku, proto pole vyprazdnime
   // az o chvilku pozdeji (setTimeout s 0 = hned jak bude volno)
-  setTimeout(App.clearSelect, 0);
+  setTimeout(App.resetSelect, 0);
+};
+
+// ---------------------------------------------------------------
+// STANICE V ADRESE URL (History API)
+// napr. index.html?station=Chodov
+// diky tomu jde odkaz poslat kamaradovi, stranku obnovit (F5)
+// a fungujou tlacitka zpet/vpred v prohlizeci
+// ---------------------------------------------------------------
+
+// zapise vybranou stanici do adresy
+App.saveStationToUrl = (station) => {
+  // encodeURIComponent prevede diakritiku a mezery do tvaru, ktery muze byt v URL
+  const newUrl = `?station=${encodeURIComponent(station.name)}`;
+
+  // pushState zmeni adresu a prida zaznam do historie prohlizece,
+  // ale stranku znovu nenacita
+  history.pushState(null, '', newUrl);
+};
+
+// precte stanici z adresy a zobrazi ji
+// (vola se pri nacteni stranky a pri kliknuti na zpet/vpred)
+App.showStationFromUrl = () => {
+  // URLSearchParams umi precist parametry za otaznikem v adrese
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('station'); // kdyz parametr chybi, vrati null
+
+  // v adrese neni zadna stanice -> uvodni obrazovka
+  if (!name) {
+    App.showStartScreen();
+    return;
+  }
+
+  // kontrola vstupu: v adrese muze byt cokoliv, treba preklep
+  const station = App.findStation(name);
+  if (!station) {
+    App.showStartScreen();
+    App.showMessage(`Stanice „${name}“ neexistuje. Vyberte stanici ze seznamu.`);
+    return;
+  }
+
+  // stejnou stanici nema smysl nacitat znovu
+  if (station !== App.currentStation) {
+    App.selectStation(station);
+  }
+};
+
+// zavola se, kdyz uzivatel klikne v prohlizeci na zpet nebo vpred
+App.onHistoryChange = () => {
+  App.showStationFromUrl();
+  App.resetSelect();
 };
 
 // ---------------------------------------------------------------
@@ -439,10 +513,17 @@ App.onStationSelected = (event) => {
 App.init = () => {
   App.findElements();
   App.fillStationSelect();
-  App.startSelect2('např. Chodov');
+
+  // kdyz je v adrese stanice, rovnou ji zobrazime
+  App.showStationFromUrl();
+  App.resetSelect();
 
   // co se ma stat, kdyz uzivatel vybere stanici
   App.$stationSelect.on('select2:select', App.onStationSelected);
+
+  // co se ma stat, kdyz uzivatel klikne na zpet/vpred
+  // (popstate je udalost prohlizece, proto ji posloucha window)
+  $(window).on('popstate', App.onHistoryChange);
 
   // kazdou sekundu prekreslime odjezdy, aby bezel odpocet
   // (jen prepocitava cas, nic nestahuje)
