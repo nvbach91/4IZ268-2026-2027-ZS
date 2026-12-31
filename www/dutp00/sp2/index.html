@@ -19,12 +19,23 @@
 
     <!-- vyhledavani stanice -->
     <section class="search" aria-labelledby="page-title">
-      <h1 id="page-title" class="search__title">Z jaké stanice jedete?</h1>
+      <!-- nadpis a vedle nej hvezdicka pro pridani do oblibenych -->
+      <div class="search__heading">
+        <h1 id="page-title" class="search__title">Z jaké stanice jedete?</h1>
+        <!-- aria-pressed rika ctecce pro nevidome, jestli je tlacitko zapnute -->
+        <button id="favorite-button" class="favorite-button" type="button" aria-pressed="false" hidden>☆</button>
+      </div>
+
       <div class="search__field">
         <label for="station-select" class="visually-hidden">Stanice metra</label>
         <!-- multiple = Select2 pak vyhledava primo v sedem poli -->
         <select id="station-select" class="search__select" name="station" multiple></select>
       </div>
+
+      <!-- oblibene stanice pro rychly vyber, tlacitka sem vklada JavaScript -->
+      <nav id="favorites" class="favorites" aria-label="Oblíbené stanice" hidden>
+        <ul id="favorite-list" class="favorites__list"></ul>
+      </nav>
     </section>
 
     <!-- spinner, ktery se toci pri nacitani dat z API -->

@@ -82,6 +82,68 @@ body {
   width: 100%;
 }
 
+/* nadpis a hvezdicka vedle sebe */
+.search__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* ---------------------------------------------------------------
+   OBLIBENE STANICE
+   --------------------------------------------------------------- */
+
+/* hvezdicka u nadpisu */
+.favorite-button {
+  padding: 0;
+  border: none;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: #000000;
+  background: none;
+  cursor: pointer;
+}
+
+/* atribut hidden musi tlacitko opravdu schovat */
+.favorite-button[hidden] {
+  display: none;
+}
+
+/* plna hvezdicka (stanice je oblibena) je zluta */
+.favorite-button[aria-pressed="true"] {
+  color: #f8b322;
+}
+
+/* seznam oblibenych stanic: stitky vedle sebe, kdyz se nevejdou, zalomi se */
+.favorites__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* jeden stitek s oblibenou stanici */
+.favorites__button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000000;
+  background-color: #ececec;
+  cursor: pointer;
+}
+
+/* po najeti mysi stitek trochu ztmavne */
+.favorites__button:hover {
+  background-color: #d9d9d9;
+}
+
 /* ---------------------------------------------------------------
    UPRAVA VZHLEDU SELECT2
    Select2 si vytvari vlastni HTML s vlastnimi tridami (select2-...),

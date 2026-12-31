@@ -20,6 +20,9 @@ App.refreshSeconds = 20;
 // kolik nejblizsich odjezdu ukazat v jedne karte (pro jeden smer)
 App.departuresPerCard = 3;
 
+// pod timto nazvem se ukladaji oblibene stanice do localStorage
+App.favoritesStorageKey = 'metro-favorites';
+
 // seznam stanic doplni soubor stations.js
 App.stations = [];
 
@@ -33,6 +36,9 @@ App.currentStation = null;
 // odjezdy metra nactene z API
 // null = jeste nemame nic nacteno
 App.departures = null;
+
+// nazvy oblibenych stanic, napr. ['Chodov', 'Florenc']
+App.favorites = [];
 
 // ---------------------------------------------------------------
 // ELEMENTY ZE STRANKY
@@ -48,6 +54,9 @@ App.$message = null;
 App.$loader = null;
 App.$board = null;
 App.$directionCards = null;
+App.$favoriteButton = null;
+App.$favorites = null;
+App.$favoriteList = null;
 
 App.findElements = () => {
   App.$main = $('#app-main');
@@ -57,6 +66,9 @@ App.findElements = () => {
   App.$loader = $('#loader');
   App.$board = $('#board');
   App.$directionCards = $('#direction-cards');
+  App.$favoriteButton = $('#favorite-button');
+  App.$favorites = $('#favorites');
+  App.$favoriteList = $('#favorite-list');
 };
 
 // ---------------------------------------------------------------
@@ -417,6 +429,9 @@ App.selectStation = (station) => {
   App.$directionCards.empty();
   App.$board.prop('hidden', false);
 
+  // hvezdicka u nadpisu podle toho, jestli je stanice oblibena
+  App.updateFavoriteButton();
+
   // a nacteme odjezdy z API
   App.loadDepartures(station);
 };
@@ -436,6 +451,18 @@ App.showStartScreen = () => {
   App.$main.addClass('app-main--start');
   App.$directionCards.empty();
   App.$board.prop('hidden', true);
+
+  // na uvodni obrazovce hvezdicku nepotrebujeme
+  App.updateFavoriteButton();
+};
+
+// prejde na stanici, kterou uzivatel vybral (v nabidce nebo v oblibenych)
+App.goToStation = (station) => {
+  // kdyz stanice neexistuje nebo uz je vybrana, nic nemenime
+  if (station && station !== App.currentStation) {
+    App.selectStation(station);
+    App.saveStationToUrl(station);
+  }
 };
 
 // zavola se, kdyz uzivatel vybere stanici v nabidce Select2
@@ -444,16 +471,128 @@ App.onStationSelected = (event) => {
 
   // kontrola vstupu: prijmeme jen stanici, ktera je v nasem seznamu
   const station = App.findStation(name);
-
-  // kdyz stanice neexistuje nebo uz je vybrana, nic nemenime
-  if (station && station !== App.currentStation) {
-    App.selectStation(station);
-    App.saveStationToUrl(station);
-  }
+  App.goToStation(station);
 
   // Select2 ted jeste zavira nabidku, proto pole vyprazdnime
   // az o chvilku pozdeji (setTimeout s 0 = hned jak bude volno)
   setTimeout(App.resetSelect, 0);
+};
+
+// ---------------------------------------------------------------
+// OBLIBENE STANICE (ukladaji se do localStorage)
+// localStorage = maly ulozny prostor v prohlizeci, data v nem
+// zustanou i po zavreni prohlizece; uklada se jen text
+// ---------------------------------------------------------------
+
+// nacte oblibene stanice z localStorage
+App.loadFavorites = () => {
+  const savedText = localStorage.getItem(App.favoritesStorageKey);
+
+  // zatim nic ulozeno neni
+  if (!savedText) {
+    App.favorites = [];
+    return;
+  }
+
+  try {
+    // ulozeny text prevedeme zpet na pole, napr. '["Chodov"]' -> ['Chodov']
+    const savedNames = JSON.parse(savedText);
+
+    // nechame jen stanice, ktere opravdu existuji
+    // (v localStorage mohl nekdo neco rucne zmenit)
+    App.favorites = savedNames.filter((name) => App.findStation(name));
+  } catch (error) {
+    // ulozena data jsou rozbita -> zacneme s prazdnym seznamem
+    App.favorites = [];
+  }
+};
+
+// ulozi oblibene stanice do localStorage
+App.saveFavorites = () => {
+  // localStorage umi ulozit jen text, proto pole prevedeme na text (JSON)
+  localStorage.setItem(App.favoritesStorageKey, JSON.stringify(App.favorites));
+};
+
+// je stanice v oblibenych?
+App.isFavorite = (station) => {
+  return App.favorites.includes(station.name);
+};
+
+// prida stanici do oblibenych, nebo ji odebere, kdyz uz tam je
+App.toggleFavorite = (station) => {
+  if (App.isFavorite(station)) {
+    // odebrani: nechame vsechny stanice krome teto
+    App.favorites = App.favorites.filter((name) => name !== station.name);
+  } else {
+    // pridani na konec seznamu
+    App.favorites.push(station.name);
+  }
+
+  App.saveFavorites();
+  App.showFavorites();
+  App.updateFavoriteButton();
+};
+
+// vykresli tlacitka s oblibenymi stanicemi pod vyhledavanim
+App.showFavorites = () => {
+  // kdyz zadne oblibene nejsou, celou cast schovame
+  if (App.favorites.length === 0) {
+    App.$favorites.prop('hidden', true);
+    App.$favoriteList.empty();
+    return;
+  }
+
+  // nejdriv si vsechna tlacitka pripravime do pole...
+  const items = App.favorites.map((name) => {
+    const $button = $('<button>')
+      .attr('type', 'button')
+      .addClass('favorites__button')
+      .attr('data-station', name) // podle tohohle pak pozname, na co se kliklo
+      .text(name);
+
+    return $('<li>').append($button);
+  });
+
+  // ...a pak je vlozime najednou
+  App.$favoriteList.empty().append(items);
+  App.$favorites.prop('hidden', false);
+};
+
+// nastavi hvezdicku u nadpisu (plna = oblibena, prazdna = neoblibena)
+App.updateFavoriteButton = () => {
+  // na uvodni obrazovce hvezdicku schovame
+  if (!App.currentStation) {
+    App.$favoriteButton.prop('hidden', true);
+    return;
+  }
+
+  const isFavorite = App.isFavorite(App.currentStation);
+
+  if (isFavorite) {
+    App.$favoriteButton.text('★').attr('aria-label', 'Odebrat z oblíbených');
+  } else {
+    App.$favoriteButton.text('☆').attr('aria-label', 'Přidat do oblíbených');
+  }
+
+  // title = bublina s textem po najeti mysi
+  App.$favoriteButton
+    .attr('aria-pressed', String(isFavorite))
+    .attr('title', App.$favoriteButton.attr('aria-label'))
+    .prop('hidden', false);
+};
+
+// klik na hvezdicku
+App.onFavoriteButtonClick = () => {
+  if (App.currentStation) {
+    App.toggleFavorite(App.currentStation);
+  }
+};
+
+// klik na nekterou oblibenou stanici
+App.onFavoriteStationClick = (event) => {
+  // currentTarget = tlacitko, na ktere se kliklo
+  const name = $(event.currentTarget).attr('data-station');
+  App.goToStation(App.findStation(name));
 };
 
 // ---------------------------------------------------------------
@@ -514,12 +653,24 @@ App.init = () => {
   App.findElements();
   App.fillStationSelect();
 
+  // nacteme a ukazeme oblibene stanice
+  App.loadFavorites();
+  App.showFavorites();
+
   // kdyz je v adrese stanice, rovnou ji zobrazime
   App.showStationFromUrl();
   App.resetSelect();
 
   // co se ma stat, kdyz uzivatel vybere stanici
   App.$stationSelect.on('select2:select', App.onStationSelected);
+
+  // klik na hvezdicku u nadpisu
+  App.$favoriteButton.on('click', App.onFavoriteButtonClick);
+
+  // klik na oblibenou stanici
+  // (tlacitka vznikaji az pozdeji, proto posloucha cely seznam
+  // a reaguje jen na kliknuti na .favorites__button)
+  App.$favoriteList.on('click', '.favorites__button', App.onFavoriteStationClick);
 
   // co se ma stat, kdyz uzivatel klikne na zpet/vpred
   // (popstate je udalost prohlizece, proto ji posloucha window)
