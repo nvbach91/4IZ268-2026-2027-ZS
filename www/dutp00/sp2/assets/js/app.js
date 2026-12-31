@@ -17,6 +17,9 @@ App.apiKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDg0NywiaWF0IjoxNzcxO
 // jak casto (v sekundach) se maji znovu stahnout odjezdy z API
 App.refreshSeconds = 20;
 
+// kolik nejblizsich odjezdu ukazat v jedne karte (pro jeden smer)
+App.departuresPerCard = 3;
+
 // seznam stanic doplni soubor stations.js
 App.stations = [];
 
@@ -44,7 +47,7 @@ App.$stationSelect = null;
 App.$message = null;
 App.$loader = null;
 App.$board = null;
-App.$departureList = null;
+App.$directionCards = null;
 
 App.findElements = () => {
   App.$main = $('#app-main');
@@ -53,7 +56,7 @@ App.findElements = () => {
   App.$message = $('#message');
   App.$loader = $('#loader');
   App.$board = $('#board');
-  App.$departureList = $('#departure-list');
+  App.$directionCards = $('#direction-cards');
 };
 
 // ---------------------------------------------------------------
@@ -228,50 +231,163 @@ App.refreshDepartures = () => {
 // VYKRESLENI ODJEZDU
 // ---------------------------------------------------------------
 
+// --- prace s casem (knihovna Day.js) ---
+
 // spocita, kolik sekund zbyva do odjezdu
 // (kdyz uz vlak odjel, vyjde zaporne cislo)
 App.getSecondsLeft = (departure) => {
-  // predicted = cas odjezdu vcetne zpozdeni
-  const departureTime = new Date(departure.departure_timestamp.predicted);
-  return Math.round((departureTime - Date.now()) / 1000);
+  // predicted = cas odjezdu vcetne zpozdeni, napr. "2026-12-30T14:32:00+01:00"
+  const departureTime = dayjs(departure.departure_timestamp.predicted);
+  const now = dayjs();
+
+  // diff = rozdil mezi dvema casy, tady v sekundach
+  return departureTime.diff(now, 'second');
 };
 
-// z poctu sekund udela text, napr. 125 -> "2:05"
-App.formatTime = (totalSeconds) => {
+// z poctu sekund udela text, napr. 103 -> "1min 43s"
+App.formatCountdown = (totalSeconds) => {
   const minutes = Math.floor(totalSeconds / 60);
-  // padStart doplni nulu na zacatek, napr. "5" -> "05"
-  const seconds = String(totalSeconds % 60).padStart(2, '0');
-  return `${minutes}:${seconds}`;
+  const seconds = totalSeconds % 60;
+
+  // kdyz zbyva min nez minuta, ukazeme jen sekundy, napr. "43s"
+  if (minutes === 0) {
+    return `${seconds}s`;
+  }
+  return `${minutes}min ${seconds}s`;
 };
 
-// vykresli seznam odjezdu (vola se kazdou sekundu kvuli odpoctu)
+// zjisti, jestli vlak prave stoji ve stanici
+App.isAtStation = (departure) => {
+  // 1) API to nekdy rekne primo
+  if (departure.trip.is_at_stop) {
+    return true;
+  }
+
+  // 2) jinak to pozname podle casu:
+  //    vlak je ve stanici, kdyz uz prijel, ale jeste neodjel
+  //    (na vychozi stanici prijezd chybi, tam to nepozname)
+  if (!departure.arrival_timestamp.predicted) {
+    return false;
+  }
+
+  const now = dayjs();
+  const arrivalTime = dayjs(departure.arrival_timestamp.predicted);
+  const departureTime = dayjs(departure.departure_timestamp.predicted);
+
+  return now.isAfter(arrivalTime) && now.isBefore(departureTime);
+};
+
+// vrati cas odjezdu jako hodiny a minuty, napr. "14:32"
+App.formatClock = (departure) => {
+  return dayjs(departure.departure_timestamp.predicted).format('H:mm');
+};
+
+// --- rozdeleni odjezdu podle smeru ---
+
+// z jednoho dlouheho seznamu odjezdu udela seznam smeru,
+// kazdy smer ma svuj nazev, linku a svoje odjezdy, napr.:
+// [ { name: 'Haje', line: 'C', departures: [...] },
+//   { name: 'Letnany', line: 'C', departures: [...] } ]
+App.groupByDirection = (departures) => {
+  const directions = [];
+
+  departures.forEach((departure) => {
+    const directionName = departure.trip.headsign; // konecna stanice, napr. "Haje"
+
+    // zkusime najit smer, ktery uz mame v seznamu
+    let direction = directions.find((item) => item.name === directionName);
+
+    // kdyz tam jeste neni, pridame ho
+    if (!direction) {
+      direction = {
+        name: directionName,
+        line: departure.route.short_name, // napr. "C"
+        departures: [],
+      };
+      directions.push(direction);
+    }
+
+    // odjezd pridame k jeho smeru
+    // (API vraci odjezdy uz serazene podle casu, takze poradi sedi)
+    direction.departures.push(departure);
+  });
+
+  // seradime smery podle linky a pak podle abecedy,
+  // aby karty pri kazdem prekresleni neposkakovaly
+  directions.sort((first, second) => {
+    const firstText = `${first.line} ${first.name}`;
+    const secondText = `${second.line} ${second.name}`;
+    return firstText.localeCompare(secondText, 'cs');
+  });
+
+  return directions;
+};
+
+// --- vytvoreni HTML ---
+
+// vytvori jeden radek v karte: odpocet a vedle cas odjezdu
+App.createDepartureRow = (departure) => {
+  const $countdown = $('<span>').addClass('direction-card__countdown');
+
+  if (App.isAtStation(departure)) {
+    // vlak stoji ve stanici -> misto odpoctu napiseme "Ve stanici"
+    $countdown.addClass('direction-card__countdown--at-station').text('Ve stanici');
+  } else {
+    // jinak ukazeme odpocet, napr. "1min 43s"
+    const secondsLeft = App.getSecondsLeft(departure);
+    $countdown.text(App.formatCountdown(secondsLeft));
+  }
+
+  // <time> je HTML tag pro cas, datetime obsahuje cas ve strojovem formatu
+  const $clock = $('<time>')
+    .addClass('direction-card__clock')
+    .attr('datetime', departure.departure_timestamp.predicted)
+    .text(App.formatClock(departure));
+
+  return $('<li>').addClass('direction-card__row').append($countdown, $clock);
+};
+
+// vytvori kartu pro jeden smer (nadpis + nejblizsi odjezdy)
+App.createDirectionCard = (direction) => {
+  // nadpis karty: kolecko s linkou a nazev konecne stanice
+  const $title = $('<h2>')
+    .addClass('direction-card__title')
+    .append(App.createLineBadges([direction.line]), $('<span>').text(direction.name));
+
+  // vezmeme jen par nejblizsich odjezdu
+  const nearestDepartures = direction.departures.slice(0, App.departuresPerCard);
+  const rows = nearestDepartures.map((departure) => App.createDepartureRow(departure));
+
+  const $list = $('<ol>').addClass('direction-card__list').append(rows);
+
+  return $('<article>').addClass('direction-card').append($title, $list);
+};
+
+// vykresli karty s odjezdy (vola se kazdou sekundu kvuli odpoctu)
 App.showDepartures = () => {
   // kdyz neni vybrana stanice nebo jeste nemame data, neni co kreslit
   if (!App.currentStation || App.departures === null) {
     return;
   }
 
-  // vlaky, ktere uz odjely, vyhodime
+  // 1) vlaky, ktere uz odjely, vyhodime
   const upcomingDepartures = App.departures.filter((departure) => {
     return App.getSecondsLeft(departure) >= 0;
   });
 
-  // nejdriv si vsechny <li> pripravime do pole...
-  const items = upcomingDepartures.map((departure) => {
-    const line = departure.route.short_name; // napr. "C"
-    const direction = departure.trip.headsign; // napr. "Haje"
-    const time = App.formatTime(App.getSecondsLeft(departure));
+  // 2) rozdelime odjezdy podle smeru
+  const directions = App.groupByDirection(upcomingDepartures);
 
-    return $('<li>').addClass('departure-list__item').text(`${line} → ${direction}: ${time}`);
-  });
+  // 3) pro kazdy smer pripravime kartu (zatim jen v poli, ne na strance)
+  const cards = directions.map((direction) => App.createDirectionCard(direction));
 
   // kdyz zadne metro nejede, ukazeme aspon informaci
-  if (items.length === 0) {
-    items.push($('<li>').addClass('departure-list__item').text('Žádné odjezdy metra'));
+  if (cards.length === 0) {
+    cards.push($('<p>').addClass('board__empty').text('Žádné odjezdy metra'));
   }
 
-  // ...a pak stary obsah smazeme a vlozime novy najednou
-  App.$departureList.empty().append(items);
+  // 4) stary obsah smazeme a vsechny karty vlozime najednou
+  App.$directionCards.empty().append(cards);
 };
 
 // ---------------------------------------------------------------
@@ -292,7 +408,7 @@ App.selectStation = (station) => {
   App.$main.removeClass('app-main--start');
 
   // ukazeme prazdnou tabuli s odjezdy
-  App.$departureList.empty();
+  App.$directionCards.empty();
   App.$board.prop('hidden', false);
 
   // a nacteme odjezdy z API

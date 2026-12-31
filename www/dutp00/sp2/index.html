@@ -36,8 +36,9 @@
     <p id="message" class="message" role="alert" hidden></p>
 
     <!-- odjezdy, zobrazi se az po vyberu stanice -->
+    <!-- karty pro jednotlive smery sem vklada JavaScript -->
     <section id="board" class="board" aria-label="Odjezdy" hidden>
-      <ul id="departure-list" class="departure-list"></ul>
+      <div id="direction-cards" class="direction-cards"></div>
     </section>
   </main>
 
@@ -45,8 +46,9 @@
     <p>Data: <a href="https://api.golemio.cz/pid/docs/openapi/" target="_blank" rel="noopener">PID Golemio API</a></p>
   </footer>
 
-  <!-- knihovny: jQuery, Select2 a cesky preklad Select2 -->
+  <!-- knihovny: jQuery, Day.js (prace s casem), Select2 a cesky preklad Select2 -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/i18n/cs.js"></script>
 

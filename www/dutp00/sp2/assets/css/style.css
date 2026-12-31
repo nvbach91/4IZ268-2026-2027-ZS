@@ -248,13 +248,73 @@ body {
   width: 100%;
 }
 
-.departure-list {
+/* mrizka karet: karta ma sirku 14-20rem a vejde se jich vedle sebe,
+   kolik je mista (na pocitaci 2, na mobilu 1 pod sebou) */
+.direction-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 20rem));
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* jedna seda karta pro jeden smer */
+.direction-card {
+  min-height: 16rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background-color: #d9d9d9;
+  text-align: center;
+}
+
+/* nadpis karty: kolecko s linkou a nazev konecne */
+.direction-card__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* seznam odjezdu bez cisel na zacatku */
+.direction-card__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.departure-list__item {
+/* jeden odjezd: velky odpocet a vedle maly cas */
+.direction-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.75rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #dddddd;
+}
+
+.direction-card__countdown {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* vlak je ve stanici: bily text v cernem zaoblenem stitku */
+.direction-card__countdown--at-station {
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  color: #ffffff;
+  background-color: #000000;
+}
+
+.direction-card__clock {
+  font-size: 1rem;
+  color: #616161;
+}
+
+/* text "Zadne odjezdy metra" */
+.board__empty {
+  margin: 0;
+  font-size: 1.25rem;
+  text-align: center;
 }
