@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Živý odpočet odjezdů pražského metra ze zvolené stanice.">
+  <title>Odjezdy metra</title>
+
+  <!-- pismo Inter z Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <!-- styly knihovny Select2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+  <!-- nase vlastni styly -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- trida app-main--start = uvodni obrazovka, vyhledavani je uprostred -->
+  <main id="app-main" class="app-main app-main--start">
+
+    <!-- vyhledavani stanice -->
+    <section class="search" aria-labelledby="page-title">
+      <!-- nadpis a vedle nej hvezdicka pro pridani do oblibenych -->
+      <div class="search__heading">
+        <h1 id="page-title" class="search__title">Z jaké stanice jedete?</h1>
+        <!-- aria-pressed rika ctecce pro nevidome, jestli je tlacitko zapnute -->
+        <button id="favorite-button" class="favorite-button" type="button" aria-pressed="false" hidden>☆</button>
+      </div>
+
+      <div class="search__field">
+        <label for="station-select" class="visually-hidden">Stanice metra</label>
+        <!-- multiple = Select2 pak vyhledava primo v sedem poli -->
+        <select id="station-select" class="search__select" name="station" multiple></select>
+      </div>
+
+      <!-- oblibene stanice pro rychly vyber, tlacitka sem vklada JavaScript -->
+      <nav id="favorites" class="favorites" aria-label="Oblíbené stanice" hidden>
+        <ul id="favorite-list" class="favorites__list"></ul>
+      </nav>
+    </section>
+
+    <!-- spinner, ktery se toci pri nacitani dat z API -->
+    <div id="loader" class="loader" role="status" hidden>
+      <span class="visually-hidden">Načítám odjezdy…</span>
+    </div>
+
+    <!-- sem se vypisuji chybove hlasky -->
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <!-- odjezdy, zobrazi se az po vyberu stanice -->
+    <!-- karty pro jednotlive smery sem vklada JavaScript -->
+    <section id="board" class="board" aria-label="Odjezdy" hidden>
+      <div id="direction-cards" class="direction-cards"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data: <a href="https://api.golemio.cz/pid/docs/openapi/" target="_blank" rel="noopener">PID Golemio API</a></p>
+  </footer>
+
+  <!-- knihovny: jQuery, Day.js (prace s casem), Select2 a cesky preklad Select2 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/i18n/cs.js"></script>
+
+  <!-- nase skripty: app.js musi byt prvni, protoze vytvari objekt App -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/stations.js"></script>
+</body>
+</html>
