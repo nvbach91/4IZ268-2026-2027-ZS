@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="cz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP2</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+
+    <form action="." id="tripSubmit">
+        <input name="dateSubmit" placeholder="datum">
+        <input name="reasonSubmit" placeholder="účel">
+        <input name="fromSubmit" placeholder="odkud">
+        <input name="toSubmit" placeholder="kam">
+        <input name="distanceSubmit" placeholder="ujeté km">
+        <button type="submit">Submit</button>
+    </form>
+    <h1>Jízdy</h1>
+    <table>
+    <thead>
+    <tr>
+      <th scope="col">Datum</th>
+      <th scope="col">Účel cesty</th>
+      <th scope="col">Odjezd z</th>
+        <th scope="col">Příjezd do</th>
+      <th scope="col">Ujeté km</th>
+    </tr>
+  </thead>
+  <tbody id="tripTable">
+
+  </tbody>
+  </table>
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>
