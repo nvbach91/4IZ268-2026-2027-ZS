@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieShelf</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#/">MovieShelf</a>
+
+      <form class="search-form" id="search-form">
+        <label class="visually-hidden" for="search-input">Hledat film</label>
+        <input
+          class="search-input"
+          id="search-input"
+          type="search"
+          name="query"
+          placeholder="Hledat film…"
+          required
+          minlength="2"
+          maxlength="100"
+        >
+        <button class="button button-primary" type="submit">Hledat</button>
+      </form>
+
+      <nav class="main-nav">
+        <a class="nav-link" href="#/">Domů</a>
+        <a class="nav-link" href="#/watchlist">Watchlist</a>
+        <a class="nav-link" href="#/tonight">Co dnes večer?</a>
+        <a class="nav-link" href="#/stats">Statistiky</a>
+      </nav>
+    </header>
+
+    <main class="content" id="content"></main>
+
+    <div class="spinner-overlay" id="spinner" role="status" aria-label="Načítání" hidden>
+      <div class="spinner"></div>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        Data poskytuje <a href="https://www.themoviedb.org/">TMDB</a>.
+        This product uses the TMDB API but is not endorsed or certified by TMDB.
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
